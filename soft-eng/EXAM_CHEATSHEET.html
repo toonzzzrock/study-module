@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS323 — Software Engineering Exam Cheatsheet</title>
+<style>
+/* ── CSS Variables ─────────────────────────────────── */
+:root {
+  --bg: #fafaf8;
+  --fg: #1a1a1a;
+  --sidebar-bg: #f0ede8;
+  --sidebar-border: #d4cfc8;
+  --accent: #2c5f8a;
+  --accent-light: #ddeaf4;
+  --code-bg: #f0ede8;
+  --code-border: #d4cfc8;
+  --blockquote-border: #e07b39;
+  --blockquote-bg: #fff8f2;
+  --table-border: #ccc;
+  --table-stripe: #f5f3ef;
+  --toc-active: #2c5f8a;
+  --toc-active-bg: #ddeaf4;
+  --link: #2c5f8a;
+  --h1-color: #1a1a1a;
+  --h2-color: #2c3e50;
+  --h3-color: #34495e;
+  --shadow: rgba(0,0,0,0.08);
+  --diagram-stroke: #2c3e50;
+  --diagram-fill: #eaf2fb;
+  --diagram-accent: #2c5f8a;
+  --diagram-text: #1a1a1a;
+  --diagram-bg: #f7f9fc;
+  --diagram-critical: #c0392b;
+  --diagram-grid: #ccc;
+}
+[data-theme="dark"] {
+  --bg: #1a1b1e;
+  --fg: #d4d0c8;
+  --sidebar-bg: #23242a;
+  --sidebar-border: #3a3b42;
+  --accent: #5b9bd5;
+  --accent-light: #1e2d3d;
+  --code-bg: #23242a;
+  --code-border: #3a3b42;
+  --blockquote-border: #e07b39;
+  --blockquote-bg: #2a2118;
+  --table-border: #444;
+  --table-stripe: #222326;
+  --toc-active: #5b9bd5;
+  --toc-active-bg: #1e2d3d;
+  --link: #5b9bd5;
+  --h1-color: #e8e4da;
+  --h2-color: #b8d4f0;
+  --h3-color: #a0bcd8;
+  --shadow: rgba(0,0,0,0.4);
+  --diagram-stroke: #a0bcd8;
+  --diagram-fill: #1e2d3d;
+  --diagram-accent: #5b9bd5;
+  --diagram-text: #d4d0c8;
+  --diagram-bg: #23242a;
+  --diagram-critical: #e74c3c;
+  --diagram-grid: #444;
+}
+
+/* ── Reset & Base ───────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 15px; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Sidebar ────────────────────────────────────────── */
+#sidebar {
+  width: 240px;
+  min-width: 200px;
+  flex-shrink: 0;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 1rem 0 2rem 0;
+  box-shadow: 2px 0 8px var(--shadow);
+  z-index: 100;
+}
+#sidebar-header {
+  padding: 0 1rem 0.75rem 1rem;
+  border-bottom: 1px solid var(--sidebar-border);
+  margin-bottom: 0.5rem;
+}
+#sidebar-header h2 {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+}
+#sidebar nav { padding: 0 0.4rem; }
+#sidebar nav ul { list-style: none; padding: 0; margin: 0; }
+#sidebar nav ul li { margin: 0; }
+#sidebar nav ul li a {
+  display: block;
+  padding: 0.18rem 0.6rem;
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 0.76rem;
+  border-radius: 3px;
+  transition: background 0.1s;
+  line-height: 1.35;
+}
+#sidebar nav ul li a:hover { background: var(--toc-active-bg); color: var(--toc-active); }
+#sidebar nav ul li a.toc-active { background: var(--toc-active-bg); color: var(--toc-active); font-weight: 600; }
+#sidebar nav ul ul { padding-left: 0.7rem; }
+#sidebar nav ul ul li a { font-size: 0.72rem; padding: 0.15rem 0.6rem; }
+
+/* ── Main content ───────────────────────────────────── */
+#main {
+  flex: 1;
+  padding: 2rem 2rem 4rem 2rem;
+  min-width: 0;
+}
+#content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── Top bar ────────────────────────────────────────── */
+#topbar {
+  position: fixed;
+  top: 0.75rem;
+  right: 1rem;
+  z-index: 200;
+}
+#dark-toggle {
+  background: var(--sidebar-bg);
+  border: 1px solid var(--sidebar-border);
+  color: var(--fg);
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: background 0.2s;
+  box-shadow: 0 1px 4px var(--shadow);
+}
+#dark-toggle:hover { background: var(--accent-light); color: var(--accent); }
+
+/* ── Typography (dense) ─────────────────────────────── */
+#content h1 {
+  font-size: 1.6rem;
+  color: var(--h1-color);
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.35rem;
+  margin: 1.8rem 0 0.8rem 0;
+  line-height: 1.3;
+}
+#content h1:first-child { margin-top: 0; }
+#content h2 {
+  font-size: 1.15rem;
+  color: var(--h2-color);
+  border-bottom: 1.5px solid var(--sidebar-border);
+  padding-bottom: 0.2rem;
+  margin: 1.5rem 0 0.6rem 0;
+  background: var(--accent-light);
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px 4px 0 0;
+}
+#content h3 {
+  font-size: 0.95rem;
+  color: var(--h3-color);
+  margin: 1rem 0 0.4rem 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 0.85rem;
+}
+#content h4 {
+  font-size: 0.9rem;
+  color: var(--h3-color);
+  margin: 0.8rem 0 0.3rem 0;
+  font-style: italic;
+}
+#content p { margin: 0.4rem 0; font-size: 0.88rem; }
+#content a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+#content hr {
+  border: none;
+  border-top: 1px solid var(--sidebar-border);
+  margin: 1.2rem 0;
+}
+
+/* ── Two-column body layout for wide screens ────────── */
+@media (min-width: 900px) {
+  .two-col {
+    columns: 2;
+    column-gap: 2rem;
+    column-rule: 1px solid var(--sidebar-border);
+  }
+  .two-col h2, .two-col h3 { break-after: avoid; column-span: none; }
+  .two-col figure, .two-col pre, .two-col table { break-inside: avoid; }
+  .full-width { column-span: all; }
+}
+
+/* ── Lists ──────────────────────────────────────────── */
+#content ul, #content ol {
+  margin: 0.35rem 0 0.35rem 1.4rem;
+  padding: 0;
+}
+#content li { margin: 0.15rem 0; font-size: 0.87rem; }
+#content li > ul, #content li > ol { margin-top: 0.1rem; }
+
+/* ── Code ───────────────────────────────────────────── */
+#content code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.82em;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 3px;
+  padding: 0.08em 0.3em;
+}
+#content pre {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 5px;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+  line-height: 1.45;
+  font-size: 0.82em;
+}
+#content pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 1em;
+}
+
+/* ── Blockquotes ────────────────────────────────────── */
+#content blockquote {
+  border-left: 4px solid var(--blockquote-border);
+  background: var(--blockquote-bg);
+  padding: 0.5rem 1rem;
+  margin: 0.75rem 0;
+  border-radius: 0 4px 4px 0;
+  font-size: 0.87rem;
+}
+
+/* ── Tables (dense) ─────────────────────────────────── */
+#content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.5rem 0;
+  font-size: 0.82rem;
+}
+#content th {
+  background: var(--accent);
+  color: #fff;
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+  border: 1px solid var(--accent);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+#content td {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--table-border);
+  vertical-align: top;
+}
+#content tr:nth-child(even) td { background: var(--table-stripe); }
+
+/* ── Diagrams ───────────────────────────────────────── */
+#content figure {
+  margin: 0.75rem 0;
+  text-align: center;
+}
+#content figure svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+#content figcaption {
+  font-size: 0.75rem;
+  color: var(--h3-color);
+  font-style: italic;
+  margin-top: 0.3rem;
+}
+
+/* ── Scrollbar (sidebar) ────────────────────────────── */
+#sidebar::-webkit-scrollbar { width: 4px; }
+#sidebar::-webkit-scrollbar-track { background: transparent; }
+#sidebar::-webkit-scrollbar-thumb { background: var(--sidebar-border); border-radius: 3px; }
+
+/* ── Print ──────────────────────────────────────────── */
+@media print {
+  #sidebar, #topbar { display: none !important; }
+  body { display: block; font-size: 11px; }
+  #main { padding: 0; }
+  #content { max-width: 100%; }
+  #content h1, #content h2 { page-break-after: avoid; }
+  #content pre, #content blockquote, #content table { page-break-inside: avoid; }
+  .two-col { columns: 2; }
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 760px) {
+  #sidebar { display: none; }
+  #main { padding: 1rem 0.75rem 3rem 0.75rem; }
+  .two-col { columns: 1; }
+}
+</style>
+</head>
+<body>
+
+<div id="sidebar">
+  <div id="sidebar-header"><h2>CSS323 Cheatsheet</h2></div>
+  <nav id="toc-nav">
+    <ul>
+      <li><a href="#sqa">1. SQA</a>
+        <ul>
+          <li><a href="#sqa-defs">Definitions</a></li>
+          <li><a href="#sqa-costs">Cost of Quality</a></li>
+          <li><a href="#sqa-ftr">FTR Rules</a></li>
+          <li><a href="#sqa-reliability">Reliability Formulas</a></li>
+          <li><a href="#sqa-cmmi">CMMI Levels</a></li>
+        </ul>
+      </li>
+      <li><a href="#testing">2. Testing</a>
+        <ul>
+          <li><a href="#testing-stages">Testing Stages</a></li>
+          <li><a href="#ep-bva">EP + BVA</a></li>
+          <li><a href="#testing-pyramid">Testing Pyramid</a></li>
+        </ul>
+      </li>
+      <li><a href="#whitebox">3. White-Box</a>
+        <ul>
+          <li><a href="#coverage">Coverage Hierarchy</a></li>
+          <li><a href="#vg">V(G) Formulas</a></li>
+          <li><a href="#cfg-diagram">CFG Diagram</a></li>
+          <li><a href="#loop">Loop Coverage</a></li>
+          <li><a href="#dataflow">Data-Flow</a></li>
+          <li><a href="#subsumption">Subsumption</a></li>
+        </ul>
+      </li>
+      <li><a href="#spm">4. SPM</a>
+        <ul>
+          <li><a href="#financial">Financial</a></li>
+          <li><a href="#cpm">Critical Path</a></li>
+          <li><a href="#pert">PERT</a></li>
+          <li><a href="#pert-network">PERT Network</a></li>
+          <li><a href="#fp">Function Points</a></li>
+          <li><a href="#cocomo">COCOMO</a></li>
+          <li><a href="#evm">EVM</a></li>
+          <li><a href="#evm-curves">EVM Curves</a></li>
+          <li><a href="#risk">Risk</a></li>
+          <li><a href="#risk-matrix">Risk Matrix</a></li>
+          <li><a href="#gantt">Gantt Chart</a></li>
+        </ul>
+      </li>
+      <li><a href="#formulas">Quick Reference</a></li>
+      <li><a href="#top20">Top 20 Rules</a></li>
+    </ul>
+  </nav>
+</div>
+
+<div id="main">
+  <div id="topbar">
+    <button id="dark-toggle" aria-label="Toggle dark mode">Dark Mode</button>
+  </div>
+  <div id="content">
+
+<h1 id="css323-cheatsheet">CSS323 Software Engineering — Exam Cheatsheet</h1>
+<p style="font-size:0.82rem;color:var(--h3-color);">Covers: SQA, Software Testing, White-Box Testing, Software Project Management | Dense reference — every formula and key rule.</p>
+<hr/>
+
+<div class="two-col">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<h2 id="sqa">1. SOFTWARE QUALITY ASSURANCE (SQA)</h2>
+
+<h3 id="sqa-defs">1.1 Key Definitions</h3>
+<table>
+<thead><tr><th>Term</th><th>1-line definition</th></tr></thead>
+<tbody>
+<tr><td>Quality of conformance</td><td>Degree design specs are followed during construction</td></tr>
+<tr><td>Quality control</td><td>Inspections/tests to ensure conformance (reactive)</td></tr>
+<tr><td>Quality assurance (QA)</td><td>Auditing/reporting to support proactive management (process-level)</td></tr>
+<tr><td>Verification</td><td>"Building it right?" — spec conformance</td></tr>
+<tr><td>Validation</td><td>"Building the right thing?" — user needs</td></tr>
+<tr><td>Defect Density</td><td>Defects / Size (KLOC or FP)</td></tr>
+<tr><td>POFOD</td><td>Failures / Demands (per-request rate)</td></tr>
+<tr><td>ROCOF</td><td>Failures / Operational time units</td></tr>
+<tr><td>MTTF</td><td>Total operating time / # failures</td></tr>
+<tr><td>MTBF</td><td>MTTF + MTTR</td></tr>
+<tr><td>Availability</td><td>MTBF / (MTBF + MTTR)</td></tr>
+<tr><td>Reliability (lecture)</td><td>MTBF / (1 + MTBF)</td></tr>
+</tbody>
+</table>
+
+<h3>ISO 9126 Quality Characteristics (6)</h3>
+<p>Functionality, Reliability, Usability, Efficiency, Maintainability, Portability</p>
+
+<h3 id="sqa-costs">1.2 Cost of Quality — 4 Categories</h3>
+<table>
+<thead><tr><th>Category</th><th>Timing</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>Prevention</td><td>Before defects</td><td>Planning, FTR, training</td></tr>
+<tr><td>Appraisal</td><td>During production</td><td>Inspection, testing</td></tr>
+<tr><td>Internal failure</td><td>Before delivery</td><td>Rework, repair</td></tr>
+<tr><td>External failure</td><td>After delivery</td><td>Warranty, help-line</td></tr>
+</tbody>
+</table>
+<p><strong>Rule</strong>: External failure costs 10–100x more per defect than prevention.</p>
+
+<h3>1.3 SQA Activities (6)</h3>
+<ol>
+<li>Prepare SQA plan</li>
+<li>Participate in process description</li>
+<li>Review engineering activities for compliance</li>
+<li>Audit designated work products</li>
+<li>Ensure deviations documented and resolved</li>
+<li>Record noncompliance, report to management</li>
+</ol>
+
+<h3 id="sqa-ftr">1.4 FTR Exam Rules</h3>
+<table>
+<thead><tr><th>Rule</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Team size</td><td>3–5 people</td></tr>
+<tr><td>Prep per person</td><td>≤ 2 hours</td></tr>
+<tr><td>Meeting duration</td><td>&lt; 2 hours</td></tr>
+<tr><td>Focus</td><td>Product, not producer</td></tr>
+<tr><td>Catch rate</td><td>~80% of all errors</td></tr>
+</tbody>
+</table>
+<p>Roles: Presenter, Coordinator, Recorder, Reviewers</p>
+
+<h3 id="sqa-reliability">1.5 Reliability Formulas</h3>
+<pre><code>MTTF        = Total time / # failures
+MTBF        = MTTF + MTTR
+Availability = MTBF / (MTBF + MTTR)
+Reliability  = MTBF / (1 + MTBF)
+Defect Density = # defects / size (KLOC)
+</code></pre>
+<p><strong>Ex</strong>: MTTF=200h, MTTR=8h → Avail = 200/208 = 96.15%</p>
+
+<h3>1.6 Pareto Principle</h3>
+<p>80% of defects from 20% of causes. Fix "vital few" causes first.</p>
+
+<h3 id="sqa-cmmi">1.7 CMMI Maturity Levels</h3>
+<table>
+<thead><tr><th>Level</th><th>Name</th><th>Characteristic</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Initial</td><td>Chaotic, individual heroes</td></tr>
+<tr><td>2</td><td>Managed</td><td>Project mgmt in place; repeatable</td></tr>
+<tr><td>3</td><td>Defined</td><td>Org-wide processes; proactive</td></tr>
+<tr><td>4</td><td>Quant. Managed</td><td>Measured and controlled</td></tr>
+<tr><td>5</td><td>Optimizing</td><td>Continuous improvement</td></tr>
+</tbody>
+</table>
+
+</div><!-- end two-col -->
+
+<!-- CMMI Pyramid diagram (full width) -->
+<div class="full-width">
+<figure>
+<svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg" style="max-width:480px;font-family:sans-serif;">
+  <rect width="480" height="280" fill="var(--diagram-bg)" rx="8"/>
+  <text x="240" y="20" text-anchor="middle" fill="var(--diagram-text)" font-size="12" font-weight="bold">CMMI Maturity Pyramid</text>
+  <polygon points="50,265 430,265 390,225 90,225" fill="#e74c3c" opacity="0.8"/>
+  <text x="240" y="250" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Level 1: Initial — chaotic</text>
+  <polygon points="90,225 390,225 355,185 125,185" fill="#e67e22" opacity="0.8"/>
+  <text x="240" y="210" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Level 2: Managed — repeatable</text>
+  <polygon points="125,185 355,185 320,145 160,145" fill="#f1c40f" opacity="0.9"/>
+  <text x="240" y="169" text-anchor="middle" fill="#333" font-size="11" font-weight="bold">Level 3: Defined — proactive</text>
+  <polygon points="160,145 320,145 288,105 192,105" fill="#2ecc71" opacity="0.85"/>
+  <text x="240" y="130" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Level 4: Quantitatively Managed</text>
+  <polygon points="192,105 288,105 256,65 224,65" fill="#3498db" opacity="0.9"/>
+  <text x="240" y="90" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Level 5: Optimizing</text>
+  <defs>
+    <marker id="cmarrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="var(--diagram-stroke)"/>
+    </marker>
+  </defs>
+  <line x1="28" y1="265" x2="28" y2="65" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#cmarrow)"/>
+  <text x="18" y="170" fill="var(--diagram-text)" font-size="9" transform="rotate(-90,18,170)">Maturity</text>
+</svg>
+<figcaption>Figure: CMMI 5-Level Pyramid — Level 1 (base) to Level 5 (apex)</figcaption>
+</figure>
+</div>
+
+<div class="two-col">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<h2 id="testing">2. SOFTWARE TESTING</h2>
+
+<h3>2.1 Core Distinctions</h3>
+<table>
+<thead><tr><th>Concept</th><th>One-liner</th></tr></thead>
+<tbody>
+<tr><td>Verification</td><td>Conform to spec ("right way")</td></tr>
+<tr><td>Validation</td><td>Meet user needs ("right product")</td></tr>
+<tr><td>Regression testing</td><td>Rerun old tests after changes</td></tr>
+<tr><td>Static testing</td><td>No execution (inspections)</td></tr>
+<tr><td>Dynamic testing</td><td>Execute with test data</td></tr>
+</tbody>
+</table>
+<p><strong>Testing CANNOT prove absence of errors.</strong></p>
+
+<h3>2.2 Inspections vs. Dynamic Testing</h3>
+<table>
+<thead><tr><th>Aspect</th><th>Inspections</th><th>Dynamic</th></tr></thead>
+<tbody>
+<tr><td>System runs?</td><td>No</td><td>Yes</td></tr>
+<tr><td>Error masking</td><td>No</td><td>Yes</td></tr>
+<tr><td>Non-functional</td><td>Cannot check</td><td>Can check</td></tr>
+</tbody>
+</table>
+
+<h3 id="testing-stages">2.3 Testing Stages</h3>
+<table>
+<thead><tr><th>Stage</th><th>Who</th><th>Method</th></tr></thead>
+<tbody>
+<tr><td>Unit</td><td>Dev team</td><td>White+black box</td></tr>
+<tr><td>System</td><td>Dev team</td><td>Black box, use-cases</td></tr>
+<tr><td>Release</td><td>Separate team</td><td>Black box from spec</td></tr>
+<tr><td>Alpha</td><td>Users at dev site</td><td>Structured feedback</td></tr>
+<tr><td>Beta</td><td>External users (own site)</td><td>Real-world exposure</td></tr>
+<tr><td>Acceptance (UAT)</td><td>Customer</td><td>Accept/reject</td></tr>
+</tbody>
+</table>
+
+<h3 id="ep-bva">2.4 Equivalence Partitioning + BVA</h3>
+<p><strong>EP</strong>: one test per partition; <strong>BVA</strong>: boundary, -1, +1</p>
+<p>Range 1–100: partitions = {x&lt;1}, {1..100}, {x&gt;100}</p>
+<p>BVA points: <strong>0, 1, 2</strong> and <strong>99, 100, 101</strong></p>
+<p>EP representative: 50 (any mid-valid value)</p>
+
+<h3>2.5 Interface Error Types</h3>
+<table>
+<thead><tr><th>Type</th><th>Cause</th></tr></thead>
+<tbody>
+<tr><td>Misuse</td><td>Caller passes wrong params</td></tr>
+<tr><td>Misunderstanding</td><td>Wrong assumptions about callee</td></tr>
+<tr><td>Timing</td><td>Stale data from speed mismatch</td></tr>
+</tbody>
+</table>
+
+<h3>2.6 TDD Cycle</h3>
+<p>Fail test (red) → Write code (green) → Refactor → repeat</p>
+
+</div><!-- end two-col for testing -->
+
+<!-- Testing Pyramid diagram (full width) -->
+<div class="full-width">
+<figure id="testing-pyramid">
+<svg viewBox="0 0 500 240" xmlns="http://www.w3.org/2000/svg" style="max-width:500px;font-family:sans-serif;">
+  <rect width="500" height="240" fill="var(--diagram-bg)" rx="8"/>
+  <text x="250" y="20" text-anchor="middle" fill="var(--diagram-text)" font-size="12" font-weight="bold">Software Testing Levels Pyramid</text>
+  <polygon points="30,220 470,220 420,178 80,178" fill="#3498db" opacity="0.85"/>
+  <text x="250" y="204" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Unit Testing</text>
+  <text x="250" y="216" text-anchor="middle" fill="#fff" font-size="9">Individual functions; fastest; most tests</text>
+  <polygon points="80,178 420,178 370,136 130,136" fill="#2ecc71" opacity="0.85"/>
+  <text x="250" y="160" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Integration Testing</text>
+  <polygon points="130,136 370,136 320,94 180,94" fill="#e67e22" opacity="0.85"/>
+  <text x="250" y="119" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">System Testing</text>
+  <polygon points="180,94 320,94 276,52 224,52" fill="#e74c3c" opacity="0.85"/>
+  <text x="250" y="77" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Acceptance</text>
+  <line x1="20" y1="220" x2="20" y2="52" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#cmarrow)"/>
+  <text x="10" y="136" fill="var(--diagram-text)" font-size="9" transform="rotate(-90,10,136)">Cost to fix</text>
+</svg>
+<figcaption>Figure: Testing pyramid — unit at base (cheap), acceptance at apex (expensive per defect)</figcaption>
+</figure>
+</div>
+
+<!-- EP+BVA diagram -->
+<div class="full-width">
+<figure>
+<svg viewBox="0 0 620 150" xmlns="http://www.w3.org/2000/svg" style="max-width:620px;font-family:sans-serif;">
+  <rect width="620" height="150" fill="var(--diagram-bg)" rx="8"/>
+  <text x="310" y="20" text-anchor="middle" fill="var(--diagram-text)" font-size="12" font-weight="bold">EP + BVA for range 1..100</text>
+  <line x1="30" y1="70" x2="590" y2="70" stroke="var(--diagram-stroke)" stroke-width="2"/>
+  <rect x="30" y="52" width="180" height="36" fill="#e74c3c" opacity="0.2" rx="3"/>
+  <text x="120" y="45" text-anchor="middle" fill="var(--diagram-critical)" font-size="10" font-weight="bold">Invalid (below)</text>
+  <text x="120" y="98" text-anchor="middle" fill="var(--diagram-critical)" font-size="9">x &lt; 1</text>
+  <rect x="210" y="52" width="230" height="36" fill="#2ecc71" opacity="0.2" rx="3"/>
+  <text x="325" y="45" text-anchor="middle" fill="#27ae60" font-size="10" font-weight="bold">Valid (1..100)</text>
+  <text x="325" y="98" text-anchor="middle" fill="#27ae60" font-size="9">1 &le; x &le; 100</text>
+  <rect x="440" y="52" width="150" height="36" fill="#e74c3c" opacity="0.2" rx="3"/>
+  <text x="515" y="45" text-anchor="middle" fill="var(--diagram-critical)" font-size="10" font-weight="bold">Invalid (above)</text>
+  <text x="515" y="98" text-anchor="middle" fill="var(--diagram-critical)" font-size="9">x &gt; 100</text>
+  <line x1="210" y1="55" x2="210" y2="85" stroke="var(--diagram-accent)" stroke-width="2"/>
+  <line x1="440" y1="55" x2="440" y2="85" stroke="var(--diagram-accent)" stroke-width="2"/>
+  <circle cx="183" cy="70" r="5" fill="var(--diagram-critical)"/>
+  <text x="183" y="118" text-anchor="middle" fill="var(--diagram-critical)" font-size="9">0</text>
+  <circle cx="210" cy="70" r="5" fill="var(--diagram-accent)"/>
+  <text x="210" y="118" text-anchor="middle" fill="var(--diagram-accent)" font-size="9">1</text>
+  <circle cx="237" cy="70" r="5" fill="var(--diagram-accent)"/>
+  <text x="237" y="118" text-anchor="middle" fill="var(--diagram-accent)" font-size="9">2</text>
+  <circle cx="325" cy="70" r="5" fill="#27ae60"/>
+  <text x="325" y="118" text-anchor="middle" fill="#27ae60" font-size="9">50</text>
+  <circle cx="413" cy="70" r="5" fill="var(--diagram-accent)"/>
+  <text x="413" y="118" text-anchor="middle" fill="var(--diagram-accent)" font-size="9">99</text>
+  <circle cx="440" cy="70" r="5" fill="var(--diagram-accent)"/>
+  <text x="440" y="118" text-anchor="middle" fill="var(--diagram-accent)" font-size="9">100</text>
+  <circle cx="467" cy="70" r="5" fill="var(--diagram-critical)"/>
+  <text x="467" y="118" text-anchor="middle" fill="var(--diagram-critical)" font-size="9">101</text>
+  <text x="30" y="140" fill="var(--diagram-critical)" font-size="8">Red = BVA invalid boundary points</text>
+  <text x="210" y="140" fill="var(--diagram-accent)" font-size="8">Blue = valid boundary BVA points</text>
+  <text x="390" y="140" fill="#27ae60" font-size="8">Green = EP representative</text>
+</svg>
+<figcaption>Figure: EP + BVA number line for range 1–100. Red = invalid boundary; blue = valid boundary; green = EP mid-point.</figcaption>
+</figure>
+</div>
+
+<div class="two-col">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<h2 id="whitebox">3. WHITE-BOX TESTING</h2>
+
+<h3>3.1 White-Box vs. Black-Box</h3>
+<table>
+<thead><tr><th>Aspect</th><th>White-Box</th><th>Black-Box</th></tr></thead>
+<tbody>
+<tr><td>Basis</td><td>Internal code</td><td>External spec</td></tr>
+<tr><td>Also called</td><td>Structural, glass-box</td><td>Functional, behavioral</td></tr>
+<tr><td>Level</td><td>Unit, component</td><td>System, acceptance</td></tr>
+</tbody>
+</table>
+
+<h3 id="coverage">3.2 Coverage Hierarchy (weak → strong)</h3>
+<pre><code>Statement &lt; Branch &lt; Condition &lt; Branch/Condition
+  &lt; Compound Condition (MCC: 2^n combos)
+  &lt; Path Coverage (impractical)
+
+Data-flow:
+  All-Defs &lt; All-Uses &lt; All-DU-Paths &lt; Path
+
+All-Uses subsumes Branch (p-uses cover predicates)
+</code></pre>
+
+<h3 id="vg">3.3 V(G) Cyclomatic Complexity</h3>
+<pre><code>V(G) = E - N + 2
+V(G) = P + 1
+V(G) = # regions (planar graph, incl. outer)
+</code></pre>
+<p><strong>V(G) ≤ 10</strong> = low risk | 11–20 = moderate | &gt;20 high | &gt;50 redesign</p>
+<p><strong>V(G) = # basis paths required for full branch+statement coverage</strong></p>
+<p><strong>Ex</strong>: E=8, N=7 → V(G) = 3; P=2 → V(G) = 3 ✓</p>
+
+<h3>3.4 Basis Path Testing</h3>
+<ol>
+<li>Draw CFG</li>
+<li>Compute V(G)</li>
+<li>Baseline path (normal execution)</li>
+<li>Flip ONE decision at a time for each additional path</li>
+<li>Design test for each path</li>
+</ol>
+<p>While body ≤ 1 execution; repeat-until ≤ 2 in a basis path.</p>
+
+<h3 id="loop">3.5 Loop Coverage (6 cases)</h3>
+<table>
+<thead><tr><th>Iterations</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Skip; check preconditions</td></tr>
+<tr><td>1</td><td>Lower bound; init check</td></tr>
+<tr><td>2</td><td>Re-initialization check</td></tr>
+<tr><td>t (typical)</td><td>Typical behavior</td></tr>
+<tr><td>max</td><td>Upper valid bound</td></tr>
+<tr><td>max+1</td><td>Overflow/exceed bound</td></tr>
+</tbody>
+</table>
+
+<h3 id="dataflow">3.6 Data-Flow Terms</h3>
+<table>
+<thead><tr><th>Term</th><th>Definition</th></tr></thead>
+<tbody>
+<tr><td>def</td><td>LHS assignment / input / call-by-ref</td></tr>
+<tr><td>c-use</td><td>RHS / function arg / output</td></tr>
+<tr><td>p-use</td><td>In branch condition/predicate</td></tr>
+<tr><td>def-clear path</td><td>No redefinition between def and use</td></tr>
+<tr><td>DU-pair</td><td>(def node d, use u) with def-clear path</td></tr>
+<tr><td>All-Defs</td><td>Each def reaches at least one use</td></tr>
+<tr><td>All-Uses</td><td>Each def reaches every use</td></tr>
+</tbody>
+</table>
+<p><strong>All-Defs does NOT imply All-Uses.</strong></p>
+
+<h3>3.7 White-Box Traps</h3>
+<ul>
+<li>All 3 V(G) formulas must agree — recount if not</li>
+<li>Exit node IS a node — include in N</li>
+<li>2 edges per if-statement (T and F)</li>
+<li>Basis paths = exactly V(G)</li>
+<li>Compound condition n → 2^n combos</li>
+</ul>
+
+</div><!-- end two-col whitebox -->
+
+<!-- CFG Diagram -->
+<div class="full-width">
+<figure id="cfg-diagram">
+<svg viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" style="max-width:520px;font-family:sans-serif;">
+  <defs>
+    <marker id="cfga" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="var(--diagram-stroke)"/>
+    </marker>
+    <marker id="cfga-r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="var(--diagram-critical)"/>
+    </marker>
+  </defs>
+  <rect width="520" height="380" fill="var(--diagram-bg)" rx="8"/>
+  <text x="260" y="20" text-anchor="middle" fill="var(--diagram-text)" font-size="12" font-weight="bold">Sample CFG: if/while — V(G) = E-N+2 = 4</text>
+  <circle cx="260" cy="50" r="18" fill="var(--diagram-fill)" stroke="var(--diagram-accent)" stroke-width="2"/>
+  <text x="260" y="54" text-anchor="middle" fill="var(--diagram-text)" font-size="10">1</text>
+  <circle cx="260" cy="105" r="18" fill="#fff3cd" stroke="var(--diagram-accent)" stroke-width="2"/>
+  <text x="260" y="109" text-anchor="middle" fill="var(--diagram-text)" font-size="10">2</text>
+  <circle cx="175" cy="155" r="18" fill="var(--diagram-fill)" stroke="var(--diagram-accent)" stroke-width="2"/>
+  <text x="175" y="159" text-anchor="middle" fill="var(--diagram-text)" font-size="10">3</text>
+  <circle cx="260" cy="205" r="18" fill="var(--diagram-fill)" stroke="var(--diagram-accent)" stroke-width="2"/>
+  <text x="260" y="209" text-anchor="middle" fill="var(--diagram-text)" font-size="10">4</text>
+  <circle cx="260" cy="260" r="18" fill="#fff3cd" stroke="var(--diagram-accent)" stroke-width="2"/>
+  <text x="260" y="264" text-anchor="middle" fill="var(--diagram-text)" font-size="10">5</text>
+  <circle cx="175" cy="305" r="18" fill="var(--diagram-fill)" stroke="var(--diagram-accent)" stroke-width="2"/>
+  <text x="175" y="309" text-anchor="middle" fill="var(--diagram-text)" font-size="10">6</text>
+  <circle cx="175" cy="350" r="18" fill="var(--diagram-fill)" stroke="var(--diagram-accent)" stroke-width="2"/>
+  <text x="175" y="354" text-anchor="middle" fill="var(--diagram-text)" font-size="10">7</text>
+  <circle cx="260" cy="320" r="18" fill="var(--diagram-fill)" stroke="var(--diagram-accent)" stroke-width="2"/>
+  <text x="260" y="324" text-anchor="middle" fill="var(--diagram-text)" font-size="10">9</text>
+  <line x1="260" y1="68" x2="260" y2="87" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#cfga)"/>
+  <line x1="245" y1="118" x2="190" y2="140" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#cfga)"/>
+  <text x="210" y="127" fill="var(--diagram-text)" font-size="9">T</text>
+  <line x1="268" y1="122" x2="263" y2="187" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#cfga)"/>
+  <text x="276" y="155" fill="var(--diagram-text)" font-size="9">F</text>
+  <line x1="190" y1="168" x2="246" y2="192" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#cfga)"/>
+  <line x1="260" y1="223" x2="260" y2="242" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#cfga)"/>
+  <line x1="245" y1="273" x2="190" y2="290" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#cfga)"/>
+  <text x="208" y="280" fill="var(--diagram-text)" font-size="9">T</text>
+  <line x1="272" y1="275" x2="265" y2="302" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#cfga)"/>
+  <text x="280" y="290" fill="var(--diagram-text)" font-size="9">F</text>
+  <line x1="175" y1="323" x2="175" y2="332" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#cfga)"/>
+  <path d="M155,348 Q100,320 100,260 Q100,245 242,248" stroke="var(--diagram-critical)" stroke-width="1.5" fill="none" marker-end="url(#cfga-r)"/>
+  <text x="75" y="300" fill="var(--diagram-critical)" font-size="8">back edge</text>
+  <text x="300" y="54" fill="var(--diagram-text)" font-size="8">read(X,Y)</text>
+  <text x="300" y="109" fill="var(--diagram-text)" font-size="8">if Y&lt;=0</text>
+  <text x="108" y="159" fill="var(--diagram-text)" font-size="8">Y:=-Y</text>
+  <text x="300" y="265" fill="var(--diagram-text)" font-size="8">while Y&gt;0</text>
+  <text x="108" y="309" fill="var(--diagram-text)" font-size="8">read(X)</text>
+  <text x="108" y="354" fill="var(--diagram-text)" font-size="8">Y:=Y-1</text>
+  <text x="300" y="324" fill="var(--diagram-text)" font-size="8">output(X)</text>
+</svg>
+<figcaption>Figure: CFG with if (node 2) and while (node 5). Yellow = predicate nodes. Red back-edge = loop. V(G) = 4.</figcaption>
+</figure>
+</div>
+
+<!-- Subsumption diagram -->
+<div class="full-width">
+<figure id="subsumption">
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" style="max-width:600px;font-family:sans-serif;">
+  <defs>
+    <marker id="sarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+  <rect width="600" height="300" fill="var(--diagram-bg)" rx="8"/>
+  <text x="300" y="20" text-anchor="middle" fill="var(--diagram-text)" font-size="12" font-weight="bold">Coverage Subsumption Hierarchy (arrow = "stronger")</text>
+  <rect x="220" y="32" width="160" height="28" rx="5" fill="var(--diagram-accent)" opacity="0.9"/>
+  <text x="300" y="51" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Path Coverage</text>
+  <rect x="220" y="86" width="160" height="28" rx="5" fill="var(--diagram-accent)" opacity="0.75"/>
+  <text x="300" y="105" text-anchor="middle" fill="#fff" font-size="11">All-DU-Paths</text>
+  <rect x="220" y="140" width="160" height="28" rx="5" fill="var(--diagram-accent)" opacity="0.6"/>
+  <text x="300" y="159" text-anchor="middle" fill="#fff" font-size="11">All-Uses</text>
+  <rect x="55" y="194" width="145" height="28" rx="5" fill="#8e44ad" opacity="0.7"/>
+  <text x="127" y="213" text-anchor="middle" fill="#fff" font-size="10">Branch/Condition</text>
+  <rect x="400" y="194" width="145" height="28" rx="5" fill="#27ae60" opacity="0.7"/>
+  <text x="472" y="213" text-anchor="middle" fill="#fff" font-size="11">All-Defs</text>
+  <rect x="55" y="248" width="145" height="28" rx="5" fill="#8e44ad" opacity="0.5"/>
+  <text x="127" y="267" text-anchor="middle" fill="#fff" font-size="11">Branch Coverage</text>
+  <rect x="400" y="248" width="145" height="28" rx="5" fill="#27ae60" opacity="0.5"/>
+  <text x="472" y="267" text-anchor="middle" fill="#fff" font-size="11">Statement Coverage</text>
+  <line x1="300" y1="60" x2="300" y2="86" stroke="var(--diagram-accent)" stroke-width="1.5" marker-end="url(#sarr)"/>
+  <line x1="300" y1="114" x2="300" y2="140" stroke="var(--diagram-accent)" stroke-width="1.5" marker-end="url(#sarr)"/>
+  <line x1="278" y1="168" x2="170" y2="194" stroke="var(--diagram-accent)" stroke-width="1.5" marker-end="url(#sarr)"/>
+  <line x1="322" y1="168" x2="422" y2="194" stroke="var(--diagram-accent)" stroke-width="1.5" marker-end="url(#sarr)"/>
+  <line x1="127" y1="222" x2="127" y2="248" stroke="#8e44ad" stroke-width="1.5" marker-end="url(#sarr)"/>
+  <line x1="472" y1="222" x2="472" y2="248" stroke="#27ae60" stroke-width="1.5" marker-end="url(#sarr)"/>
+  <text x="300" y="290" text-anchor="middle" fill="var(--diagram-text)" font-size="9">Arrow direction: "is subsumed by" = "stronger criterion at head"</text>
+</svg>
+<figcaption>Figure: Subsumption hierarchy. Path Coverage is strongest. All-Uses subsumes both Branch/Condition and All-Defs.</figcaption>
+</figure>
+</div>
+
+<div class="two-col">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<h2 id="spm">4. SOFTWARE PROJECT MANAGEMENT (SPM)</h2>
+
+<h3 id="financial">4.1 Financial Formulas</h3>
+<pre><code>Net Profit   = Total Income - Total Costs
+Payback      = Investment / Annual Net Cash Flow
+ROI          = (Avg Annual Profit / Investment) x 100%
+PV           = Cash_t x 1/(1+r)^t
+NPV          = sum of all PV values
+</code></pre>
+<p>NPV&gt;0 → accept | Year 0 discount = 1.0 | Higher rate → lower NPV</p>
+
+<h3 id="cpm">4.2 Critical Path Method</h3>
+<pre><code>EF = ES + Duration      (forward pass)
+LS = LF - Duration      (backward pass)
+Slack = LS - ES = LF - EF
+Critical: Slack = 0
+Duration = longest path
+</code></pre>
+
+<h3 id="pert">4.3 PERT Formulas</h3>
+<pre><code>te = (a + 4m + b) / 6
+σ  = (b - a) / 6
+σ² = ((b - a) / 6)²
+T_path = Σ te
+σ²_path = Σ σ²_i    (NOT Σ σ)
+Z = (T_D - T_path) / σ_path
+</code></pre>
+<table>
+<thead><tr><th>Z</th><th>Prob</th></tr></thead>
+<tbody>
+<tr><td>0.0</td><td>50.00%</td></tr>
+<tr><td>0.5</td><td>69.15%</td></tr>
+<tr><td>1.0</td><td>84.13%</td></tr>
+<tr><td>1.5</td><td>93.32%</td></tr>
+<tr><td>2.0</td><td>97.72%</td></tr>
+<tr><td>2.5</td><td>99.38%</td></tr>
+</tbody>
+</table>
+
+<h3 id="fp">4.4 Function Points</h3>
+<table>
+<thead><tr><th>Type</th><th>S</th><th>A</th><th>C</th></tr></thead>
+<tbody>
+<tr><td>EI</td><td>3</td><td>4</td><td>6</td></tr>
+<tr><td>EO</td><td>4</td><td>5</td><td>7</td></tr>
+<tr><td>EQ</td><td>3</td><td>4</td><td>6</td></tr>
+<tr><td>ILF</td><td>7</td><td>10</td><td>15</td></tr>
+<tr><td>EIF</td><td>5</td><td>7</td><td>10</td></tr>
+</tbody>
+</table>
+<pre><code>UFP = Σ (count x weight)
+VAF = 0.65 + 0.01 x TDI   (TDI range 0–70)
+AFP = UFP x VAF
+</code></pre>
+<p>TDI=0→VAF=0.65 | TDI=35→VAF=1.00 | TDI=70→VAF=1.35</p>
+
+<h3 id="cocomo">4.5 COCOMO</h3>
+<pre><code>PM   = a x (KLOC)^b
+TDEV = 2.5 x (PM)^d   (c=2.5 always)
+Staff = PM / TDEV
+PM_adj = PM_basic x EAF
+</code></pre>
+<table>
+<thead><tr><th>Type</th><th>a</th><th>b</th><th>d</th></tr></thead>
+<tbody>
+<tr><td>Organic</td><td>2.4</td><td>1.05</td><td>0.38</td></tr>
+<tr><td>Semi-det.</td><td>3.0</td><td>1.12</td><td>0.35</td></tr>
+<tr><td>Embedded</td><td>3.6</td><td>1.20</td><td>0.32</td></tr>
+</tbody>
+</table>
+
+<h3 id="evm">4.6 EVM Formulas</h3>
+<table>
+<thead><tr><th>Formula</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>CV = EV - AC</td><td>&gt;0 under budget</td></tr>
+<tr><td>SV = EV - PV</td><td>&gt;0 ahead of schedule</td></tr>
+<tr><td>CPI = EV/AC</td><td>&gt;1 efficient</td></tr>
+<tr><td>SPI = EV/PV</td><td>&gt;1 ahead</td></tr>
+<tr><td>EAC = BAC/CPI</td><td>Default forecast</td></tr>
+<tr><td>EAC = AC+(BAC-EV)</td><td>Variant 2</td></tr>
+<tr><td>ETC = EAC - AC</td><td>Remaining cost</td></tr>
+<tr><td>VAC = BAC - EAC</td><td>&gt;0 under at end</td></tr>
+</tbody>
+</table>
+<p><strong>Ex</strong>: BAC=200K, PV=120K, EV=100K, AC=110K → CV=-10K, SV=-20K, CPI=0.909, EAC=220K</p>
+
+<h3 id="risk">4.7 Risk</h3>
+<pre><code>Risk Exposure = Likelihood x Impact (1–10 each)
+</code></pre>
+<p>Strategies: Avoidance / Minimization / Contingency</p>
+<p>Process: Identify → Analyze → Plan → Monitor</p>
+
+<h3>4.8 Resource Scheduling</h3>
+<table>
+<thead><tr><th>Constraint</th><th>Strategy</th></tr></thead>
+<tbody>
+<tr><td>Time-constrained</td><td>Resource smoothing (use slack)</td></tr>
+<tr><td>Resource-constrained</td><td>Parallel method: min-slack, min-duration, min-ID</td></tr>
+</tbody>
+</table>
+
+</div><!-- end two-col spm -->
+
+<!-- PERT Network -->
+<div class="full-width">
+<figure id="pert-network">
+<svg viewBox="0 0 620 230" xmlns="http://www.w3.org/2000/svg" style="max-width:620px;font-family:sans-serif;">
+  <defs>
+    <marker id="pa" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="var(--diagram-stroke)"/>
+    </marker>
+    <marker id="cpa" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="var(--diagram-critical)"/>
+    </marker>
+  </defs>
+  <rect width="620" height="230" fill="var(--diagram-bg)" rx="8"/>
+  <text x="310" y="20" text-anchor="middle" fill="var(--diagram-text)" font-size="12" font-weight="bold">PERT Network — Critical Path (red) = 16 days</text>
+  <circle cx="40" cy="115" r="20" fill="var(--diagram-fill)" stroke="var(--diagram-accent)" stroke-width="2"/>
+  <text x="40" y="119" text-anchor="middle" fill="var(--diagram-text)" font-size="9" font-weight="bold">Start</text>
+  <circle cx="180" cy="55" r="20" fill="var(--diagram-fill)" stroke="var(--diagram-stroke)" stroke-width="1.5"/>
+  <text x="180" y="59" text-anchor="middle" fill="var(--diagram-text)" font-size="12" font-weight="bold">A</text>
+  <circle cx="180" cy="115" r="20" fill="#fadbd8" stroke="var(--diagram-critical)" stroke-width="2"/>
+  <text x="180" y="119" text-anchor="middle" fill="var(--diagram-critical)" font-size="12" font-weight="bold">B</text>
+  <circle cx="180" cy="175" r="20" fill="var(--diagram-fill)" stroke="var(--diagram-stroke)" stroke-width="1.5"/>
+  <text x="180" y="179" text-anchor="middle" fill="var(--diagram-text)" font-size="12" font-weight="bold">C</text>
+  <circle cx="350" cy="115" r="20" fill="#fadbd8" stroke="var(--diagram-critical)" stroke-width="2"/>
+  <text x="350" y="119" text-anchor="middle" fill="var(--diagram-critical)" font-size="12" font-weight="bold">E</text>
+  <circle cx="350" cy="55" r="20" fill="var(--diagram-fill)" stroke="var(--diagram-stroke)" stroke-width="1.5"/>
+  <text x="350" y="59" text-anchor="middle" fill="var(--diagram-text)" font-size="12" font-weight="bold">D</text>
+  <circle cx="490" cy="115" r="20" fill="#fadbd8" stroke="var(--diagram-critical)" stroke-width="2"/>
+  <text x="490" y="119" text-anchor="middle" fill="var(--diagram-critical)" font-size="12" font-weight="bold">H</text>
+  <circle cx="580" cy="115" r="20" fill="var(--diagram-fill)" stroke="var(--diagram-accent)" stroke-width="2"/>
+  <text x="580" y="119" text-anchor="middle" fill="var(--diagram-text)" font-size="9" font-weight="bold">End</text>
+  <line x1="60" y1="104" x2="160" y2="67" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#pa)"/>
+  <text x="100" y="77" fill="var(--diagram-text)" font-size="8">A=4d</text>
+  <line x1="60" y1="126" x2="160" y2="165" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#pa)"/>
+  <text x="90" y="158" fill="var(--diagram-text)" font-size="8">C=3d</text>
+  <line x1="200" y1="55" x2="330" y2="55" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#pa)"/>
+  <text x="265" y="48" fill="var(--diagram-text)" font-size="8">D=5d</text>
+  <line x1="370" y1="64" x2="473" y2="103" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#pa)"/>
+  <line x1="200" y1="167" x2="462" y2="130" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#pa)"/>
+  <text x="330" y="165" fill="var(--diagram-text)" font-size="8">F=2d</text>
+  <line x1="60" y1="115" x2="160" y2="115" stroke="var(--diagram-critical)" stroke-width="2.5" marker-end="url(#cpa)"/>
+  <text x="110" y="107" fill="var(--diagram-critical)" font-size="9" font-weight="bold">B=6d</text>
+  <line x1="200" y1="115" x2="330" y2="115" stroke="var(--diagram-critical)" stroke-width="2.5" marker-end="url(#cpa)"/>
+  <text x="265" y="107" fill="var(--diagram-critical)" font-size="9" font-weight="bold">E=7d</text>
+  <line x1="370" y1="115" x2="470" y2="115" stroke="var(--diagram-critical)" stroke-width="2.5" marker-end="url(#cpa)"/>
+  <text x="420" y="107" fill="var(--diagram-critical)" font-size="9" font-weight="bold">H=3d</text>
+  <line x1="510" y1="115" x2="560" y2="115" stroke="var(--diagram-critical)" stroke-width="2.5" marker-end="url(#cpa)"/>
+  <line x1="30" y1="210" x2="65" y2="210" stroke="var(--diagram-critical)" stroke-width="2.5"/>
+  <text x="70" y="214" fill="var(--diagram-critical)" font-size="9">Critical: B-E-H (16d)</text>
+  <line x1="240" y1="210" x2="275" y2="210" stroke="var(--diagram-stroke)" stroke-width="1.5"/>
+  <text x="280" y="214" fill="var(--diagram-text)" font-size="9">Non-critical (has slack)</text>
+</svg>
+<figcaption>Figure: PERT network. Red = critical path B→E→H = 16 days (longest path). Delays on red path delay project.</figcaption>
+</figure>
+</div>
+
+<!-- EVM Curves -->
+<div class="full-width">
+<figure id="evm-curves">
+<svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" style="max-width:600px;font-family:sans-serif;">
+  <rect width="600" height="250" fill="var(--diagram-bg)" rx="8"/>
+  <text x="300" y="20" text-anchor="middle" fill="var(--diagram-text)" font-size="12" font-weight="bold">EVM: PV, EV, AC over Time</text>
+  <line x1="60" y1="210" x2="570" y2="210" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#pa)"/>
+  <line x1="60" y1="210" x2="60" y2="30" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#pa)"/>
+  <text x="300" y="228" text-anchor="middle" fill="var(--diagram-text)" font-size="9">Time</text>
+  <text x="20" y="120" fill="var(--diagram-text)" font-size="9" transform="rotate(-90,20,120)">Cost ($)</text>
+  <line x1="60" y1="170" x2="570" y2="170" stroke="var(--diagram-grid)" stroke-width="0.5" stroke-dasharray="3,3"/>
+  <line x1="60" y1="120" x2="570" y2="120" stroke="var(--diagram-grid)" stroke-width="0.5" stroke-dasharray="3,3"/>
+  <line x1="60" y1="70" x2="570" y2="70" stroke="var(--diagram-grid)" stroke-width="0.5" stroke-dasharray="3,3"/>
+  <text x="53" y="213" text-anchor="end" fill="var(--diagram-text)" font-size="8">0</text>
+  <text x="53" y="173" text-anchor="end" fill="var(--diagram-text)" font-size="8">50K</text>
+  <text x="53" y="123" text-anchor="end" fill="var(--diagram-text)" font-size="8">100K</text>
+  <text x="53" y="73" text-anchor="end" fill="var(--diagram-text)" font-size="8">150K</text>
+  <!-- Now line -->
+  <line x1="320" y1="40" x2="320" y2="210" stroke="var(--diagram-grid)" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="322" y="38" fill="var(--diagram-text)" font-size="8">Now (t=6)</text>
+  <!-- PV curve -->
+  <polyline points="60,210 120,195 180,180 240,163 300,143 320,130 380,108 440,85 520,60" fill="none" stroke="#3498db" stroke-width="2.5"/>
+  <text x="530" y="58" fill="#3498db" font-size="10" font-weight="bold">PV</text>
+  <!-- EV curve (below PV) -->
+  <polyline points="60,210 120,200 180,188 240,172 300,155 320,145 370,125 420,110" fill="none" stroke="#27ae60" stroke-width="2.5" stroke-dasharray="7,2"/>
+  <text x="430" y="107" fill="#27ae60" font-size="10" font-weight="bold">EV</text>
+  <!-- AC curve (between EV and PV) -->
+  <polyline points="60,210 120,198 180,184 240,168 300,150 320,140 370,119 420,103" fill="none" stroke="var(--diagram-critical)" stroke-width="2.5" stroke-dasharray="3,3"/>
+  <text x="430" y="100" fill="var(--diagram-critical)" font-size="10" font-weight="bold">AC</text>
+  <!-- SV annotation -->
+  <line x1="310" y1="130" x2="310" y2="145" stroke="var(--diagram-critical)" stroke-width="1.5"/>
+  <line x1="306" y1="130" x2="314" y2="130" stroke="var(--diagram-critical)" stroke-width="1"/>
+  <line x1="306" y1="145" x2="314" y2="145" stroke="var(--diagram-critical)" stroke-width="1"/>
+  <text x="300" y="140" text-anchor="end" fill="var(--diagram-critical)" font-size="7">SV=-20K</text>
+  <!-- CV annotation -->
+  <line x1="330" y1="140" x2="330" y2="147" stroke="#e67e22" stroke-width="1.5"/>
+  <text x="338" y="147" fill="#e67e22" font-size="7">CV=-10K</text>
+</svg>
+<figcaption>Figure: EVM curves. At "Now": PV=120K, EV=100K, AC=110K. SV=EV-PV=-20K (behind); CV=EV-AC=-10K (over budget).</figcaption>
+</figure>
+</div>
+
+<!-- Risk Matrix -->
+<div class="full-width">
+<figure id="risk-matrix">
+<svg viewBox="0 0 500 295" xmlns="http://www.w3.org/2000/svg" style="max-width:500px;font-family:sans-serif;">
+  <rect width="500" height="295" fill="var(--diagram-bg)" rx="8"/>
+  <text x="250" y="20" text-anchor="middle" fill="var(--diagram-text)" font-size="12" font-weight="bold">Risk Matrix: Probability x Impact (5x5)</text>
+  <text x="250" y="290" text-anchor="middle" fill="var(--diagram-text)" font-size="9">Impact →</text>
+  <text x="18" y="160" fill="var(--diagram-text)" font-size="9" transform="rotate(-90,18,160)">Probability →</text>
+  <text x="102" y="43" text-anchor="middle" fill="var(--diagram-text)" font-size="8">Negligible</text>
+  <text x="182" y="43" text-anchor="middle" fill="var(--diagram-text)" font-size="8">Minor</text>
+  <text x="262" y="43" text-anchor="middle" fill="var(--diagram-text)" font-size="8">Moderate</text>
+  <text x="342" y="43" text-anchor="middle" fill="var(--diagram-text)" font-size="8">Major</text>
+  <text x="422" y="43" text-anchor="middle" fill="var(--diagram-text)" font-size="8">Severe</text>
+  <text x="65" y="74" text-anchor="middle" fill="var(--diagram-text)" font-size="8">Almost Certain</text>
+  <text x="65" y="122" text-anchor="middle" fill="var(--diagram-text)" font-size="8">Likely</text>
+  <text x="65" y="170" text-anchor="middle" fill="var(--diagram-text)" font-size="8">Possible</text>
+  <text x="65" y="218" text-anchor="middle" fill="var(--diagram-text)" font-size="8">Unlikely</text>
+  <text x="65" y="262" text-anchor="middle" fill="var(--diagram-text)" font-size="8">Rare</text>
+  <!-- Row 5 -->
+  <rect x="82" y="50" width="80" height="45" fill="#f1c40f" opacity="0.7" rx="2"/><text x="122" y="77" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">5</text>
+  <rect x="162" y="50" width="80" height="45" fill="#e67e22" opacity="0.7" rx="2"/><text x="202" y="77" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">10</text>
+  <rect x="242" y="50" width="80" height="45" fill="#e74c3c" opacity="0.7" rx="2"/><text x="282" y="77" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">15</text>
+  <rect x="322" y="50" width="80" height="45" fill="#e74c3c" opacity="0.85" rx="2"/><text x="362" y="77" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">20</text>
+  <rect x="402" y="50" width="80" height="45" fill="#c0392b" opacity="0.9" rx="2"/><text x="442" y="77" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">25</text>
+  <!-- Row 4 -->
+  <rect x="82" y="99" width="80" height="45" fill="#2ecc71" opacity="0.7" rx="2"/><text x="122" y="126" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">4</text>
+  <rect x="162" y="99" width="80" height="45" fill="#f1c40f" opacity="0.7" rx="2"/><text x="202" y="126" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">8</text>
+  <rect x="242" y="99" width="80" height="45" fill="#e67e22" opacity="0.7" rx="2"/><text x="282" y="126" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">12</text>
+  <rect x="322" y="99" width="80" height="45" fill="#e74c3c" opacity="0.7" rx="2"/><text x="362" y="126" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">16</text>
+  <rect x="402" y="99" width="80" height="45" fill="#e74c3c" opacity="0.85" rx="2"/><text x="442" y="126" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">20</text>
+  <!-- Row 3 -->
+  <rect x="82" y="148" width="80" height="45" fill="#2ecc71" opacity="0.7" rx="2"/><text x="122" y="175" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">3</text>
+  <rect x="162" y="148" width="80" height="45" fill="#2ecc71" opacity="0.6" rx="2"/><text x="202" y="175" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">6</text>
+  <rect x="242" y="148" width="80" height="45" fill="#f1c40f" opacity="0.7" rx="2"/><text x="282" y="175" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">9</text>
+  <rect x="322" y="148" width="80" height="45" fill="#e67e22" opacity="0.7" rx="2"/><text x="362" y="175" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">12</text>
+  <rect x="402" y="148" width="80" height="45" fill="#e74c3c" opacity="0.7" rx="2"/><text x="442" y="175" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">15</text>
+  <!-- Row 2 -->
+  <rect x="82" y="197" width="80" height="40" fill="#27ae60" opacity="0.6" rx="2"/><text x="122" y="221" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">2</text>
+  <rect x="162" y="197" width="80" height="40" fill="#27ae60" opacity="0.55" rx="2"/><text x="202" y="221" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">4</text>
+  <rect x="242" y="197" width="80" height="40" fill="#2ecc71" opacity="0.6" rx="2"/><text x="282" y="221" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">6</text>
+  <rect x="322" y="197" width="80" height="40" fill="#f1c40f" opacity="0.7" rx="2"/><text x="362" y="221" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">8</text>
+  <rect x="402" y="197" width="80" height="40" fill="#e67e22" opacity="0.7" rx="2"/><text x="442" y="221" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">10</text>
+  <!-- Row 1 -->
+  <rect x="82" y="241" width="80" height="28" fill="#27ae60" opacity="0.5" rx="2"/><text x="122" y="259" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">1</text>
+  <rect x="162" y="241" width="80" height="28" fill="#27ae60" opacity="0.5" rx="2"/><text x="202" y="259" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">2</text>
+  <rect x="242" y="241" width="80" height="28" fill="#2ecc71" opacity="0.55" rx="2"/><text x="282" y="259" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">3</text>
+  <rect x="322" y="241" width="80" height="28" fill="#2ecc71" opacity="0.6" rx="2"/><text x="362" y="259" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">4</text>
+  <rect x="402" y="241" width="80" height="28" fill="#f1c40f" opacity="0.7" rx="2"/><text x="442" y="259" text-anchor="middle" fill="#333" font-size="10" font-weight="bold">5</text>
+</svg>
+<figcaption>Figure: Risk Matrix (Prob x Impact). Cell = Prob x Impact score. Green=low, Yellow=medium, Orange=high, Red=extreme.</figcaption>
+</figure>
+</div>
+
+<!-- Gantt Chart -->
+<div class="full-width">
+<figure id="gantt">
+<svg viewBox="0 0 620 185" xmlns="http://www.w3.org/2000/svg" style="max-width:620px;font-family:sans-serif;">
+  <rect width="620" height="185" fill="var(--diagram-bg)" rx="8"/>
+  <text x="310" y="18" text-anchor="middle" fill="var(--diagram-text)" font-size="12" font-weight="bold">Sample Gantt Chart (4 tasks, weeks 1–10)</text>
+  <text x="160" y="36" text-anchor="middle" fill="var(--diagram-text)" font-size="8">W1</text>
+  <text x="210" y="36" text-anchor="middle" fill="var(--diagram-text)" font-size="8">W2</text>
+  <text x="260" y="36" text-anchor="middle" fill="var(--diagram-text)" font-size="8">W3</text>
+  <text x="310" y="36" text-anchor="middle" fill="var(--diagram-text)" font-size="8">W4</text>
+  <text x="360" y="36" text-anchor="middle" fill="var(--diagram-text)" font-size="8">W5</text>
+  <text x="410" y="36" text-anchor="middle" fill="var(--diagram-text)" font-size="8">W6</text>
+  <text x="460" y="36" text-anchor="middle" fill="var(--diagram-text)" font-size="8">W7</text>
+  <text x="510" y="36" text-anchor="middle" fill="var(--diagram-text)" font-size="8">W8</text>
+  <text x="560" y="36" text-anchor="middle" fill="var(--diagram-text)" font-size="8">W9</text>
+  <text x="610" y="36" text-anchor="middle" fill="var(--diagram-text)" font-size="8">W10</text>
+  <line x1="135" y1="38" x2="135" y2="170" stroke="var(--diagram-grid)" stroke-width="0.5"/>
+  <line x1="185" y1="38" x2="185" y2="170" stroke="var(--diagram-grid)" stroke-width="0.5"/>
+  <line x1="235" y1="38" x2="235" y2="170" stroke="var(--diagram-grid)" stroke-width="0.5"/>
+  <line x1="285" y1="38" x2="285" y2="170" stroke="var(--diagram-grid)" stroke-width="0.5"/>
+  <line x1="335" y1="38" x2="335" y2="170" stroke="var(--diagram-grid)" stroke-width="0.5"/>
+  <line x1="385" y1="38" x2="385" y2="170" stroke="var(--diagram-grid)" stroke-width="0.5"/>
+  <line x1="435" y1="38" x2="435" y2="170" stroke="var(--diagram-grid)" stroke-width="0.5"/>
+  <line x1="485" y1="38" x2="485" y2="170" stroke="var(--diagram-grid)" stroke-width="0.5"/>
+  <line x1="535" y1="38" x2="535" y2="170" stroke="var(--diagram-grid)" stroke-width="0.5"/>
+  <text x="10" y="58" fill="var(--diagram-text)" font-size="9" font-weight="bold">T1: Analysis</text>
+  <text x="10" y="95" fill="var(--diagram-text)" font-size="9" font-weight="bold">T2: Design</text>
+  <text x="10" y="130" fill="var(--diagram-text)" font-size="9" font-weight="bold">T3: Code</text>
+  <text x="10" y="165" fill="var(--diagram-text)" font-size="9" font-weight="bold">T4: Test</text>
+  <rect x="135" y="46" width="150" height="18" rx="3" fill="#3498db" opacity="0.85"/>
+  <text x="210" y="59" text-anchor="middle" fill="#fff" font-size="8">W1–W3</text>
+  <rect x="185" y="82" width="200" height="18" rx="3" fill="#2ecc71" opacity="0.85"/>
+  <text x="285" y="95" text-anchor="middle" fill="#fff" font-size="8">W2–W5</text>
+  <rect x="335" y="117" width="250" height="18" rx="3" fill="#e67e22" opacity="0.85"/>
+  <text x="460" y="130" text-anchor="middle" fill="#fff" font-size="8">W4–W8</text>
+  <rect x="435" y="152" width="200" height="18" rx="3" fill="#e74c3c" opacity="0.85"/>
+  <text x="535" y="165" text-anchor="middle" fill="#fff" font-size="8">W7–W10</text>
+  <line x1="285" y1="64" x2="285" y2="82" stroke="var(--diagram-stroke)" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="385" y1="100" x2="385" y2="117" stroke="var(--diagram-stroke)" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="485" y1="135" x2="485" y2="152" stroke="var(--diagram-stroke)" stroke-width="1" stroke-dasharray="3,2"/>
+</svg>
+<figcaption>Figure: Gantt chart — 4 tasks over 10 weeks with sequential dependencies (dashed lines).</figcaption>
+</figure>
+</div>
+
+<!-- Quick Reference (full width, two-col inside) -->
+<div class="full-width">
+<h2 id="formulas">QUICK REFERENCE — ALL KEY FORMULAS</h2>
+<div class="two-col">
+
+<h3>SQA / Reliability</h3>
+<table>
+<thead><tr><th>Formula</th><th>Expression</th></tr></thead>
+<tbody>
+<tr><td>MTTF</td><td>Total time / # failures</td></tr>
+<tr><td>MTBF</td><td>MTTF + MTTR</td></tr>
+<tr><td>Availability</td><td>MTBF / (MTBF + MTTR)</td></tr>
+<tr><td>Reliability</td><td>MTBF / (1 + MTBF)</td></tr>
+<tr><td>Defect Density</td><td># defects / size (KLOC)</td></tr>
+</tbody>
+</table>
+
+<h3>White-Box / Coverage</h3>
+<table>
+<thead><tr><th>Formula</th><th>Expression</th></tr></thead>
+<tbody>
+<tr><td>V(G) F1</td><td>E - N + 2</td></tr>
+<tr><td>V(G) F2</td><td>P + 1</td></tr>
+<tr><td>V(G) F3</td><td># regions</td></tr>
+<tr><td>Threshold</td><td>V(G) ≤ 10</td></tr>
+<tr><td>Compound cond.</td><td>2^n combos</td></tr>
+</tbody>
+</table>
+
+<h3>PERT</h3>
+<table>
+<thead><tr><th>Formula</th><th>Expression</th></tr></thead>
+<tbody>
+<tr><td>te</td><td>(a + 4m + b) / 6</td></tr>
+<tr><td>σ</td><td>(b - a) / 6</td></tr>
+<tr><td>σ²</td><td>((b - a) / 6)²</td></tr>
+<tr><td>σ²_path</td><td>Σ σ²_i</td></tr>
+<tr><td>Z</td><td>(T_D - T_path) / σ_path</td></tr>
+</tbody>
+</table>
+
+<h3>Function Points</h3>
+<table>
+<thead><tr><th>Formula</th><th>Expression</th></tr></thead>
+<tbody>
+<tr><td>VAF</td><td>0.65 + 0.01 x TDI</td></tr>
+<tr><td>AFP</td><td>UFP x VAF</td></tr>
+<tr><td>VAF range</td><td>0.65 – 1.35</td></tr>
+</tbody>
+</table>
+
+<h3>COCOMO</h3>
+<table>
+<thead><tr><th>Formula</th><th>Expression</th></tr></thead>
+<tbody>
+<tr><td>Effort</td><td>a x (KLOC)^b</td></tr>
+<tr><td>Duration</td><td>2.5 x (PM)^d</td></tr>
+<tr><td>Staff</td><td>PM / TDEV</td></tr>
+<tr><td>Intermediate</td><td>PM x EAF</td></tr>
+</tbody>
+</table>
+
+<h3>EVM</h3>
+<table>
+<thead><tr><th>Formula</th><th>Expression</th></tr></thead>
+<tbody>
+<tr><td>CV</td><td>EV - AC</td></tr>
+<tr><td>SV</td><td>EV - PV</td></tr>
+<tr><td>CPI</td><td>EV / AC</td></tr>
+<tr><td>SPI</td><td>EV / PV</td></tr>
+<tr><td>EAC (default)</td><td>BAC / CPI</td></tr>
+<tr><td>EAC (v2)</td><td>AC + (BAC - EV)</td></tr>
+<tr><td>ETC</td><td>EAC - AC</td></tr>
+<tr><td>VAC</td><td>BAC - EAC</td></tr>
+</tbody>
+</table>
+
+<h3>Financial / Critical Path</h3>
+<table>
+<thead><tr><th>Formula</th><th>Expression</th></tr></thead>
+<tbody>
+<tr><td>ROI</td><td>(Avg Annual Profit / Investment) x 100%</td></tr>
+<tr><td>PV</td><td>Cash_t x 1/(1+r)^t</td></tr>
+<tr><td>Risk Exposure</td><td>Likelihood x Impact</td></tr>
+<tr><td>Slack</td><td>LS - ES = LF - EF</td></tr>
+<tr><td>Critical Path</td><td>Longest path (Slack=0)</td></tr>
+</tbody>
+</table>
+
+</div><!-- end two-col quick ref -->
+</div><!-- end full-width quick ref -->
+
+<h2 id="top20">TOP 20 EXAM RULES</h2>
+<div class="two-col">
+<ol>
+<li>Testing proves PRESENCE of errors; CANNOT prove absence.</li>
+<li>V(G) = E-N+2 = P+1 = # regions — all three must match.</li>
+<li>V(G) ≤ 10 is the safe complexity threshold.</li>
+<li>Critical path = LONGEST path (not shortest).</li>
+<li>PERT te uses factor 4 on m; never use (a+m+b)/3.</li>
+<li>Path VARIANCE = sum of variances (not sum of sigma).</li>
+<li>Z=0 → 50% probability; expected-time deadline is 50/50.</li>
+<li>AFP = UFP x VAF; TDI=35 → VAF=1.00 (neutral).</li>
+<li>Year 0 NPV discount factor = 1.0 (never discount year 0).</li>
+<li>CV negative = over budget; SV negative = behind schedule.</li>
+<li>CPI/SPI &lt; 1 is BAD; &gt; 1 is good.</li>
+<li>EAC = BAC/CPI (default); ETC = EAC - AC.</li>
+<li>Risk Exposure = Likelihood x Impact (1–10 each).</li>
+<li>Release testing = BLACK-BOX from spec (separate team).</li>
+<li>Alpha = developer site; Beta = user's own site.</li>
+<li>BVA: test at boundary, one below, one above (3 points).</li>
+<li>EP: one test per partition is sufficient.</li>
+<li>All-Uses subsumes Branch Coverage (via p-uses).</li>
+<li>All-Defs does NOT imply All-Uses.</li>
+<li>Loop coverage requires 6 cases: 0, 1, 2, t, max, max+1.</li>
+</ol>
+</div>
+
+  </div><!-- end #content -->
+</div><!-- end #main -->
+
+<script>
+(function() {
+  var btn = document.getElementById('dark-toggle');
+  var html = document.documentElement;
+  function setTheme(dark) {
+    if (dark) {
+      html.setAttribute('data-theme', 'dark');
+      btn.textContent = 'Light Mode';
+      localStorage.setItem('theme', 'dark');
+    } else {
+      html.removeAttribute('data-theme');
+      btn.textContent = 'Dark Mode';
+      localStorage.setItem('theme', 'light');
+    }
+  }
+  var stored = localStorage.getItem('theme');
+  if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    setTheme(true);
+  }
+  btn.addEventListener('click', function() {
+    setTheme(html.getAttribute('data-theme') !== 'dark');
+  });
+
+  var tocLinks = document.querySelectorAll('#toc-nav a');
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    var headings = Array.from(document.querySelectorAll('#content h1[id], #content h2[id], #content h3[id]'));
+    var activeLink = null;
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.getAttribute('id');
+          if (activeLink) activeLink.classList.remove('toc-active');
+          activeLink = document.querySelector('#toc-nav a[href="#' + id + '"]');
+          if (activeLink) activeLink.classList.add('toc-active');
+        }
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    headings.forEach(function(h) { observer.observe(h); });
+  }
+})();
+</script>
+</body>
+</html>

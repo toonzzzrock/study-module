@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>DES329 — UP & OCL Visual Companion</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --ink:#e6edf3; --mute:#9aa5b1;
+    --accent:#58a6ff; --warn:#f0883e; --ok:#3fb950; --bad:#f85149;
+    --line:#30363d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+  header{padding:24px 28px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#161b22,#0e1116)}
+  header h1{margin:0;font-size:22px}
+  header p{margin:4px 0 0;color:var(--mute)}
+  main{display:grid;grid-template-columns:1fr;gap:22px;padding:24px;max-width:1200px;margin:0 auto}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+  section > h2{margin:0 0 14px;font-size:18px;color:var(--accent);border-left:3px solid var(--accent);padding-left:10px}
+  section > h3{margin:18px 0 8px;font-size:15px;color:#c8d3e0}
+  svg{display:block;width:100%;height:auto;background:#0b0f14;border-radius:8px;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+  th{background:#1f2630;color:#c8d3e0}
+  code,pre{background:#0b0f14;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-family:JetBrains Mono,Consolas,monospace;font-size:13px;color:#e6edf3}
+  pre{padding:12px;overflow-x:auto;white-space:pre}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--mute);font-size:12px;margin-top:8px}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+  .pillrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  .pill{padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:#0b0f14;font-size:12px}
+  .good{color:var(--ok)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:780px){.twocol{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>DES329 Final Visual Companion — Unified Process &amp; OCL</h1>
+  <p>Diagrams are SVG-rendered to pair with <code>EXAM_GUIDE.md</code>.</p>
+</header>
+<main>
+
+<!-- ============================================================ -->
+<section>
+  <h2>1 · UP Phases Timeline</h2>
+  <p>Four phases, each with one or more iterations. Each iteration ends in a stable executable subset (a minor release). The end of Transition = final production release.</p>
+  <svg viewBox="0 0 1100 240">
+    <defs>
+      <linearGradient id="ginc" x1="0" x2="1"><stop offset="0" stop-color="#1f6feb"/><stop offset="1" stop-color="#388bfd"/></linearGradient>
+      <linearGradient id="gela" x1="0" x2="1"><stop offset="0" stop-color="#bb8009"/><stop offset="1" stop-color="#f0883e"/></linearGradient>
+      <linearGradient id="gcon" x1="0" x2="1"><stop offset="0" stop-color="#238636"/><stop offset="1" stop-color="#3fb950"/></linearGradient>
+      <linearGradient id="gtra" x1="0" x2="1"><stop offset="0" stop-color="#8957e5"/><stop offset="1" stop-color="#bc8cff"/></linearGradient>
+    </defs>
+    <!-- Bar -->
+    <rect x="40"  y="80" width="120" height="60" rx="8" fill="url(#ginc)"/>
+    <rect x="170" y="80" width="280" height="60" rx="8" fill="url(#gela)"/>
+    <rect x="460" y="80" width="420" height="60" rx="8" fill="url(#gcon)"/>
+    <rect x="890" y="80" width="170" height="60" rx="8" fill="url(#gtra)"/>
+    <!-- Labels -->
+    <text x="100"  y="115" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Inception</text>
+    <text x="100"  y="135" text-anchor="middle" fill="#dbe6ff" font-size="11">1 iteration • Feasibility</text>
+    <text x="310"  y="115" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Elaboration</text>
+    <text x="310"  y="135" text-anchor="middle" fill="#ffe7d2" font-size="11">Core architecture, retire risks</text>
+    <text x="670"  y="115" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Construction</text>
+    <text x="670"  y="135" text-anchor="middle" fill="#d8f3df" font-size="11">Build remaining features</text>
+    <text x="975"  y="115" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Transition</text>
+    <text x="975"  y="135" text-anchor="middle" fill="#eadcff" font-size="11">Beta + deploy</text>
+    <!-- iteration ticks -->
+    <g stroke="#ffffff66" stroke-width="1">
+      <line x1="40"  y1="80" x2="40"  y2="60"/>
+      <line x1="160" y1="80" x2="160" y2="60"/>
+      <line x1="240" y1="80" x2="240" y2="60"/>
+      <line x1="320" y1="80" x2="320" y2="60"/>
+      <line x1="400" y1="80" x2="400" y2="60"/>
+      <line x1="540" y1="80" x2="540" y2="60"/>
+      <line x1="620" y1="80" x2="620" y2="60"/>
+      <line x1="700" y1="80" x2="700" y2="60"/>
+      <line x1="780" y1="80" x2="780" y2="60"/>
+      <line x1="860" y1="80" x2="860" y2="60"/>
+      <line x1="970" y1="80" x2="970" y2="60"/>
+      <line x1="1060" y1="80" x2="1060" y2="60"/>
+    </g>
+    <text x="40" y="50" fill="#9aa5b1" font-size="11">I1</text>
+    <text x="160" y="50" fill="#9aa5b1" font-size="11">E1</text>
+    <text x="240" y="50" fill="#9aa5b1" font-size="11">E2</text>
+    <text x="320" y="50" fill="#9aa5b1" font-size="11">E3</text>
+    <text x="400" y="50" fill="#9aa5b1" font-size="11">E4</text>
+    <text x="540" y="50" fill="#9aa5b1" font-size="11">C1</text>
+    <text x="700" y="50" fill="#9aa5b1" font-size="11">C3</text>
+    <text x="860" y="50" fill="#9aa5b1" font-size="11">Cn</text>
+    <text x="970" y="50" fill="#9aa5b1" font-size="11">T1</text>
+    <text x="1060" y="50" fill="#9aa5b1" font-size="11">T2</text>
+    <!-- milestones -->
+    <g>
+      <circle cx="160" cy="170" r="6" fill="#58a6ff"/><text x="170" y="174" fill="#cfd9e3" font-size="11">Lifecycle Objective</text>
+      <circle cx="450" cy="170" r="6" fill="#f0883e"/><text x="460" y="174" fill="#cfd9e3" font-size="11">Lifecycle Architecture (executable arch.)</text>
+      <circle cx="880" cy="170" r="6" fill="#3fb950"/><text x="890" y="174" fill="#cfd9e3" font-size="11">Initial Operational Capability</text>
+      <circle cx="1060" cy="170" r="6" fill="#bc8cff"/><text x="900" y="195" fill="#cfd9e3" font-size="11">Final Production Release →</text>
+    </g>
+    <text x="40" y="225" fill="#9aa5b1" font-size="11">Iterations are timeboxed (e.g. 2–6 weeks). End of each iteration = minor release. Difference between releases = increment.</text>
+  </svg>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <h2>2 · Discipline Effort vs Phase</h2>
+  <p>All disciplines run in every iteration; only the <em>relative emphasis</em> shifts.</p>
+  <svg viewBox="0 0 1100 280">
+    <!-- axes -->
+    <line x1="60" y1="240" x2="1080" y2="240" stroke="#30363d"/>
+    <line x1="60" y1="20"  x2="60"   y2="240" stroke="#30363d"/>
+    <text x="60" y="14" fill="#9aa5b1" font-size="11">effort</text>
+    <text x="1060" y="258" fill="#9aa5b1" font-size="11">time →</text>
+    <!-- phase shading -->
+    <rect x="60"  y="20" width="120" height="220" fill="#1f6feb22"/>
+    <rect x="180" y="20" width="280" height="220" fill="#f0883e22"/>
+    <rect x="460" y="20" width="420" height="220" fill="#3fb95022"/>
+    <rect x="880" y="20" width="200" height="220" fill="#bc8cff22"/>
+    <text x="120" y="36" fill="#58a6ff" font-size="12" text-anchor="middle">Inception</text>
+    <text x="320" y="36" fill="#f0883e" font-size="12" text-anchor="middle">Elaboration</text>
+    <text x="670" y="36" fill="#3fb950" font-size="12" text-anchor="middle">Construction</text>
+    <text x="980" y="36" fill="#bc8cff" font-size="12" text-anchor="middle">Transition</text>
+
+    <!-- curves -->
+    <!-- Business modeling -->
+    <path d="M60,200 C140,150 240,140 360,180 S700,235 1080,238" stroke="#58a6ff" stroke-width="2.5" fill="none"/>
+    <text x="200" y="148" fill="#58a6ff" font-size="11">Business Modeling</text>
+    <!-- Requirements -->
+    <path d="M60,170 C160,90 280,80 460,150 S780,235 1080,238" stroke="#f0883e" stroke-width="2.5" fill="none"/>
+    <text x="220" y="92" fill="#f0883e" font-size="11">Requirements</text>
+    <!-- Design -->
+    <path d="M60,235 C200,210 320,90 520,90 S800,200 1080,235" stroke="#3fb950" stroke-width="2.5" fill="none"/>
+    <text x="540" y="84" fill="#3fb950" font-size="11">Design</text>
+    <!-- Implementation -->
+    <path d="M60,238 C260,236 420,210 560,140 S850,40 1080,90" stroke="#bc8cff" stroke-width="2.5" fill="none"/>
+    <text x="820" y="60" fill="#bc8cff" font-size="11">Implementation</text>
+    <!-- Test -->
+    <path d="M60,238 C300,238 460,225 600,180 S950,70 1080,60" stroke="#e6edf3" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+    <text x="950" y="100" fill="#e6edf3" font-size="11">Test</text>
+  </svg>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <h2>3 · Logical Architecture (Layers)</h2>
+  <p>Higher layers call lower; never the reverse. UI delegates business logic to a Controller in the Domain layer.</p>
+  <svg viewBox="0 0 900 320">
+    <g font-size="13" text-anchor="middle" fill="#e6edf3">
+      <rect x="80" y="30"  width="740" height="60" rx="8" fill="#1f6feb33" stroke="#58a6ff"/>
+      <text x="450" y="55" font-weight="700">UI Layer</text>
+      <text x="450" y="76" font-size="11" fill="#9aa5b1">Swing / Web / Mobile  ·  receives events, delegates to controller</text>
+
+      <rect x="80" y="110" width="740" height="80" rx="8" fill="#f0883e33" stroke="#f0883e"/>
+      <text x="450" y="135" font-weight="700">Domain (Application Logic) Layer</text>
+      <g font-size="11" fill="#ffe7d2">
+        <rect x="120" y="150" width="120" height="32" rx="4" fill="#0b0f14" stroke="#f0883e"/><text x="180" y="170">Sales</text>
+        <rect x="260" y="150" width="120" height="32" rx="4" fill="#0b0f14" stroke="#f0883e"/><text x="320" y="170">Payments</text>
+        <rect x="400" y="150" width="120" height="32" rx="4" fill="#0b0f14" stroke="#f0883e"/><text x="460" y="170">Taxes</text>
+        <rect x="540" y="150" width="120" height="32" rx="4" fill="#0b0f14" stroke="#f0883e"/><text x="600" y="170">Pricing</text>
+        <rect x="680" y="150" width="120" height="32" rx="4" fill="#0b0f14" stroke="#f0883e"/><text x="740" y="170">Inventory</text>
+      </g>
+
+      <rect x="80" y="210" width="740" height="80" rx="8" fill="#3fb95033" stroke="#3fb950"/>
+      <text x="450" y="235" font-weight="700">Technical Services</text>
+      <g font-size="11" fill="#d8f3df">
+        <rect x="180" y="250" width="160" height="32" rx="4" fill="#0b0f14" stroke="#3fb950"/><text x="260" y="270">Persistence (DB)</text>
+        <rect x="370" y="250" width="160" height="32" rx="4" fill="#0b0f14" stroke="#3fb950"/><text x="450" y="270">Logging</text>
+        <rect x="560" y="250" width="160" height="32" rx="4" fill="#0b0f14" stroke="#3fb950"/><text x="640" y="270">Rules Engine</text>
+      </g>
+    </g>
+    <g stroke="#9aa5b1" fill="#9aa5b1">
+      <line x1="450" y1="92"  x2="450" y2="108" stroke-width="2" marker-end="url(#a)"/>
+      <line x1="450" y1="192" x2="450" y2="208" stroke-width="2" marker-end="url(#a)"/>
+    </g>
+    <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#9aa5b1"/></marker></defs>
+  </svg>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <h2>4 · NextGen POS Use Case Diagram</h2>
+  <svg viewBox="0 0 1000 360">
+    <rect x="220" y="30" width="560" height="300" rx="12" fill="#0b0f14" stroke="#30363d"/>
+    <text x="500" y="52" text-anchor="middle" fill="#c8d3e0" font-size="13">NextGen POS</text>
+    <!-- ovals -->
+    <g font-size="12" fill="#e6edf3" text-anchor="middle">
+      <ellipse cx="370" cy="100" rx="80" ry="22" fill="#1f6feb33" stroke="#58a6ff"/><text x="370" y="104">Process Sale</text>
+      <ellipse cx="370" cy="160" rx="80" ry="22" fill="#1f6feb33" stroke="#58a6ff"/><text x="370" y="164">Handle Returns</text>
+      <ellipse cx="370" cy="220" rx="80" ry="22" fill="#1f6feb33" stroke="#58a6ff"/><text x="370" y="224">Cash In</text>
+      <ellipse cx="630" cy="100" rx="90" ry="22" fill="#f0883e33" stroke="#f0883e"/><text x="630" y="104">Manage Users</text>
+      <ellipse cx="630" cy="160" rx="90" ry="22" fill="#f0883e33" stroke="#f0883e"/><text x="630" y="164">Manage Security</text>
+      <ellipse cx="630" cy="220" rx="90" ry="22" fill="#f0883e33" stroke="#f0883e"/><text x="630" y="224">Analyze Activity</text>
+    </g>
+    <!-- actors -->
+    <g fill="#e6edf3" font-size="12">
+      <g transform="translate(80,100)">
+        <circle cx="0" cy="0" r="8" fill="none" stroke="#e6edf3"/>
+        <line x1="0" y1="8" x2="0" y2="28" stroke="#e6edf3"/>
+        <line x1="-12" y1="16" x2="12" y2="16" stroke="#e6edf3"/>
+        <line x1="0" y1="28" x2="-10" y2="44" stroke="#e6edf3"/>
+        <line x1="0" y1="28" x2="10" y2="44" stroke="#e6edf3"/>
+        <text x="0" y="62" text-anchor="middle">Cashier</text>
+      </g>
+      <g transform="translate(80,200)">
+        <circle cx="0" cy="0" r="8" fill="none" stroke="#e6edf3"/>
+        <line x1="0" y1="8" x2="0" y2="28" stroke="#e6edf3"/>
+        <line x1="-12" y1="16" x2="12" y2="16" stroke="#e6edf3"/>
+        <line x1="0" y1="28" x2="-10" y2="44" stroke="#e6edf3"/>
+        <line x1="0" y1="28" x2="10" y2="44" stroke="#e6edf3"/>
+        <text x="0" y="62" text-anchor="middle">Customer</text>
+      </g>
+      <g transform="translate(900,140)">
+        <circle cx="0" cy="0" r="8" fill="none" stroke="#e6edf3"/>
+        <line x1="0" y1="8" x2="0" y2="28" stroke="#e6edf3"/>
+        <line x1="-12" y1="16" x2="12" y2="16" stroke="#e6edf3"/>
+        <line x1="0" y1="28" x2="-10" y2="44" stroke="#e6edf3"/>
+        <line x1="0" y1="28" x2="10" y2="44" stroke="#e6edf3"/>
+        <text x="0" y="62" text-anchor="middle">Manager</text>
+      </g>
+      <g transform="translate(900,260)">
+        <rect x="-22" y="-12" width="44" height="36" fill="none" stroke="#e6edf3"/>
+        <text x="0" y="42" text-anchor="middle" font-style="italic">«actor»</text>
+        <text x="0" y="58" text-anchor="middle">Tax Calculator</text>
+      </g>
+    </g>
+    <g stroke="#8aa6c2">
+      <line x1="100" y1="100" x2="290" y2="100"/>
+      <line x1="100" y1="120" x2="290" y2="160"/>
+      <line x1="100" y1="200" x2="290" y2="220"/>
+      <line x1="100" y1="200" x2="290" y2="100"/>
+      <line x1="900" y1="140" x2="720" y2="100"/>
+      <line x1="900" y1="140" x2="720" y2="160"/>
+      <line x1="900" y1="140" x2="720" y2="220"/>
+      <line x1="900" y1="260" x2="450" y2="100"/>
+    </g>
+  </svg>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <h2>5 · System Sequence Diagram (Process Sale, simple cash)</h2>
+  <svg viewBox="0 0 900 460">
+    <!-- lifelines -->
+    <g font-size="13" fill="#e6edf3">
+      <rect x="80" y="30" width="120" height="36" rx="6" fill="#1f6feb33" stroke="#58a6ff"/><text x="140" y="54" text-anchor="middle">: Cashier</text>
+      <rect x="700" y="30" width="120" height="36" rx="6" fill="#1f6feb33" stroke="#58a6ff"/><text x="760" y="54" text-anchor="middle">: System</text>
+      <line x1="140" y1="66" x2="140" y2="430" stroke="#9aa5b1" stroke-dasharray="4 4"/>
+      <line x1="760" y1="66" x2="760" y2="430" stroke="#9aa5b1" stroke-dasharray="4 4"/>
+    </g>
+    <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#58a6ff"/></marker>
+          <marker id="ret" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#f0883e"/></marker></defs>
+    <g font-size="12" fill="#cfd9e3">
+      <line x1="140" y1="100" x2="754" y2="100" stroke="#58a6ff" marker-end="url(#arr)"/>
+      <text x="450" y="94" text-anchor="middle">makeNewSale()</text>
+
+      <!-- loop frame -->
+      <rect x="120" y="130" width="660" height="120" fill="none" stroke="#9aa5b1"/>
+      <rect x="120" y="130" width="62" height="20" fill="#161b22" stroke="#9aa5b1"/>
+      <text x="151" y="145" text-anchor="middle" fill="#e6edf3">loop</text>
+      <text x="450" y="145" text-anchor="middle" fill="#9aa5b1">[ more items ]</text>
+
+      <line x1="140" y1="170" x2="754" y2="170" stroke="#58a6ff" marker-end="url(#arr)"/>
+      <text x="450" y="164" text-anchor="middle">enterItem(itemID, quantity)</text>
+      <line x1="754" y1="210" x2="146" y2="210" stroke="#f0883e" stroke-dasharray="4 3" marker-end="url(#ret)"/>
+      <text x="450" y="204" text-anchor="middle" fill="#f0883e">description, total</text>
+
+      <line x1="140" y1="280" x2="754" y2="280" stroke="#58a6ff" marker-end="url(#arr)"/>
+      <text x="450" y="274" text-anchor="middle">endSale()</text>
+      <line x1="754" y1="310" x2="146" y2="310" stroke="#f0883e" stroke-dasharray="4 3" marker-end="url(#ret)"/>
+      <text x="450" y="304" text-anchor="middle" fill="#f0883e">total with taxes</text>
+
+      <line x1="140" y1="360" x2="754" y2="360" stroke="#58a6ff" marker-end="url(#arr)"/>
+      <text x="450" y="354" text-anchor="middle">makePayment(amount)</text>
+      <line x1="754" y1="390" x2="146" y2="390" stroke="#f0883e" stroke-dasharray="4 3" marker-end="url(#ret)"/>
+      <text x="450" y="384" text-anchor="middle" fill="#f0883e">change due, receipt</text>
+    </g>
+  </svg>
+  <div class="legend">
+    <span><i style="background:#58a6ff"></i>system event (input)</span>
+    <span><i style="background:#f0883e"></i>return value</span>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <h2>6 · Domain Model (NextGen POS, partial)</h2>
+  <svg viewBox="0 0 1100 480">
+    <g font-size="12" fill="#e6edf3" text-anchor="middle">
+      <!-- classes -->
+      <g>
+        <rect x="40"  y="40"  width="160" height="64" rx="6" fill="#161b22" stroke="#58a6ff"/>
+        <text x="120" y="60" font-weight="700">Register</text>
+        <line x1="40" y1="68" x2="200" y2="68" stroke="#58a6ff"/>
+        <text x="120" y="86" font-size="11">id</text>
+      </g>
+      <g>
+        <rect x="240" y="40"  width="160" height="64" rx="6" fill="#161b22" stroke="#58a6ff"/>
+        <text x="320" y="60" font-weight="700">Sale</text>
+        <line x1="240" y1="68" x2="400" y2="68" stroke="#58a6ff"/>
+        <text x="320" y="86" font-size="11">dateTime, /total</text>
+      </g>
+      <g>
+        <rect x="440" y="40"  width="200" height="64" rx="6" fill="#161b22" stroke="#58a6ff"/>
+        <text x="540" y="60" font-weight="700">SalesLineItem</text>
+        <line x1="440" y1="68" x2="640" y2="68" stroke="#58a6ff"/>
+        <text x="540" y="86" font-size="11">quantity</text>
+      </g>
+      <g>
+        <rect x="700" y="40"  width="200" height="64" rx="6" fill="#161b22" stroke="#58a6ff"/>
+        <text x="800" y="60" font-weight="700">ProductDescription</text>
+        <line x1="700" y1="68" x2="900" y2="68" stroke="#58a6ff"/>
+        <text x="800" y="86" font-size="11">itemID, description, price</text>
+      </g>
+      <g>
+        <rect x="240" y="180" width="160" height="64" rx="6" fill="#161b22" stroke="#58a6ff"/>
+        <text x="320" y="200" font-weight="700">CashPayment</text>
+        <line x1="240" y1="208" x2="400" y2="208" stroke="#58a6ff"/>
+        <text x="320" y="226" font-size="11">amountTendered</text>
+      </g>
+      <g>
+        <rect x="40"  y="180" width="160" height="64" rx="6" fill="#161b22" stroke="#58a6ff"/>
+        <text x="120" y="200" font-weight="700">Cashier</text>
+        <line x1="40" y1="208" x2="200" y2="208" stroke="#58a6ff"/>
+        <text x="120" y="226" font-size="11">id</text>
+      </g>
+      <g>
+        <rect x="40"  y="320" width="160" height="64" rx="6" fill="#161b22" stroke="#58a6ff"/>
+        <text x="120" y="340" font-weight="700">Store</text>
+        <line x1="40" y1="348" x2="200" y2="348" stroke="#58a6ff"/>
+        <text x="120" y="366" font-size="11">name, address</text>
+      </g>
+      <g>
+        <rect x="700" y="180" width="200" height="64" rx="6" fill="#161b22" stroke="#58a6ff"/>
+        <text x="800" y="200" font-weight="700">ProductCatalog</text>
+      </g>
+      <g>
+        <rect x="700" y="320" width="200" height="64" rx="6" fill="#161b22" stroke="#58a6ff"/>
+        <text x="800" y="340" font-weight="700">Ledger</text>
+      </g>
+    </g>
+    <!-- associations -->
+    <g stroke="#9aa5b1" fill="#9aa5b1" font-size="11">
+      <line x1="200" y1="72" x2="240" y2="72"/><text x="220" y="64" text-anchor="middle">Captured-on</text>
+      <text x="208" y="86">1</text><text x="232" y="86">0..1</text>
+
+      <line x1="400" y1="72" x2="440" y2="72"/><text x="420" y="64" text-anchor="middle">Contains</text>
+      <text x="408" y="86">1</text><text x="432" y="86">1..*</text>
+
+      <line x1="640" y1="72" x2="700" y2="72"/><text x="670" y="64" text-anchor="middle">Described-by</text>
+      <text x="648" y="86">*</text><text x="692" y="86">1</text>
+
+      <line x1="320" y1="104" x2="320" y2="180"/><text x="335" y="142">Paid-by</text>
+      <line x1="120" y1="104" x2="120" y2="180"/><text x="130" y="142">Works-on</text>
+      <line x1="120" y1="244" x2="120" y2="320"/><text x="130" y="284">Houses</text>
+      <line x1="200" y1="350" x2="700" y2="350"/><text x="450" y="345" text-anchor="middle">Records-accounts-for</text>
+      <line x1="800" y1="244" x2="800" y2="180"/>
+      <line x1="200" y1="350" x2="320" y2="244" stroke="#9aa5b133"/>
+    </g>
+  </svg>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <h2>7 · GRASP Pattern Map</h2>
+  <svg viewBox="0 0 1100 360">
+    <g font-size="12" fill="#e6edf3" text-anchor="middle">
+      <g><rect x="40"  y="40"  width="160" height="60" rx="8" fill="#1f6feb33" stroke="#58a6ff"/><text x="120" y="64" font-weight="700">Creator</text><text x="120" y="84" font-size="11" fill="#cfd9e3">who creates A?</text></g>
+      <g><rect x="220" y="40" width="170" height="60" rx="8" fill="#1f6feb33" stroke="#58a6ff"/><text x="305" y="64" font-weight="700">Information Expert</text><text x="305" y="84" font-size="11" fill="#cfd9e3">who has the data?</text></g>
+      <g><rect x="410" y="40" width="160" height="60" rx="8" fill="#f0883e33" stroke="#f0883e"/><text x="490" y="64" font-weight="700">Low Coupling</text><text x="490" y="84" font-size="11" fill="#ffe7d2">few new edges</text></g>
+      <g><rect x="590" y="40" width="160" height="60" rx="8" fill="#f0883e33" stroke="#f0883e"/><text x="670" y="64" font-weight="700">High Cohesion</text><text x="670" y="84" font-size="11" fill="#ffe7d2">stay focused</text></g>
+      <g><rect x="770" y="40" width="160" height="60" rx="8" fill="#1f6feb33" stroke="#58a6ff"/><text x="850" y="64" font-weight="700">Controller</text><text x="850" y="84" font-size="11" fill="#cfd9e3">first non-UI</text></g>
+
+      <g><rect x="40"  y="160" width="160" height="60" rx="8" fill="#3fb95033" stroke="#3fb950"/><text x="120" y="184" font-weight="700">Polymorphism</text><text x="120" y="204" font-size="11" fill="#d8f3df">vary by type</text></g>
+      <g><rect x="220" y="160" width="170" height="60" rx="8" fill="#3fb95033" stroke="#3fb950"/><text x="305" y="184" font-weight="700">Pure Fabrication</text><text x="305" y="204" font-size="11" fill="#d8f3df">invent helper class</text></g>
+      <g><rect x="410" y="160" width="160" height="60" rx="8" fill="#3fb95033" stroke="#3fb950"/><text x="490" y="184" font-weight="700">Indirection</text><text x="490" y="204" font-size="11" fill="#d8f3df">middleman</text></g>
+      <g><rect x="590" y="160" width="180" height="60" rx="8" fill="#3fb95033" stroke="#3fb950"/><text x="680" y="184" font-weight="700">Protected Variation</text><text x="680" y="204" font-size="11" fill="#d8f3df">hide behind iface</text></g>
+
+      <text x="550" y="270" font-size="12" fill="#9aa5b1">Yin &amp; Yang: bad cohesion ⇄ bad coupling. Always evaluate together.</text>
+      <rect x="200" y="290" width="700" height="50" rx="8" fill="#0b0f14" stroke="#30363d"/>
+      <text x="550" y="320" fill="#e6edf3" font-size="13">UI delegates → Controller (Register / ProcessSaleHandler) → Domain objects</text>
+    </g>
+  </svg>
+  <h3>GRASP Decision Tree</h3>
+  <svg viewBox="0 0 1100 380">
+    <defs><marker id="d1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#9aa5b1"/></marker></defs>
+    <g font-size="12" fill="#e6edf3" text-anchor="middle">
+      <rect x="430" y="20" width="240" height="44" rx="8" fill="#161b22" stroke="#58a6ff"/><text x="550" y="48">Need to assign a responsibility</text>
+      <rect x="80"  y="100" width="180" height="44" rx="8" fill="#161b22" stroke="#3fb950"/><text x="170" y="128">Creating an instance? → Creator</text>
+      <rect x="290" y="100" width="240" height="44" rx="8" fill="#161b22" stroke="#3fb950"/><text x="410" y="128">Handling a system event? → Controller</text>
+      <rect x="560" y="100" width="240" height="44" rx="8" fill="#161b22" stroke="#3fb950"/><text x="680" y="128">Has the data? → Information Expert</text>
+      <rect x="830" y="100" width="240" height="44" rx="8" fill="#161b22" stroke="#3fb950"/><text x="950" y="128">Behavior varies by type? → Polymorphism</text>
+
+      <rect x="80"  y="190" width="240" height="44" rx="8" fill="#161b22" stroke="#f0883e"/><text x="200" y="218">Many alternatives? → Low Coupling</text>
+      <rect x="350" y="190" width="240" height="44" rx="8" fill="#161b22" stroke="#f0883e"/><text x="470" y="218">Class getting bloated? → High Cohesion</text>
+      <rect x="620" y="190" width="240" height="44" rx="8" fill="#161b22" stroke="#f0883e"/><text x="740" y="218">External varying API? → Indirection / Adapter</text>
+      <rect x="890" y="190" width="190" height="44" rx="8" fill="#161b22" stroke="#f0883e"/><text x="985" y="218">Future change? → Prot. Variation</text>
+
+      <rect x="350" y="280" width="400" height="44" rx="8" fill="#161b22" stroke="#bc8cff"/><text x="550" y="308">Domain class would lose cohesion → Pure Fabrication</text>
+    </g>
+    <g stroke="#9aa5b1" fill="none">
+      <path d="M550,64 C550,80 170,80 170,100" marker-end="url(#d1)"/>
+      <path d="M550,64 C550,80 410,80 410,100" marker-end="url(#d1)"/>
+      <path d="M550,64 C550,80 680,80 680,100" marker-end="url(#d1)"/>
+      <path d="M550,64 C550,80 950,80 950,100" marker-end="url(#d1)"/>
+      <path d="M170,144 C170,170 200,170 200,190" marker-end="url(#d1)"/>
+      <path d="M410,144 C410,170 470,170 470,190" marker-end="url(#d1)"/>
+      <path d="M680,144 C680,170 740,170 740,190" marker-end="url(#d1)"/>
+      <path d="M950,144 C950,170 985,170 985,190" marker-end="url(#d1)"/>
+      <path d="M470,234 C470,260 550,260 550,280" marker-end="url(#d1)"/>
+    </g>
+  </svg>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <h2>8 · Information Expert — Sale.getTotal</h2>
+  <p>Each class owns the info it needs. Total = Σ(quantity × price).</p>
+  <svg viewBox="0 0 1000 280">
+    <defs><marker id="m2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#58a6ff"/></marker></defs>
+    <g font-size="13" fill="#e6edf3" text-anchor="middle">
+      <rect x="40" y="40" width="120" height="60" rx="6" fill="#1f6feb33" stroke="#58a6ff"/><text x="100" y="64" font-weight="700">: UI</text>
+      <rect x="220" y="40" width="120" height="60" rx="6" fill="#1f6feb33" stroke="#58a6ff"/><text x="280" y="64" font-weight="700">: Sale</text>
+      <text x="280" y="84" font-size="11" fill="#cfd9e3">getTotal()</text>
+      <rect x="420" y="40" width="180" height="60" rx="6" fill="#1f6feb33" stroke="#58a6ff"/><text x="510" y="64" font-weight="700">: SalesLineItem</text>
+      <text x="510" y="84" font-size="11" fill="#cfd9e3">getSubtotal()</text>
+      <rect x="660" y="40" width="220" height="60" rx="6" fill="#1f6feb33" stroke="#58a6ff"/><text x="770" y="64" font-weight="700">: ProductDescription</text>
+      <text x="770" y="84" font-size="11" fill="#cfd9e3">getPrice()</text>
+
+      <line x1="160" y1="70" x2="220" y2="70" stroke="#58a6ff" marker-end="url(#m2)"/>
+      <text x="190" y="60" font-size="11">getTotal</text>
+      <line x1="340" y1="70" x2="420" y2="70" stroke="#58a6ff" marker-end="url(#m2)"/>
+      <text x="380" y="60" font-size="11">*[for each] getSubtotal</text>
+      <line x1="600" y1="70" x2="660" y2="70" stroke="#58a6ff" marker-end="url(#m2)"/>
+      <text x="630" y="60" font-size="11">getPrice</text>
+
+      <text x="500" y="160" fill="#9aa5b1" font-size="12">total = Σ ( lineItem[i].quantity × lineItem[i].productDesc.price )</text>
+      <rect x="160" y="180" width="660" height="80" rx="8" fill="#0b0f14" stroke="#30363d"/>
+      <text x="490" y="210" font-size="13" fill="#e6edf3">Example: lines = [(qty=5, price=$40), (qty=3, price=$50)]</text>
+      <text x="490" y="234" font-size="13" fill="#3fb950">total = 5·40 + 3·50 = 200 + 150 = $350</text>
+      <text x="490" y="252" font-size="11" fill="#9aa5b1">No class “owns” the formula alone — it falls out of distributed responsibilities.</text>
+    </g>
+  </svg>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <h2>9 · Low Coupling — Counting New Edges</h2>
+  <div class="twocol">
+    <div>
+      <h3 class="bad">Design 1: Register creates Payment</h3>
+      <svg viewBox="0 0 460 220">
+        <g font-size="12" fill="#e6edf3" text-anchor="middle">
+          <rect x="30"  y="60" width="120" height="50" rx="6" fill="#161b22" stroke="#58a6ff"/><text x="90" y="90">Register</text>
+          <rect x="170" y="60" width="120" height="50" rx="6" fill="#161b22" stroke="#58a6ff"/><text x="230" y="90">Sale</text>
+          <rect x="310" y="60" width="120" height="50" rx="6" fill="#161b22" stroke="#58a6ff"/><text x="370" y="90">Payment</text>
+        </g>
+        <g stroke="#f85149" stroke-width="2" fill="none">
+          <line x1="150" y1="85" x2="170" y2="85"/>
+          <path d="M90,110 C90,170 370,170 370,110"/>
+          <line x1="290" y1="85" x2="310" y2="85"/>
+        </g>
+        <text x="230" y="200" text-anchor="middle" fill="#f85149">3 new couplings</text>
+      </svg>
+    </div>
+    <div>
+      <h3 class="good">Design 2: Sale creates Payment</h3>
+      <svg viewBox="0 0 460 220">
+        <g font-size="12" fill="#e6edf3" text-anchor="middle">
+          <rect x="30"  y="60" width="120" height="50" rx="6" fill="#161b22" stroke="#58a6ff"/><text x="90" y="90">Register</text>
+          <rect x="170" y="60" width="120" height="50" rx="6" fill="#161b22" stroke="#58a6ff"/><text x="230" y="90">Sale</text>
+          <rect x="310" y="60" width="120" height="50" rx="6" fill="#161b22" stroke="#58a6ff"/><text x="370" y="90">Payment</text>
+        </g>
+        <g stroke="#3fb950" stroke-width="2" fill="none">
+          <line x1="150" y1="85" x2="170" y2="85"/>
+          <line x1="290" y1="85" x2="310" y2="85"/>
+        </g>
+        <text x="230" y="200" text-anchor="middle" fill="#3fb950">2 new couplings ✔ chosen</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <h2>10 · Polymorphism — Tax Calculator Adapters</h2>
+  <svg viewBox="0 0 1000 360">
+    <g font-size="12" fill="#e6edf3" text-anchor="middle">
+      <rect x="380" y="20" width="240" height="80" rx="8" fill="#161b22" stroke="#bc8cff"/>
+      <text x="500" y="42" font-style="italic" fill="#bc8cff">«interface»</text>
+      <text x="500" y="60" font-weight="700">ITaxCalculatorAdapter</text>
+      <line x1="380" y1="68" x2="620" y2="68" stroke="#bc8cff"/>
+      <text x="500" y="86" font-size="11">getTaxes(Sale): List&lt;TaxLineItem&gt;</text>
+
+      <rect x="100" y="200" width="240" height="80" rx="8" fill="#161b22" stroke="#58a6ff"/>
+      <text x="220" y="226" font-weight="700">TaxMasterAdapter</text>
+      <line x1="100" y1="234" x2="340" y2="234" stroke="#58a6ff"/>
+      <text x="220" y="254" font-size="11">getTaxes(Sale)  // TCP</text>
+
+      <rect x="380" y="200" width="240" height="80" rx="8" fill="#161b22" stroke="#58a6ff"/>
+      <text x="500" y="226" font-weight="700">GoodAsGoldTaxProAdapter</text>
+      <line x1="380" y1="234" x2="620" y2="234" stroke="#58a6ff"/>
+      <text x="500" y="254" font-size="11">getTaxes(Sale)  // SOAP</text>
+
+      <rect x="660" y="200" width="240" height="80" rx="8" fill="#161b22" stroke="#58a6ff"/>
+      <text x="780" y="226" font-weight="700">SuperTaxAdapter</text>
+      <line x1="660" y1="234" x2="900" y2="234" stroke="#58a6ff"/>
+      <text x="780" y="254" font-size="11">getTaxes(Sale)  // Java RMI</text>
+    </g>
+    <g stroke="#bc8cff" fill="none">
+      <line x1="220" y1="200" x2="450" y2="100" stroke-dasharray="5 5"/>
+      <line x1="500" y1="200" x2="500" y2="100" stroke-dasharray="5 5"/>
+      <line x1="780" y1="200" x2="550" y2="100" stroke-dasharray="5 5"/>
+    </g>
+    <text x="500" y="320" fill="#9aa5b1" font-size="12" text-anchor="middle">Sale knows only ITaxCalculatorAdapter — adding a new provider = add a class. No if/else in caller.</text>
+  </svg>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <h2>11 · From Design to Code (mechanical)</h2>
+  <svg viewBox="0 0 1100 220">
+    <defs><marker id="m3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#3fb950"/></marker></defs>
+    <g font-size="13" fill="#e6edf3" text-anchor="middle">
+      <rect x="20"  y="60" width="240" height="80" rx="8" fill="#161b22" stroke="#58a6ff"/><text x="140" y="90" font-weight="700">Use Case + SSD</text><text x="140" y="112" font-size="11" fill="#cfd9e3">requirements</text>
+      <rect x="290" y="60" width="240" height="80" rx="8" fill="#161b22" stroke="#f0883e"/><text x="410" y="90" font-weight="700">Operation Contract</text><text x="410" y="112" font-size="11" fill="#ffe7d2">postconditions</text>
+      <rect x="560" y="60" width="240" height="80" rx="8" fill="#161b22" stroke="#bc8cff"/><text x="680" y="90" font-weight="700">Interaction Diagram + DCD</text><text x="680" y="112" font-size="11" fill="#eadcff">creative work</text>
+      <rect x="830" y="60" width="240" height="80" rx="8" fill="#161b22" stroke="#3fb950"/><text x="950" y="90" font-weight="700">Source Code</text><text x="950" y="112" font-size="11" fill="#d8f3df">mechanical translation</text>
+    </g>
+    <g stroke="#3fb950" fill="none">
+      <line x1="260" y1="100" x2="290" y2="100" marker-end="url(#m3)"/>
+      <line x1="530" y1="100" x2="560" y2="100" marker-end="url(#m3)"/>
+      <line x1="800" y1="100" x2="830" y2="100" marker-end="url(#m3)"/>
+    </g>
+    <text x="550" y="190" text-anchor="middle" fill="#9aa5b1" font-size="12">Implement classes from least‑coupled to most‑coupled (Payment → ProductDescription → … → Register)</text>
+  </svg>
+  <pre>// enterItem method derived directly from interaction diagram
+public void enterItem(ItemID id, int qty) {
+    ProductDescription desc = catalog.getProductDesc(id);
+    currentSale.makeLineItem(desc, qty);
+}
+
+public void makeLineItem(ProductDescription desc, int qty) {
+    SalesLineItem sl = new SalesLineItem(desc, qty);
+    lineItems.add(sl);
+}</pre>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <h2>12 · OCL Cheat Sheet</h2>
+  <h3>Three constraint kinds</h3>
+  <svg viewBox="0 0 1000 200">
+    <g font-size="13" fill="#e6edf3" text-anchor="middle">
+      <rect x="40"  y="40" width="280" height="120" rx="10" fill="#1f6feb33" stroke="#58a6ff"/>
+      <text x="180" y="68" font-weight="700">Invariant</text>
+      <text x="180" y="92" font-size="12" fill="#cfd9e3">attached to a class</text>
+      <text x="180" y="114" font-size="12" fill="#cfd9e3">true for ALL instances</text>
+      <text x="180" y="138" font-size="11" fill="#9aa5b1">Customer ⊢ age() ≥ 18</text>
+
+      <rect x="360" y="40" width="280" height="120" rx="10" fill="#f0883e33" stroke="#f0883e"/>
+      <text x="500" y="68" font-weight="700">Precondition</text>
+      <text x="500" y="92" font-size="12" fill="#ffe7d2">attached to an operation</text>
+      <text x="500" y="114" font-size="12" fill="#ffe7d2">true at START of execution</text>
+      <text x="500" y="138" font-size="11" fill="#9aa5b1">enterItem ⊢ "sale underway"</text>
+
+      <rect x="680" y="40" width="280" height="120" rx="10" fill="#3fb95033" stroke="#3fb950"/>
+      <text x="820" y="68" font-weight="700">Postcondition</text>
+      <text x="820" y="92" font-size="12" fill="#d8f3df">attached to an operation</text>
+      <text x="820" y="114" font-size="12" fill="#d8f3df">true at END of execution</text>
+      <text x="820" y="138" font-size="11" fill="#9aa5b1">enterItem ⊢ "sli.quantity = qty"</text>
+    </g>
+  </svg>
+
+  <h3>Navigation: <code>.</code> vs <code>-&gt;</code></h3>
+  <table>
+    <tr><th>Symbol</th><th>Use for</th><th>Example</th></tr>
+    <tr><td><code>.</code></td><td>single object / attribute / role with multiplicity 1</td><td><code>card.owner.name</code></td></tr>
+    <tr><td><code>-&gt;</code></td><td>collection operations (size, select, forAll …)</td><td><code>cards-&gt;select(valid=true)-&gt;size</code></td></tr>
+  </table>
+
+  <h3>Collection ops</h3>
+  <table>
+    <tr><th>Op</th><th>Returns</th><th>Mini example</th></tr>
+    <tr><td><code>size</code></td><td>int</td><td><code>cards-&gt;size = 3</code></td></tr>
+    <tr><td><code>isEmpty / notEmpty</code></td><td>bool</td><td><code>partners-&gt;notEmpty</code></td></tr>
+    <tr><td><code>sum()</code></td><td>number</td><td><code>transactions.points-&gt;sum &lt; 10000</code></td></tr>
+    <tr><td><code>select(expr)</code></td><td>sub-collection</td><td><code>cards-&gt;select(valid=true)</code></td></tr>
+    <tr><td><code>exists(expr)</code></td><td>bool (∃)</td><td><code>cards-&gt;exists(c | c.color='gold')</code></td></tr>
+    <tr><td><code>forAll(expr)</code></td><td>bool (∀)</td><td><code>cards-&gt;forAll(valid=true)</code></td></tr>
+    <tr><td><code>includes(o)</code></td><td>bool</td><td><code>partners-&gt;includes(x)</code></td></tr>
+    <tr><td><code>collect(expr)</code></td><td>new collection</td><td><code>transactions-&gt;collect(points)</code></td></tr>
+    <tr><td>shorthand <code>.attr</code></td><td>= collect</td><td><code>transactions.points</code></td></tr>
+    <tr><td><code>asSet</code></td><td>Set (dedupe)</td><td><code>...-&gt;asSet-&gt;size</code></td></tr>
+    <tr><td><code>first / last / at(i)</code></td><td>element</td><td><code>serviceLevel-&gt;first.name='Silver'</code></td></tr>
+  </table>
+
+  <h3>Set vs Bag rule</h3>
+  <svg viewBox="0 0 1000 220">
+    <g font-size="12" fill="#e6edf3" text-anchor="middle">
+      <rect x="60"  y="40" width="400" height="140" rx="10" fill="#161b22" stroke="#3fb950"/>
+      <text x="260" y="68" font-weight="700" fill="#3fb950">Single-hop * navigation → Set</text>
+      <text x="260" y="92" font-size="11" fill="#cfd9e3">e.g. customer.cards    → no duplicates</text>
+      <text x="260" y="120" font-size="11" fill="#cfd9e3">cards-&gt;size is the true count</text>
+
+      <rect x="540" y="40" width="400" height="140" rx="10" fill="#161b22" stroke="#f85149"/>
+      <text x="740" y="68" font-weight="700" fill="#f85149">Multi-hop * navigation → Bag (duplicates!)</text>
+      <text x="740" y="92" font-size="11" fill="#ffd5d2">loyaltyProgram.customer  ← may double-count</text>
+      <text x="740" y="120" font-size="11" fill="#ffd5d2">→ use ...-&gt;asSet-&gt;size for unique count</text>
+    </g>
+  </svg>
+
+  <h3>Worked exercises</h3>
+  <pre>-- (a) Card validity dates
+CustomerCard
+    validFrom.isBefore(goodThru)
+
+-- (b) Card belongs to membership's customer
+Membership
+    card.owner = customer
+
+-- (c) Transaction.program() returns its loyalty program
+Transaction
+    program() = loyaltyAccount.membership.loyaltyProgram
+
+-- (d) numberOfCustomers must dedupe across programs
+ProgramPartner
+    numberOfCustomers = loyaltyProgram.customer->asSet->size
+
+-- (e) #valid cards = #programs the customer is in
+Customer
+    program->size = cards->select(valid = true)->size
+
+-- (f) If no service earns/burns points, no loyalty accounts
+LoyaltyProgram
+    partners.deliveredServices
+        ->forAll(pointsEarned = 0 and pointsBurned = 0)
+    implies membership.loyaltyAccount->isEmpty
+
+-- (g) At most 10,000 burning points across program
+LoyaltyProgram
+    partners.deliveredServices.transaction
+        ->select(oclType = Burning)
+        ->collect(points)->sum &lt; 10000
+
+-- (h) isLoyalCustOf — exists path
+Customer
+    isLoyalCustOf(x) = loyaltyProgram.programPartner->includes(x)
+</pre>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <h2>13 · Refactoring at a glance</h2>
+  <div class="twocol">
+    <div>
+      <h3>Code smells (hints something is wrong)</h3>
+      <div class="pillrow">
+        <span class="pill">Duplicate code</span>
+        <span class="pill">Big method</span>
+        <span class="pill">Many fields</span>
+        <span class="pill">Class too large</span>
+        <span class="pill">Similar subclasses</span>
+        <span class="pill">High coupling</span>
+      </div>
+    </div>
+    <div>
+      <h3>Refactorings</h3>
+      <div class="pillrow">
+        <span class="pill">Extract Method</span>
+        <span class="pill">Extract Constant</span>
+        <span class="pill">Introduce Explaining Variable</span>
+        <span class="pill">Replace ctor with Factory</span>
+      </div>
+    </div>
+  </div>
+  <pre>// Before
+boolean isLeapYear(int y) {
+    return (((y%400)==0) || (((y%4)==0) && ((y%100)!=0)));
+}
+// After (Introduce Explaining Variable)
+boolean isLeapYear(int y) {
+    boolean isFourthYear     = (y % 4   == 0);
+    boolean isHundredthYear  = (y % 100 == 0);
+    boolean is4HundredthYear = (y % 400 == 0);
+    return is4HundredthYear || (isFourthYear && !isHundredthYear);
+}</pre>
+</section>
+
+<!-- ============================================================ -->
+<section>
+  <h2>14 · Pitfalls Quick Reference</h2>
+  <table>
+    <tr><th>Trap</th><th>Right answer</th></tr>
+    <tr><td>Inception is a "requirements phase"</td><td class="bad">No — it is a feasibility phase.</td></tr>
+    <tr><td>Elaboration is a "design phase"</td><td class="bad">No — it builds the core executable architecture.</td></tr>
+    <tr><td>Postcondition = step the system runs</td><td class="bad">No — it is an observation that holds AFTER the operation.</td></tr>
+    <tr><td>UI/Window class handles the system event</td><td class="bad">No — it delegates to the Controller in the Domain layer.</td></tr>
+    <tr><td>Use <code>if/switch</code> on type</td><td class="bad">Use Polymorphism (one method per subclass).</td></tr>
+    <tr><td>Count duplicates with <code>-&gt;size</code></td><td class="warn">Check bag-vs-set; may need <code>-&gt;asSet</code> first.</td></tr>
+    <tr><td>Use <code>.</code> on a collection</td><td class="warn">Use <code>-&gt;</code> for collection ops; <code>.attr</code> on collection is shorthand for <code>collect</code>.</td></tr>
+    <tr><td>Confuse Domain Model with Design Model</td><td class="warn">Domain Model = real-world concepts (no methods). Design Model = software classes (with methods).</td></tr>
+    <tr><td>Comparing total coupling vs new coupling</td><td class="warn">When evaluating designs, count NEW edges introduced.</td></tr>
+  </table>
+</section>
+
+</main>
+</body>
+</html>
