@@ -1,0 +1,2743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS334 Computer Networks — Study Module (Ch 07–13)</title>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#1e293b; --panel2:#334155; --text:#e2e8f0;
+    --muted:#94a3b8; --accent:#38bdf8; --accent2:#a78bfa;
+    --good:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+    --border:#475569; --code-bg:#0b1220;
+    --c7:#f97316; --c8:#eab308; --c9:#22c55e; --c10:#06b6d4;
+    --c11:#a78bfa; --c12:#ec4899; --c13:#ef4444;
+  }
+  [data-theme="light"]{
+    --bg:#f8fafc; --panel:#ffffff; --panel2:#f1f5f9; --text:#0f172a;
+    --muted:#475569; --accent:#0284c7; --accent2:#7c3aed;
+    --border:#cbd5e1; --code-bg:#1e293b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:'Inter','Segoe UI',Roboto,sans-serif;line-height:1.6;
+    scroll-behavior:smooth}
+  /* Layout */
+  .layout{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+  aside.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;
+    background:var(--panel);border-right:1px solid var(--border);padding:18px}
+  main{padding:32px 48px;max-width:1200px;width:100%;margin:0 auto}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}aside.sidebar{position:static;height:auto}main{padding:20px}}
+  /* Sidebar */
+  .brand{font-weight:700;font-size:18px;color:var(--accent);margin-bottom:4px}
+  .sub{color:var(--muted);font-size:12px;margin-bottom:18px}
+  .toc{list-style:none;padding:0;margin:0}
+  .toc li{margin:2px 0}
+  .toc a{display:block;padding:8px 10px;border-radius:6px;color:var(--text);
+    text-decoration:none;font-size:14px;border-left:3px solid transparent}
+  .toc a:hover{background:var(--panel2);border-left-color:var(--accent)}
+  .toc .ch7  a:hover,.toc .ch7.active  a{border-left-color:var(--c7)}
+  .toc .ch8  a:hover,.toc .ch8.active  a{border-left-color:var(--c8)}
+  .toc .ch9  a:hover,.toc .ch9.active  a{border-left-color:var(--c9)}
+  .toc .ch10 a:hover,.toc .ch10.active a{border-left-color:var(--c10)}
+  .toc .ch11 a:hover,.toc .ch11.active a{border-left-color:var(--c11)}
+  .toc .ch12 a:hover,.toc .ch12.active a{border-left-color:var(--c12)}
+  .toc .ch13 a:hover,.toc .ch13.active a{border-left-color:var(--c13)}
+  .toggle{margin-top:18px;padding:8px 12px;border:1px solid var(--border);
+    background:var(--panel2);color:var(--text);border-radius:6px;cursor:pointer;width:100%}
+  .toggle:hover{background:var(--accent);color:#fff}
+  /* Headings */
+  h1{font-size:32px;margin:0 0 8px;letter-spacing:-0.5px}
+  h2{font-size:26px;margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--border)}
+  h3{font-size:20px;margin:24px 0 10px;color:var(--accent)}
+  h4{font-size:16px;margin:18px 0 8px;color:var(--accent2)}
+  .hero{background:linear-gradient(135deg,var(--panel) 0%,var(--panel2) 100%);
+    padding:28px;border-radius:12px;margin-bottom:24px;border:1px solid var(--border)}
+  .hero p{margin:8px 0;color:var(--muted)}
+  .meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+  .meta span{background:var(--panel2);padding:4px 10px;border-radius:12px}
+  /* Chapter banner */
+  .chapter{margin-top:60px;padding-top:20px;border-top:1px dashed var(--border)}
+  .chapter-banner{padding:18px 24px;border-radius:10px;margin-bottom:18px;
+    color:#fff;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+  .ch7  .chapter-banner{background:linear-gradient(90deg,#f97316,#fb923c)}
+  .ch8  .chapter-banner{background:linear-gradient(90deg,#eab308,#facc15)}
+  .ch9  .chapter-banner{background:linear-gradient(90deg,#16a34a,#22c55e)}
+  .ch10 .chapter-banner{background:linear-gradient(90deg,#0891b2,#06b6d4)}
+  .ch11 .chapter-banner{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+  .ch12 .chapter-banner{background:linear-gradient(90deg,#db2777,#ec4899)}
+  .ch13 .chapter-banner{background:linear-gradient(90deg,#dc2626,#ef4444)}
+  .chapter-banner .num{font-size:36px;opacity:.5}
+  /* Tables */
+  table{width:100%;border-collapse:collapse;margin:14px 0;background:var(--panel);
+    border-radius:8px;overflow:hidden;font-size:14px}
+  th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border)}
+  th{background:var(--panel2);color:var(--accent);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:0.5px}
+  tr:last-child td{border-bottom:none}
+  tr:hover{background:var(--panel2)}
+  /* Code & pre */
+  code{background:var(--code-bg);color:#a5f3fc;padding:2px 6px;border-radius:4px;
+    font-family:'JetBrains Mono','Fira Code',monospace;font-size:13px}
+  pre{background:var(--code-bg);color:#e2e8f0;padding:14px 18px;border-radius:8px;
+    overflow-x:auto;font-family:'JetBrains Mono','Fira Code',monospace;font-size:13px;
+    border-left:3px solid var(--accent);line-height:1.5}
+  pre code{background:transparent;color:inherit;padding:0}
+  /* Callouts */
+  .callout{padding:14px 18px;border-radius:8px;margin:14px 0;border-left:4px solid}
+  .callout.example{background:rgba(34,197,94,.08);border-color:var(--good)}
+  .callout.solution{background:rgba(56,189,248,.08);border-color:var(--accent)}
+  .callout.warn{background:rgba(245,158,11,.08);border-color:var(--warn)}
+  .callout.tip{background:rgba(167,139,250,.08);border-color:var(--accent2)}
+  .callout.bad{background:rgba(239,68,68,.08);border-color:var(--bad)}
+  .callout strong{color:var(--accent2)}
+  .callout.example strong{color:var(--good)}
+  .callout.solution strong{color:var(--accent)}
+  .callout.warn strong{color:var(--warn)}
+  .callout.bad strong{color:var(--bad)}
+  /* Details/summary */
+  details{background:var(--panel);border:1px solid var(--border);border-radius:8px;
+    padding:10px 16px;margin:10px 0}
+  details summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0}
+  details[open] summary{margin-bottom:8px}
+  details summary::marker{color:var(--accent2)}
+  /* SVG diagrams */
+  .diagram{background:var(--panel);border:1px solid var(--border);border-radius:8px;
+    padding:18px;margin:14px 0;text-align:center}
+  .diagram svg{max-width:100%;height:auto}
+  .caption{color:var(--muted);font-size:13px;font-style:italic;margin-top:8px}
+  /* Grid for cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px}
+  .card h4{margin-top:0;color:var(--accent)}
+  /* Inline tags */
+  .tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;
+    font-weight:600;background:var(--panel2);color:var(--text);margin-right:4px}
+  .tag.l1{background:#475569}.tag.l2{background:#7c3aed}
+  .tag.l3{background:#0284c7}.tag.l4{background:#16a34a}
+  /* Subnet calculator */
+  .calc{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:18px;margin:14px 0}
+  .calc input,.calc select{padding:8px;border:1px solid var(--border);background:var(--panel2);
+    color:var(--text);border-radius:4px;margin-right:8px;font-family:inherit}
+  .calc button{padding:8px 14px;background:var(--accent);color:#fff;border:none;
+    border-radius:4px;cursor:pointer;font-weight:600}
+  .calc button:hover{opacity:0.9}
+  .calc-out{margin-top:14px;padding:12px;background:var(--code-bg);color:#a5f3fc;
+    border-radius:4px;font-family:monospace;font-size:13px;white-space:pre-wrap;display:none}
+  .calc-out.show{display:block}
+  /* Misc */
+  ul,ol{padding-left:24px}
+  li{margin:4px 0}
+  .formula{background:var(--code-bg);color:#fde047;padding:10px 14px;border-radius:6px;
+    font-family:monospace;display:inline-block;margin:6px 0}
+  .ascii{background:var(--code-bg);color:#94a3b8;padding:14px;border-radius:6px;
+    font-family:monospace;font-size:12px;white-space:pre;overflow-x:auto;line-height:1.3}
+  .pill{display:inline-block;padding:3px 10px;border-radius:14px;font-size:12px;
+    font-weight:600;background:var(--accent);color:#fff;margin-right:4px}
+  .nav-top{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:10;
+    border-bottom:1px solid var(--border);margin-bottom:18px}
+  .quiz{background:var(--panel);padding:14px;border-radius:8px;margin:10px 0;border:1px solid var(--border)}
+  .quiz .q{font-weight:600;margin-bottom:6px}
+  /* Interactive MCQ */
+  .mcq{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin:12px 0}
+  .mcq .qnum{display:inline-block;background:var(--accent);color:#fff;border-radius:50%;width:26px;height:26px;
+    text-align:center;line-height:26px;font-size:12px;font-weight:700;margin-right:8px}
+  .mcq .qtext{font-weight:600;margin-bottom:10px;display:inline}
+  .mcq .opts{list-style:none;padding-left:0;margin:8px 0}
+  .mcq .opts li{margin:4px 0}
+  .mcq label{display:block;padding:8px 12px;border:1px solid var(--border);border-radius:6px;
+    cursor:pointer;background:var(--panel2);transition:all 0.15s}
+  .mcq label:hover{background:var(--accent);color:#fff}
+  .mcq input[type=radio]{margin-right:8px}
+  .mcq input[type=radio]:checked + span{font-weight:600}
+  .mcq label.correct{background:rgba(34,197,94,.25);border-color:var(--good);color:var(--text)}
+  .mcq label.wrong{background:rgba(239,68,68,.25);border-color:var(--bad);color:var(--text)}
+  .mcq .explain{margin-top:10px;padding:10px 12px;background:rgba(56,189,248,.08);
+    border-left:3px solid var(--accent);border-radius:4px;font-size:13px;display:none}
+  .mcq.answered .explain{display:block}
+  .mcq.answered label{cursor:default;pointer-events:none}
+  .quiz-controls{position:sticky;top:0;background:var(--panel);border:1px solid var(--border);
+    border-radius:8px;padding:14px 18px;margin:14px 0;z-index:5;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .quiz-controls .score{font-size:18px;font-weight:700;color:var(--accent)}
+  .quiz-controls .progress{flex:1;height:8px;background:var(--panel2);border-radius:4px;overflow:hidden;min-width:160px}
+  .quiz-controls .progress div{height:100%;background:linear-gradient(90deg,var(--good),var(--accent));width:0;transition:width 0.3s}
+  .quiz-controls button{padding:8px 14px;background:var(--accent);color:#fff;border:none;
+    border-radius:4px;cursor:pointer;font-weight:600;font-size:13px}
+  .quiz-controls button:hover{opacity:0.9}
+  .quiz-controls button.reset{background:var(--bad)}
+  .chap-tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;
+    font-weight:700;color:#fff;margin-left:6px}
+  .chap-tag.t7{background:var(--c7)} .chap-tag.t8{background:var(--c8)} .chap-tag.t9{background:var(--c9)}
+  .chap-tag.t10{background:var(--c10)} .chap-tag.t11{background:var(--c11)}
+  .chap-tag.t12{background:var(--c12)} .chap-tag.t13{background:var(--c13)}
+  .ex-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:18px;margin:14px 0;
+    border-left:4px solid var(--accent2)}
+  .ex-card h4{margin-top:0}
+  .back-top{position:fixed;bottom:30px;right:30px;background:var(--accent);color:#fff;
+    border:none;padding:10px 14px;border-radius:50%;cursor:pointer;display:none;font-size:18px;
+    box-shadow:0 4px 12px rgba(0,0,0,.3)}
+  .back-top.show{display:block}
+  /* Print */
+  @media print{
+    aside.sidebar,.back-top,.toggle,.nav-top{display:none}
+    .layout{grid-template-columns:1fr}
+    main{padding:0}
+    body{background:#fff;color:#000}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand">CSS334 Networks</div>
+  <div class="sub">SIIT · Year 3 Semester 2 · Final-Exam Study Module</div>
+  <ul class="toc">
+    <li class="ch7"><a href="#ch7">Ch 07 — Network Layer Pt 1</a></li>
+    <li class="ch8"><a href="#ch8">Ch 08 — IP Addressing & ICMP</a></li>
+    <li class="ch9"><a href="#ch9">Ch 09 — Router Architecture & Routing</a></li>
+    <li class="ch10"><a href="#ch10">Ch 10 — Routing Algorithms</a></li>
+    <li class="ch11"><a href="#ch11">Ch 11 — Data Link Layer Pt 1</a></li>
+    <li class="ch12"><a href="#ch12">Ch 12 — Ethernet, Switches & VLANs</a></li>
+    <li class="ch13"><a href="#ch13">Ch 13 — Wireless & Firewalls</a></li>
+    <li><a href="#tools">Interactive Tools</a></li>
+    <li><a href="#quiz">Quizzes & Exercises</a></li>
+    <li><a href="#cheat">Cheat Sheet</a></li>
+  </ul>
+  <button class="toggle" onclick="toggleTheme()">🌓 Toggle Theme</button>
+  <button class="toggle" onclick="window.print()">🖨️ Print / PDF</button>
+</aside>
+
+<main>
+<div class="hero">
+  <h1>Computer Networks — Final Exam Study Module</h1>
+  <p>A complete, interactive review of <strong>Network Layer</strong> and <strong>Data Link Layer</strong> for CSS334. Each chapter contains theory, tables, SVG diagrams, worked examples with full solutions, and exam tips.</p>
+  <div class="meta">
+    <span>📚 7 Chapters</span>
+    <span>🎯 Final-exam ready</span>
+    <span>🧮 Interactive calculators</span>
+    <span>🖼️ Visual diagrams</span>
+  </div>
+</div>
+
+<!-- ============================================================== -->
+<!-- CHAPTER 7 -->
+<!-- ============================================================== -->
+<section class="chapter ch7" id="ch7">
+  <div class="chapter-banner"><span>Chapter 07 — Network Layer Part 1</span><span class="num">07</span></div>
+
+  <h3>1. Overview & Two Key Functions</h3>
+  <p>The Network Layer provides <strong>end-to-end delivery</strong> of packets across multiple networks. It performs two core functions:</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 700 220" width="700">
+      <rect x="20" y="30" width="300" height="160" rx="10" fill="#0891b2" opacity="0.15" stroke="#0891b2" stroke-width="2"/>
+      <text x="170" y="55" text-anchor="middle" fill="#06b6d4" font-size="18" font-weight="bold">Forwarding (Data Plane)</text>
+      <text x="170" y="85" text-anchor="middle" fill="currentColor" font-size="13">Local · per-router</text>
+      <text x="170" y="105" text-anchor="middle" fill="currentColor" font-size="13">Move packet input → output port</text>
+      <text x="170" y="125" text-anchor="middle" fill="currentColor" font-size="13">Speed: nanoseconds (hardware)</text>
+      <text x="170" y="155" text-anchor="middle" fill="#facc15" font-size="13" font-style="italic">"Executing the plan"</text>
+      <text x="170" y="180" text-anchor="middle" fill="currentColor" font-size="11">Uses: forwarding table, TCAM</text>
+
+      <rect x="380" y="30" width="300" height="160" rx="10" fill="#a78bfa" opacity="0.15" stroke="#a78bfa" stroke-width="2"/>
+      <text x="530" y="55" text-anchor="middle" fill="#a78bfa" font-size="18" font-weight="bold">Routing (Control Plane)</text>
+      <text x="530" y="85" text-anchor="middle" fill="currentColor" font-size="13">Global · network-wide</text>
+      <text x="530" y="105" text-anchor="middle" fill="currentColor" font-size="13">Compute end-to-end paths</text>
+      <text x="530" y="125" text-anchor="middle" fill="currentColor" font-size="13">Speed: milliseconds (software)</text>
+      <text x="530" y="155" text-anchor="middle" fill="#facc15" font-size="13" font-style="italic">"Making the plan"</text>
+      <text x="530" y="180" text-anchor="middle" fill="currentColor" font-size="11">Uses: Dijkstra, Bellman-Ford, OSPF, BGP</text>
+    </svg>
+    <div class="caption">Data plane vs. control plane — the heart of the Network Layer.</div>
+  </div>
+
+  <h3>2. Network Devices Across Layers</h3>
+  <table>
+    <tr><th>Device</th><th>Layer</th><th>Forwards by</th><th>Function</th></tr>
+    <tr><td><span class="tag l1">L1</span> Hub</td><td>Physical</td><td>Nothing (broadcast)</td><td>Repeats all signals to all ports</td></tr>
+    <tr><td><span class="tag l2">L2</span> Switch</td><td>Data Link</td><td>MAC address</td><td>Forwards frames within a LAN</td></tr>
+    <tr><td><span class="tag l3">L3</span> Router</td><td>Network</td><td>IP address</td><td>Routes packets between networks</td></tr>
+  </table>
+
+  <h3>3. IP Datagram Format (IPv4)</h3>
+  <div class="diagram">
+    <svg viewBox="0 0 700 320" width="700">
+      <defs>
+        <pattern id="g7" patternUnits="userSpaceOnUse" width="20" height="20">
+          <rect width="20" height="20" fill="#1e293b"/>
+          <path d="M 20 0 L 0 0 0 20" stroke="#475569" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect x="20" y="20" width="660" height="280" fill="url(#g7)" stroke="#475569"/>
+      <!-- Row 1 -->
+      <rect x="20" y="20" width="40" height="40" fill="#f97316" opacity="0.7"/>
+      <text x="40" y="45" text-anchor="middle" fill="#fff" font-size="11">Ver</text>
+      <rect x="60" y="20" width="40" height="40" fill="#fb923c" opacity="0.7"/>
+      <text x="80" y="45" text-anchor="middle" fill="#fff" font-size="11">IHL</text>
+      <rect x="100" y="20" width="80" height="40" fill="#facc15" opacity="0.7"/>
+      <text x="140" y="45" text-anchor="middle" fill="#fff" font-size="11">DSCP/ECN</text>
+      <rect x="180" y="20" width="160" height="40" fill="#22c55e" opacity="0.7"/>
+      <text x="260" y="45" text-anchor="middle" fill="#fff" font-size="11">Total Length (16b)</text>
+      <!-- Row 2 -->
+      <rect x="20" y="60" width="160" height="40" fill="#06b6d4" opacity="0.7"/>
+      <text x="100" y="85" text-anchor="middle" fill="#fff" font-size="11">Identification</text>
+      <rect x="180" y="60" width="40" height="40" fill="#0ea5e9" opacity="0.7"/>
+      <text x="200" y="85" text-anchor="middle" fill="#fff" font-size="10">Flags</text>
+      <rect x="220" y="60" width="120" height="40" fill="#3b82f6" opacity="0.7"/>
+      <text x="280" y="85" text-anchor="middle" fill="#fff" font-size="11">Fragment Offset</text>
+      <!-- Row 3 -->
+      <rect x="20" y="100" width="80" height="40" fill="#ef4444" opacity="0.7"/>
+      <text x="60" y="125" text-anchor="middle" fill="#fff" font-size="11">TTL</text>
+      <rect x="100" y="100" width="80" height="40" fill="#ec4899" opacity="0.7"/>
+      <text x="140" y="125" text-anchor="middle" fill="#fff" font-size="11">Protocol</text>
+      <rect x="180" y="100" width="160" height="40" fill="#a78bfa" opacity="0.7"/>
+      <text x="260" y="125" text-anchor="middle" fill="#fff" font-size="11">Header Checksum</text>
+      <!-- Source -->
+      <rect x="20" y="140" width="320" height="40" fill="#f59e0b" opacity="0.7"/>
+      <text x="180" y="165" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Source IP Address (32 bits)</text>
+      <!-- Dest -->
+      <rect x="20" y="180" width="320" height="40" fill="#dc2626" opacity="0.7"/>
+      <text x="180" y="205" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Destination IP Address (32 bits)</text>
+      <!-- Options/Data -->
+      <rect x="20" y="220" width="660" height="30" fill="#64748b" opacity="0.5"/>
+      <text x="350" y="240" text-anchor="middle" fill="#fff" font-size="11">Options (variable, rarely used)</text>
+      <rect x="20" y="250" width="660" height="50" fill="#475569" opacity="0.5"/>
+      <text x="350" y="280" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Data / Payload (TCP segment, UDP datagram, ...)</text>
+      <!-- bit ruler -->
+      <text x="20" y="15" fill="#94a3b8" font-size="10">0</text>
+      <text x="178" y="15" fill="#94a3b8" font-size="10">15</text>
+      <text x="338" y="15" fill="#94a3b8" font-size="10">31</text>
+    </svg>
+    <div class="caption">IPv4 header — 20 bytes minimum, 60 bytes maximum.</div>
+  </div>
+
+  <h4>Key Field Notes</h4>
+  <table>
+    <tr><th>Field</th><th>Size</th><th>Purpose</th></tr>
+    <tr><td>Version</td><td>4 bits</td><td>4 = IPv4, 6 = IPv6</td></tr>
+    <tr><td>IHL</td><td>4 bits</td><td>Header length in 32-bit words; min 5 (20B), max 15 (60B)</td></tr>
+    <tr><td>Total Length</td><td>16 bits</td><td>Header + data, max 65,535 bytes</td></tr>
+    <tr><td>TTL</td><td>8 bits</td><td>Decremented at each router; ICMP Time Exceeded when 0</td></tr>
+    <tr><td>Protocol</td><td>8 bits</td><td>TCP=6, UDP=17, ICMP=1</td></tr>
+    <tr><td>Identification + Flags + Offset</td><td>32 bits</td><td>For fragmentation/reassembly</td></tr>
+    <tr><td>Source / Destination IP</td><td>32 bits each</td><td>Sender / receiver address</td></tr>
+  </table>
+
+  <div class="callout warn">
+    <strong>⚠️ TTL Trick (used by traceroute):</strong> Send packets with TTL=1, 2, 3,… Each router that drops the packet returns ICMP <em>Time Exceeded (Type 11)</em>, revealing its IP. Default TTL: Windows = 128, Linux/macOS = 64.
+  </div>
+
+  <h3>4. IP Addressing & Subnet Mask</h3>
+  <p>An IPv4 address is <strong>32 bits</strong>, written as 4 octets (each 0–255). The subnet mask separates the <em>network</em> and <em>host</em> portions.</p>
+
+  <div class="callout example">
+    <strong>📘 Example — Find Network Address</strong><br>
+    IP: <code>192.168.1.100</code> with mask <code>255.255.255.0</code> (/24)
+    <pre>IP    : 11000000.10101000.00000001.01100100
+Mask  : 11111111.11111111.11111111.00000000
+        ────────────────────────────────────
+AND   : 11000000.10101000.00000001.00000000
+                                = 192.168.1.0  ← Network address</pre>
+  </div>
+
+  <h4>The 3 Special Addresses of a Subnet</h4>
+  <table>
+    <tr><th>Address</th><th>Rule</th><th>Example (192.168.1.0/24)</th></tr>
+    <tr><td><strong>Network</strong></td><td>All host bits = 0</td><td>192.168.1.0</td></tr>
+    <tr><td><strong>Broadcast</strong></td><td>All host bits = 1</td><td>192.168.1.255</td></tr>
+    <tr><td><strong>Host range</strong></td><td>Network+1 → Broadcast−1</td><td>192.168.1.1 – 192.168.1.254 (254 hosts)</td></tr>
+  </table>
+
+  <h4>CIDR Quick Reference</h4>
+  <table>
+    <tr><th>CIDR</th><th>Mask</th><th>Host bits</th><th>Usable hosts</th></tr>
+    <tr><td>/24</td><td>255.255.255.0</td><td>8</td><td>254</td></tr>
+    <tr><td>/25</td><td>255.255.255.128</td><td>7</td><td>126</td></tr>
+    <tr><td>/26</td><td>255.255.255.192</td><td>6</td><td>62</td></tr>
+    <tr><td>/27</td><td>255.255.255.224</td><td>5</td><td>30</td></tr>
+    <tr><td>/28</td><td>255.255.255.240</td><td>4</td><td>14</td></tr>
+    <tr><td>/29</td><td>255.255.255.248</td><td>3</td><td>6</td></tr>
+    <tr><td>/30</td><td>255.255.255.252</td><td>2</td><td>2 (router-to-router)</td></tr>
+  </table>
+
+  <h3>5. Classful Addressing (Legacy)</h3>
+  <table>
+    <tr><th>Class</th><th>1st Octet</th><th>Default Mask</th><th>Notes</th></tr>
+    <tr><td>A</td><td>1–126</td><td>/8</td><td>Big networks; 16M hosts</td></tr>
+    <tr><td>B</td><td>128–191</td><td>/16</td><td>65K hosts</td></tr>
+    <tr><td>C</td><td>192–223</td><td>/24</td><td>254 hosts</td></tr>
+    <tr><td>D</td><td>224–239</td><td>—</td><td>Multicast</td></tr>
+    <tr><td>E</td><td>240–255</td><td>—</td><td>Reserved</td></tr>
+    <tr><td>Loopback</td><td>127.x.x.x</td><td>—</td><td><code>127.0.0.1</code> = self</td></tr>
+  </table>
+
+  <h3>6. Private IP Ranges (RFC 1918)</h3>
+  <table>
+    <tr><th>Class</th><th>Range</th><th>CIDR</th></tr>
+    <tr><td>A</td><td>10.0.0.0 – 10.255.255.255</td><td>10.0.0.0/8</td></tr>
+    <tr><td>B</td><td>172.16.0.0 – 172.31.255.255</td><td>172.16.0.0/12</td></tr>
+    <tr><td>C</td><td>192.168.0.0 – 192.168.255.255</td><td>192.168.0.0/16</td></tr>
+  </table>
+
+  <h3>7. DHCP — DORA Process</h3>
+  <div class="diagram">
+    <svg viewBox="0 0 700 280" width="700">
+      <rect x="40" y="20" width="120" height="50" rx="8" fill="#22c55e" opacity="0.3" stroke="#22c55e"/>
+      <text x="100" y="50" text-anchor="middle" fill="currentColor" font-weight="bold">Client</text>
+      <rect x="540" y="20" width="120" height="50" rx="8" fill="#a78bfa" opacity="0.3" stroke="#a78bfa"/>
+      <text x="600" y="50" text-anchor="middle" fill="currentColor" font-weight="bold">DHCP Server</text>
+
+      <line x1="100" y1="70" x2="100" y2="270" stroke="#475569" stroke-dasharray="4 4"/>
+      <line x1="600" y1="70" x2="600" y2="270" stroke="#475569" stroke-dasharray="4 4"/>
+
+      <line x1="100" y1="100" x2="600" y2="100" stroke="#22c55e" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="350" y="92" text-anchor="middle" fill="#22c55e" font-weight="bold">1. DISCOVER (broadcast)</text>
+      <text x="350" y="115" text-anchor="middle" fill="#94a3b8" font-size="11">src 0.0.0.0 → dst 255.255.255.255</text>
+
+      <line x1="600" y1="145" x2="100" y2="145" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="350" y="137" text-anchor="middle" fill="#a78bfa" font-weight="bold">2. OFFER</text>
+      <text x="350" y="160" text-anchor="middle" fill="#94a3b8" font-size="11">"Here's an IP, lease 3600s"</text>
+
+      <line x1="100" y1="190" x2="600" y2="190" stroke="#22c55e" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="350" y="182" text-anchor="middle" fill="#22c55e" font-weight="bold">3. REQUEST (broadcast)</text>
+      <text x="350" y="205" text-anchor="middle" fill="#94a3b8" font-size="11">"I accept the offer"</text>
+
+      <line x1="600" y1="235" x2="100" y2="235" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="350" y="227" text-anchor="middle" fill="#a78bfa" font-weight="bold">4. ACK</text>
+      <text x="350" y="250" text-anchor="middle" fill="#94a3b8" font-size="11">Confirmed: IP, mask, gateway, DNS</text>
+
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <polygon points="0 0, 8 4, 0 8" fill="#94a3b8"/>
+        </marker>
+      </defs>
+    </svg>
+    <div class="caption">DHCP DORA — UDP, client port 68, server port 67.</div>
+  </div>
+
+  <h3>8. ICMP Reference</h3>
+  <table>
+    <tr><th>Type</th><th>Code</th><th>Meaning</th><th>Used by</th></tr>
+    <tr><td>0</td><td>0</td><td>Echo Reply</td><td>ping reply</td></tr>
+    <tr><td>3</td><td>0</td><td>Net unreachable</td><td>—</td></tr>
+    <tr><td>3</td><td>1</td><td>Host unreachable</td><td>—</td></tr>
+    <tr><td>3</td><td>3</td><td>Port unreachable</td><td>traceroute (Linux UDP)</td></tr>
+    <tr><td>8</td><td>0</td><td>Echo Request</td><td>ping</td></tr>
+    <tr><td>11</td><td>0</td><td>TTL Expired</td><td>traceroute (every hop)</td></tr>
+  </table>
+
+  <details>
+    <summary>📝 Practice Problem 7.1 — Subnet Identification</summary>
+    <p><strong>Q:</strong> Given <code>192.168.10.135/26</code>, find: (a) network address, (b) broadcast, (c) host range, (d) total usable hosts.</p>
+    <div class="callout solution">
+      <strong>Solution:</strong>
+      <pre>/26 → mask = 255.255.255.192 → block size = 64
+135 falls in block 128–191 (since 135 ÷ 64 = 2.x)
+
+(a) Network    : 192.168.10.128
+(b) Broadcast  : 192.168.10.191
+(c) Host range : 192.168.10.129 – 192.168.10.190
+(d) Usable     : 2^6 − 2 = 62 hosts</pre>
+    </div>
+  </details>
+
+  <details>
+    <summary>📝 Practice Problem 7.2 — Three Subnet Design</summary>
+    <p><strong>Q:</strong> Design 3 subnets from <code>192.168.10.0/24</code>: Dept A=60 hosts, B=30, C=10.</p>
+    <div class="callout solution">
+      <strong>Solution (VLSM):</strong>
+      <pre>A (60 hosts) → /26 (62 usable) → 192.168.10.0/26      (.1–.62)
+B (30 hosts) → /27 (30 usable) → 192.168.10.64/27     (.65–.94)
+C (10 hosts) → /28 (14 usable) → 192.168.10.96/28     (.97–.110)
+Remaining /28 blocks (.112, .128…) free for future use.</pre>
+    </div>
+  </details>
+</section>
+
+
+<!-- ============================================================== -->
+<!-- CHAPTER 8 -->
+<!-- ============================================================== -->
+<section class="chapter ch8" id="ch8">
+  <div class="chapter-banner"><span>Chapter 08 — IP Addressing (CIDR/VLSM), IPv6, NAT, ICMP</span><span class="num">08</span></div>
+
+  <h3>1. Subnet Design Decision Tree</h3>
+  <table>
+    <tr><th>Constraint</th><th>Use</th></tr>
+    <tr><td>No constraint, internal network</td><td>Classful (A/B/C) + private IP</td></tr>
+    <tr><td>Given a range, all subnets same size</td><td><strong>CIDR</strong></td></tr>
+    <tr><td>Given a range, different subnet sizes</td><td><strong>VLSM</strong> (most efficient)</td></tr>
+  </table>
+  <div class="callout warn"><strong>Don't forget:</strong> Each router-to-router link is its own subnet — usually a <code>/30</code> (2 usable IPs).</div>
+
+  <h3>2. CIDR — Classless Inter-Domain Routing</h3>
+  <p>Form: <code>a.b.c.d/x</code> — prefix length <em>x</em> can be any value, not just 8/16/24. <strong>All subnets in the same plan share the same prefix.</strong></p>
+
+  <h4>Calculation Steps</h4>
+  <ol>
+    <li>Host bits = 32 − prefix</li>
+    <li>Total IPs per subnet = 2<sup>host bits</sup></li>
+    <li>Usable hosts = 2<sup>host bits</sup> − 2</li>
+    <li>Number of subnets when borrowing <em>k</em> bits = 2<sup>k</sup></li>
+    <li>Subnet block size = 2<sup>host bits</sup> (increment between consecutive subnets)</li>
+  </ol>
+
+  <div class="callout example">
+    <strong>📘 CIDR Example — 128.143.137.144/20</strong>
+    <pre>IP   : 10000000.10001111.10001001.10010000
+Mask : 11111111.11111111.11110000.00000000   (/20)
+                              ↑ boundary
+Network    : 128.143.128.0
+First host : 128.143.128.1
+Last host  : 128.143.143.254
+Broadcast  : 128.143.143.255
+Hosts      : 2^12 − 2 = 4094</pre>
+  </div>
+
+  <div class="callout example">
+    <strong>📘 CIDR Example — Split /24 into 5 subnets</strong>
+    <pre>Need ≥ 5 → borrow 3 bits → 2^3 = 8 subnets → /27
+Host bits = 5 → 30 usable per subnet, block = 32
+
+.0/27   (.1–.30, bcast .31)
+.32/27  (.33–.62, bcast .63)
+.64/27  (.65–.94, bcast .95)
+.96/27  (.97–.126, bcast .127)
+.128/27 (.129–.158, bcast .159)
+.160, .192, .224 → 3 spare /27s for future use</pre>
+  </div>
+
+  <h3>3. VLSM — Variable Length Subnet Mask</h3>
+  <div class="callout tip">
+    <strong>🏆 VLSM Golden Rule:</strong> Always allocate the <strong>largest subnet first</strong> (smallest prefix number).
+  </div>
+
+  <h4>Prefix-from-Hosts Quick Lookup</h4>
+  <table>
+    <tr><th>Required hosts</th><th>Min prefix</th><th>Usable</th><th>Block size</th></tr>
+    <tr><td>2 (router link)</td><td>/30</td><td>2</td><td>4</td></tr>
+    <tr><td>≤ 6</td><td>/29</td><td>6</td><td>8</td></tr>
+    <tr><td>≤ 14</td><td>/28</td><td>14</td><td>16</td></tr>
+    <tr><td>≤ 30</td><td>/27</td><td>30</td><td>32</td></tr>
+    <tr><td>≤ 62</td><td>/26</td><td>62</td><td>64</td></tr>
+    <tr><td>≤ 126</td><td>/25</td><td>126</td><td>128</td></tr>
+    <tr><td>≤ 254</td><td>/24</td><td>254</td><td>256</td></tr>
+    <tr><td>≤ 510</td><td>/23</td><td>510</td><td>512</td></tr>
+  </table>
+
+  <div class="callout example">
+    <strong>📘 VLSM Worked Example — 204.15.5.0/24</strong>
+    <p>Networks: B=28, E=28, A=14, D=7, C=2 hosts</p>
+    <table>
+      <tr><th>Net</th><th>Need</th><th>Prefix</th><th>Allocation</th><th>Range</th><th>Broadcast</th></tr>
+      <tr><td>B</td><td>28</td><td>/27</td><td>204.15.5.0/27</td><td>.1–.30</td><td>.31</td></tr>
+      <tr><td>E</td><td>28</td><td>/27</td><td>204.15.5.32/27</td><td>.33–.62</td><td>.63</td></tr>
+      <tr><td>A</td><td>14</td><td>/28</td><td>204.15.5.64/28</td><td>.65–.78</td><td>.79</td></tr>
+      <tr><td>D</td><td>7</td><td>/28</td><td>204.15.5.80/28</td><td>.81–.94</td><td>.95</td></tr>
+      <tr><td>C</td><td>2</td><td>/30</td><td>204.15.5.96/30</td><td>.97–.98</td><td>.99</td></tr>
+    </table>
+    <p><strong>Free for later use:</strong> /30 blocks .100–.124 (7 × 2 = 14 IPs) and /27 blocks .128, .160, .192, .224 (4 × 30 = 120 IPs).</p>
+  </div>
+
+  <h3>4. IPv6 vs IPv4</h3>
+  <table>
+    <tr><th>Feature</th><th>IPv4</th><th>IPv6</th></tr>
+    <tr><td>Address size</td><td>32 bits</td><td><strong>128 bits</strong></td></tr>
+    <tr><td>Header size</td><td>20–60 B (variable)</td><td><strong>40 B (fixed)</strong></td></tr>
+    <tr><td>Checksum</td><td>Yes</td><td><strong>No</strong> (faster)</td></tr>
+    <tr><td>Fragmentation</td><td>At routers + source</td><td><strong>Source only</strong></td></tr>
+    <tr><td>TTL field</td><td>TTL</td><td>Hop Limit</td></tr>
+    <tr><td>Flow label</td><td>—</td><td>20-bit Flow Label</td></tr>
+    <tr><td>Address space</td><td>~4 × 10⁹</td><td>~3.4 × 10³⁸</td></tr>
+  </table>
+  <p>Address compression: <code>2001:0db8:0000:0000:0000:8a2e:0370:7334</code> → <code>2001:db8::8a2e:370:7334</code></p>
+  <p><strong>Tunneling</strong>: IPv6 datagram is encapsulated inside an IPv4 datagram to traverse legacy IPv4 networks.</p>
+
+  <h3>5. NAT — Network Address Translation</h3>
+  <div class="diagram">
+    <svg viewBox="0 0 700 230" width="700">
+      <!-- LAN side -->
+      <rect x="20" y="40" width="200" height="160" fill="#22c55e" opacity="0.1" stroke="#22c55e"/>
+      <text x="120" y="30" text-anchor="middle" fill="#22c55e" font-weight="bold">Private LAN (10.0.0.0/24)</text>
+      <circle cx="60" cy="80" r="18" fill="#22c55e"/><text x="60" y="115" text-anchor="middle" fill="currentColor" font-size="11">10.0.0.1</text>
+      <circle cx="60" cy="160" r="18" fill="#22c55e"/><text x="60" y="195" text-anchor="middle" fill="currentColor" font-size="11">10.0.0.2</text>
+      <!-- NAT router -->
+      <rect x="280" y="80" width="140" height="80" rx="8" fill="#a78bfa" opacity="0.3" stroke="#a78bfa" stroke-width="2"/>
+      <text x="350" y="110" text-anchor="middle" fill="currentColor" font-weight="bold">NAT Router</text>
+      <text x="350" y="130" text-anchor="middle" fill="currentColor" font-size="11">LAN: 10.0.0.254</text>
+      <text x="350" y="148" text-anchor="middle" fill="currentColor" font-size="11">WAN: 138.76.29.7</text>
+      <!-- Internet -->
+      <rect x="480" y="40" width="200" height="160" fill="#0891b2" opacity="0.1" stroke="#0891b2"/>
+      <text x="580" y="30" text-anchor="middle" fill="#06b6d4" font-weight="bold">Internet</text>
+      <circle cx="600" cy="120" r="22" fill="#06b6d4"/><text x="600" y="160" text-anchor="middle" fill="currentColor" font-size="11">128.119.40.186</text>
+
+      <line x1="78" y1="80" x2="280" y2="100" stroke="#22c55e" stroke-width="2"/>
+      <line x1="78" y1="160" x2="280" y2="140" stroke="#22c55e" stroke-width="2"/>
+      <line x1="420" y1="120" x2="578" y2="120" stroke="#06b6d4" stroke-width="2"/>
+    </svg>
+    <div class="caption">NAT maps many private (LAN IP, port) → one public (WAN IP, port).</div>
+  </div>
+
+  <h4>NAT Translation Table Example</h4>
+  <table>
+    <tr><th>WAN side (public)</th><th>LAN side (private)</th></tr>
+    <tr><td>138.76.29.7 : 5001</td><td>10.0.0.1 : 3345</td></tr>
+    <tr><td>138.76.29.7 : 5002</td><td>10.0.0.2 : 3345</td></tr>
+  </table>
+
+  <h3>6. ICMP Diagnostic Tools</h3>
+  <table>
+    <tr><th>Tool</th><th>Mechanism</th><th>What you get</th></tr>
+    <tr><td><code>ping</code></td><td>ICMP Echo Req (8) → Echo Reply (0)</td><td>Reachability + RTT</td></tr>
+    <tr><td><code>traceroute</code> (Linux/Mac, UDP)</td><td>UDP w/ TTL=1,2,3… → ICMP TTL Expired (11) per hop; final hop sends ICMP Port Unreachable (3,3)</td><td>Each hop's IP and RTT</td></tr>
+    <tr><td><code>tracert</code> (Windows, ICMP)</td><td>ICMP Echo with TTL=1,2,3…; final hop sends Echo Reply (0)</td><td>Same as above</td></tr>
+  </table>
+
+  <details>
+    <summary>📝 Practice Problem 8.1 — Full VLSM</summary>
+    <p>Allocate from <code>192.168.0.0/20</code>: B=300, C=254, A=100, R1-R2=2, R2-R3=2 hosts.</p>
+    <div class="callout solution">
+      <strong>Solution:</strong>
+      <pre>Sort largest first: B(300), C(254), A(100), R1-R2(2), R2-R3(2)
+
+B → /23  → 192.168.0.0/23   (510 usable)
+C → /24  → 192.168.2.0/24   (254 usable)
+A → /25  → 192.168.3.0/25   (126 usable)
+R1-R2 → /30 → 192.168.3.128/30   (2 usable)
+R2-R3 → /30 → 192.168.3.132/30   (2 usable)</pre>
+    </div>
+  </details>
+</section>
+
+
+<!-- ============================================================== -->
+<!-- CHAPTER 9 -->
+<!-- ============================================================== -->
+<section class="chapter ch9" id="ch9">
+  <div class="chapter-banner"><span>Chapter 09 — Router Architecture & Routing Types</span><span class="num">09</span></div>
+
+  <h3>1. Router Architecture</h3>
+  <div class="diagram">
+    <svg viewBox="0 0 720 320" width="720">
+      <!-- Routing processor -->
+      <rect x="240" y="20" width="240" height="60" rx="8" fill="#a78bfa" opacity="0.3" stroke="#a78bfa" stroke-width="2"/>
+      <text x="360" y="45" text-anchor="middle" fill="currentColor" font-weight="bold">Routing Processor (Control Plane)</text>
+      <text x="360" y="65" text-anchor="middle" fill="#94a3b8" font-size="11">Runs Dijkstra/BF, OSPF/RIP/BGP</text>
+
+      <!-- Switching fabric -->
+      <rect x="200" y="160" width="320" height="80" rx="8" fill="#06b6d4" opacity="0.3" stroke="#06b6d4" stroke-width="2"/>
+      <text x="360" y="190" text-anchor="middle" fill="currentColor" font-weight="bold">Switching Fabric (Data Plane)</text>
+      <text x="360" y="210" text-anchor="middle" fill="#94a3b8" font-size="11">Memory · Bus · Crossbar</text>
+      <text x="360" y="225" text-anchor="middle" fill="#94a3b8" font-size="11">Ideal speed: N × R</text>
+
+      <!-- Input ports -->
+      <rect x="20" y="160" width="160" height="80" rx="8" fill="#22c55e" opacity="0.3" stroke="#22c55e"/>
+      <text x="100" y="190" text-anchor="middle" fill="currentColor" font-weight="bold">Input Ports</text>
+      <text x="100" y="210" text-anchor="middle" fill="#94a3b8" font-size="10">Phys → Link → LPM lookup</text>
+      <text x="100" y="225" text-anchor="middle" fill="#94a3b8" font-size="10">→ Queue → Fabric</text>
+
+      <!-- Output ports -->
+      <rect x="540" y="160" width="160" height="80" rx="8" fill="#f59e0b" opacity="0.3" stroke="#f59e0b"/>
+      <text x="620" y="190" text-anchor="middle" fill="currentColor" font-weight="bold">Output Ports</text>
+      <text x="620" y="210" text-anchor="middle" fill="#94a3b8" font-size="10">Buffer → Schedule</text>
+      <text x="620" y="225" text-anchor="middle" fill="#94a3b8" font-size="10">→ Link → Line</text>
+
+      <!-- Arrows -->
+      <line x1="360" y1="80" x2="360" y2="160" stroke="#a78bfa" stroke-width="2" stroke-dasharray="4 4"/>
+      <text x="370" y="125" fill="#a78bfa" font-size="10">push fwd table</text>
+      <line x1="180" y1="200" x2="200" y2="200" stroke="#fff" stroke-width="2" marker-end="url(#a9)"/>
+      <line x1="520" y1="200" x2="540" y2="200" stroke="#fff" stroke-width="2" marker-end="url(#a9)"/>
+
+      <text x="360" y="290" text-anchor="middle" fill="#facc15" font-size="13" font-style="italic">Forwarding speed: nanoseconds (hardware)</text>
+      <text x="360" y="310" text-anchor="middle" fill="#a78bfa" font-size="13" font-style="italic">Routing speed: milliseconds (software CPU)</text>
+
+      <defs><marker id="a9" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><polygon points="0 0,8 4,0 8" fill="#fff"/></marker></defs>
+    </svg>
+    <div class="caption">Anatomy of a router — control plane drives data plane.</div>
+  </div>
+
+  <h3>2. Switching Fabric Types</h3>
+  <table>
+    <tr><th>Type</th><th>Mechanism</th><th>Cost / Use</th></tr>
+    <tr><td>Memory (1st gen)</td><td>CPU copies packet I/O via shared memory</td><td>Cheap; consumer routers (1k–10k THB)</td></tr>
+    <tr><td>Bus</td><td>Shared bus (32–128 bit) — one packet at a time</td><td>Mid-range; Cisco 5600 (32 Gbps)</td></tr>
+    <tr><td>Crossbar / Interconnection</td><td>Parallel transfers; multiple packets concurrent</td><td>Data centers (millions THB)</td></tr>
+  </table>
+
+  <h3>3. Longest Prefix Match (LPM)</h3>
+  <p>When multiple routes match, the router picks the one with the <strong>longest (most specific) prefix</strong>.</p>
+  <div class="callout example">
+    <strong>📘 LPM Example — destination 128.143.71.21</strong>
+    <pre>Routing table:
+  128.143.0.0/16   → port 1     ← matches (16 bits)
+  128.143.71.0/24  → port 2     ← matches (24 bits) ✅ LONGEST
+  128.0.0.0/8      → port 3     ← matches (8 bits)
+  0.0.0.0/0        → port 4     ← default
+
+Choose port 2 (longest prefix /24).</pre>
+  </div>
+
+  <h3>4. Queueing & Buffer Management</h3>
+  <h4>Where queueing happens</h4>
+  <ul>
+    <li><strong>Input port queueing</strong> → causes <span style="color:var(--bad)">Head-of-Line (HOL) blocking</span> when fabric is slower than combined input rate.</li>
+    <li><strong>Output port queueing</strong> → when fabric pushes faster than the output link drains. Tail-drop or ECN marking is used.</li>
+  </ul>
+
+  <h4>Buffer sizing rules</h4>
+  <div class="formula">RFC 3439:  Buffer = RTT × C</div><br>
+  <div class="formula">Modern (N flows):  Buffer = (RTT × C) / √N</div>
+
+  <h3>5. Scheduling Policies</h3>
+  <table>
+    <tr><th>Policy</th><th>Behaviour</th><th>Starvation?</th></tr>
+    <tr><td>FCFS / FIFO</td><td>First in, first out</td><td>No</td></tr>
+    <tr><td>Priority</td><td>Highest priority class first</td><td>Yes (low priority)</td></tr>
+    <tr><td>Round Robin</td><td>Cycle through classes, one packet each</td><td>No</td></tr>
+    <tr><td>WFQ (Weighted Fair Queueing)</td><td>Class i gets w<sub>i</sub>/Σw<sub>j</sub> of bandwidth</td><td>No</td></tr>
+  </table>
+  <div class="callout example"><strong>📘 WFQ:</strong> 100 Mbps link, 3 classes weighted 5:3:2 → 50 / 30 / 20 Mbps.</div>
+
+  <h3>6. Three Types of Routing</h3>
+  <div class="grid">
+    <div class="card">
+      <h4>Static Routing</h4>
+      <p>Manual entries; no protocol overhead; admin must update on topology change. Good for small networks.</p>
+      <pre>R2(config)# ip route 172.16.3.0 255.255.255.0 172.16.2.1</pre>
+    </div>
+    <div class="card">
+      <h4>Default Routing</h4>
+      <p>Single exit point — match-all rule <code>0.0.0.0/0</code>.</p>
+      <pre>ip route 0.0.0.0 0.0.0.0 192.168.1.1</pre>
+    </div>
+    <div class="card">
+      <h4>Dynamic Routing</h4>
+      <p>Routers exchange info auto-adapting to changes. IGP (RIP, OSPF, EIGRP) within AS, EGP (BGP) between AS.</p>
+    </div>
+  </div>
+
+  <h3>7. Configuring a Linux Router — 4 Steps</h3>
+  <pre># 1. Assign IPs to interfaces
+sudo ifconfig eth1 172.16.101.202/29
+sudo ifconfig eth2 192.168.216.13/30
+
+# 2. ENABLE IP forwarding (critical!)
+sudo sysctl -w net.ipv4.ip_forward=1
+
+# 3. Add static routes for INDIRECT networks only
+sudo route add -net 192.168.30.0/24 gw 192.168.20.2
+
+# 4. Test
+ping -c 5 192.168.216.14</pre>
+  <div class="callout warn"><strong>⚠️ Common Mistake:</strong> Forgetting to enable IP forwarding — Linux silently drops packets not destined for itself by default.</div>
+
+  <h3>8. SNMP & MIB</h3>
+  <table>
+    <tr><th>Message</th><th>Direction</th><th>Function</th></tr>
+    <tr><td>GetRequest</td><td>Manager → Agent</td><td>Read a MIB variable</td></tr>
+    <tr><td>GetNextRequest</td><td>Manager → Agent</td><td>Walk MIB tree</td></tr>
+    <tr><td>SetRequest</td><td>Manager → Agent</td><td>Write a value</td></tr>
+    <tr><td>Response</td><td>Agent → Manager</td><td>Reply to Get/Set</td></tr>
+    <tr><td>Trap</td><td>Agent → Manager</td><td>Unsolicited alert (linkDown, coldStart, …)</td></tr>
+  </table>
+  <pre>snmpget -v2c -c public 192.168.1.1 1.3.6.1.2.1.1.1.0
+# Returns: sysDescr.0 = "Cisco IOS Software, C2960..."</pre>
+
+  <details>
+    <summary>📝 Practice Problem 9.1 — LPM</summary>
+    <p>Routing table:</p>
+    <pre>10.0.0.0/8       → port 1
+10.1.0.0/16      → port 2
+10.1.2.0/24      → port 3
+0.0.0.0/0        → port 4</pre>
+    <p>Where does <code>10.1.2.50</code> go? <code>10.1.5.7</code>? <code>192.168.1.1</code>?</p>
+    <div class="callout solution">
+      <strong>Solution:</strong>
+      <ul>
+        <li><code>10.1.2.50</code> matches /8, /16, /24 — pick longest /24 → <strong>port 3</strong></li>
+        <li><code>10.1.5.7</code> matches /8, /16 only — longest /16 → <strong>port 2</strong></li>
+        <li><code>192.168.1.1</code> matches /0 only → <strong>port 4 (default)</strong></li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+
+<!-- ============================================================== -->
+<!-- CHAPTER 10 -->
+<!-- ============================================================== -->
+<section class="chapter ch10" id="ch10">
+  <div class="chapter-banner"><span>Chapter 10 — Routing Algorithms (Dijkstra, Bellman-Ford, OSPF, BGP)</span><span class="num">10</span></div>
+
+  <h3>1. Algorithm Classification</h3>
+  <table>
+    <tr><th>Information scope</th><th>Algorithm family</th><th>Real protocols</th></tr>
+    <tr><td>Global (full topology)</td><td><strong>Link State</strong> — Dijkstra</td><td>OSPF, IS-IS</td></tr>
+    <tr><td>Decentralized (neighbors only)</td><td><strong>Distance Vector</strong> — Bellman-Ford</td><td>RIP, EIGRP (DUAL)</td></tr>
+  </table>
+
+  <h3>2. Dijkstra's Algorithm — Step by Step</h3>
+  <pre>Init:  N' = {u}; D(v) = c(u,v) for neighbors; D(v) = ∞ otherwise
+Loop: pick w ∉ N' with min D(w); add w to N'
+      For each neighbor v of w (v ∉ N'):
+          D(v) = min( D(v), D(w) + c(w,v) )
+Until N' = all nodes</pre>
+
+  <div class="diagram">
+    <svg viewBox="0 0 700 280" width="700">
+      <circle cx="80" cy="140" r="22" fill="#22c55e"/><text x="80" y="146" text-anchor="middle" fill="#fff" font-weight="bold">U</text>
+      <circle cx="240" cy="50" r="22" fill="#06b6d4"/><text x="240" y="56" text-anchor="middle" fill="#fff" font-weight="bold">V</text>
+      <circle cx="240" cy="230" r="22" fill="#06b6d4"/><text x="240" y="236" text-anchor="middle" fill="#fff" font-weight="bold">X</text>
+      <circle cx="400" cy="50" r="22" fill="#06b6d4"/><text x="400" y="56" text-anchor="middle" fill="#fff" font-weight="bold">W</text>
+      <circle cx="400" cy="230" r="22" fill="#06b6d4"/><text x="400" y="236" text-anchor="middle" fill="#fff" font-weight="bold">Y</text>
+      <circle cx="560" cy="140" r="22" fill="#a78bfa"/><text x="560" y="146" text-anchor="middle" fill="#fff" font-weight="bold">Z</text>
+
+      <line x1="100" y1="125" x2="220" y2="65" stroke="#94a3b8" stroke-width="2"/>
+      <text x="150" y="85" fill="#facc15" font-weight="bold">2</text>
+      <line x1="100" y1="155" x2="220" y2="215" stroke="#94a3b8" stroke-width="2"/>
+      <text x="150" y="200" fill="#facc15" font-weight="bold">1</text>
+      <line x1="100" y1="140" x2="380" y2="50" stroke="#94a3b8" stroke-width="2"/>
+      <text x="240" y="90" fill="#facc15" font-weight="bold">5</text>
+      <line x1="262" y1="50" x2="378" y2="50" stroke="#94a3b8" stroke-width="2"/>
+      <text x="320" y="42" fill="#facc15" font-weight="bold">3</text>
+      <line x1="262" y1="230" x2="378" y2="230" stroke="#94a3b8" stroke-width="2"/>
+      <text x="320" y="222" fill="#facc15" font-weight="bold">1</text>
+      <line x1="240" y1="72" x2="240" y2="208" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+      <line x1="400" y1="72" x2="400" y2="208" stroke="#94a3b8" stroke-width="2"/>
+      <text x="408" y="140" fill="#facc15" font-weight="bold">5</text>
+      <line x1="262" y1="50" x2="380" y2="218" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+      <line x1="420" y1="65" x2="540" y2="125" stroke="#94a3b8" stroke-width="2"/>
+      <text x="480" y="85" fill="#facc15" font-weight="bold">5</text>
+      <line x1="420" y1="215" x2="540" y2="155" stroke="#94a3b8" stroke-width="2"/>
+      <text x="480" y="200" fill="#facc15" font-weight="bold">2</text>
+    </svg>
+    <div class="caption">Sample graph: starting at U, run Dijkstra to find shortest paths.</div>
+  </div>
+
+  <div class="callout example">
+    <strong>📘 Dijkstra Trace (from U)</strong>
+    <table>
+      <tr><th>Step</th><th>N'</th><th>D(V)/p</th><th>D(W)/p</th><th>D(X)/p</th><th>D(Y)/p</th><th>D(Z)/p</th></tr>
+      <tr><td>0</td><td>{U}</td><td>2/U</td><td>5/U</td><td>1/U</td><td>∞</td><td>∞</td></tr>
+      <tr><td>1</td><td>{U,X}</td><td>2/U</td><td>4/X</td><td>—</td><td>2/X</td><td>∞</td></tr>
+      <tr><td>2</td><td>{U,X,V}</td><td>—</td><td>4/X</td><td>—</td><td>2/X</td><td>∞</td></tr>
+      <tr><td>3</td><td>{U,X,V,Y}</td><td>—</td><td>4/X</td><td>—</td><td>—</td><td>4/Y</td></tr>
+      <tr><td>4</td><td>{U,X,V,Y,W}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>4/Y</td></tr>
+      <tr><td>5</td><td>{U,X,V,Y,W,Z}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    </table>
+    <p>Shortest paths from U: V(2), X(1), Y(2), W(4), Z(4).</p>
+  </div>
+
+  <h3>3. Distance Vector — Bellman-Ford</h3>
+  <div class="formula">D<sub>x</sub>(y) = min<sub>v∈neighbors</sub> { c(x,v) + D<sub>v</sub>(y) }</div>
+  <p>Each node maintains a vector of distances to all destinations and exchanges it with neighbors when changed.</p>
+
+  <div class="callout warn">
+    <strong>⚠️ Count-to-Infinity:</strong> When a link fails, DV may circulate stale info — costs increment slowly toward ∞.
+    <strong>Fix:</strong> <em>Poisoned reverse</em> — if you route to X via Y, advertise to Y that distance to X is ∞.
+  </div>
+
+  <h3>4. Link State vs Distance Vector — Comparison</h3>
+  <table>
+    <tr><th>Property</th><th>Link State (Dijkstra)</th><th>Distance Vector (BF)</th></tr>
+    <tr><td>Knowledge</td><td>Full topology</td><td>Neighbors only</td></tr>
+    <tr><td>Convergence</td><td>Fast (one flood + compute)</td><td>Slow (hop-by-hop diffusion)</td></tr>
+    <tr><td>Loops</td><td>Less prone</td><td>Count-to-infinity risk</td></tr>
+    <tr><td>Bandwidth</td><td>High (broadcast)</td><td>Low (only neighbors)</td></tr>
+    <tr><td>Used in</td><td>OSPF, IS-IS</td><td>RIP, EIGRP (advanced DV)</td></tr>
+  </table>
+
+  <h3>5. Autonomous Systems & Internet Routing</h3>
+  <div class="diagram">
+    <svg viewBox="0 0 700 240" width="700">
+      <ellipse cx="160" cy="120" rx="130" ry="80" fill="#22c55e" opacity="0.15" stroke="#22c55e"/>
+      <text x="160" y="40" text-anchor="middle" fill="#22c55e" font-weight="bold">AS1 — Thailand (AIS)</text>
+      <circle cx="100" cy="100" r="14" fill="#22c55e"/><text x="100" y="105" text-anchor="middle" fill="#fff" font-size="11">R1</text>
+      <circle cx="160" cy="160" r="14" fill="#22c55e"/><text x="160" y="165" text-anchor="middle" fill="#fff" font-size="11">R2</text>
+      <circle cx="220" cy="120" r="14" fill="#22c55e"/><text x="220" y="125" text-anchor="middle" fill="#fff" font-size="11">G1</text>
+
+      <ellipse cx="540" cy="120" rx="130" ry="80" fill="#a78bfa" opacity="0.15" stroke="#a78bfa"/>
+      <text x="540" y="40" text-anchor="middle" fill="#a78bfa" font-weight="bold">AS2 — Singapore</text>
+      <circle cx="480" cy="120" r="14" fill="#a78bfa"/><text x="480" y="125" text-anchor="middle" fill="#fff" font-size="11">G2</text>
+      <circle cx="540" cy="160" r="14" fill="#a78bfa"/><text x="540" y="165" text-anchor="middle" fill="#fff" font-size="11">R3</text>
+      <circle cx="600" cy="100" r="14" fill="#a78bfa"/><text x="600" y="105" text-anchor="middle" fill="#fff" font-size="11">R4</text>
+
+      <line x1="234" y1="120" x2="466" y2="120" stroke="#facc15" stroke-width="3"/>
+      <text x="350" y="115" text-anchor="middle" fill="#facc15" font-weight="bold">eBGP</text>
+
+      <text x="100" y="220" fill="#94a3b8" font-size="11">Intra-AS: OSPF/RIP/EIGRP</text>
+      <text x="540" y="220" text-anchor="middle" fill="#94a3b8" font-size="11">Intra-AS: OSPF/RIP/EIGRP</text>
+    </svg>
+    <div class="caption">AS borders use eBGP; inside an AS, IGP propagates routes.</div>
+  </div>
+
+  <h3>6. IGP Comparison</h3>
+  <table>
+    <tr><th>Feature</th><th>RIP</th><th>EIGRP</th><th>OSPF</th></tr>
+    <tr><td>Algorithm</td><td>Distance Vector</td><td>Enhanced DV (DUAL)</td><td>Link State</td></tr>
+    <tr><td>Metric</td><td>Hop count</td><td>Bandwidth + delay</td><td>Cost (BW-based)</td></tr>
+    <tr><td>Max scale</td><td>15 hops</td><td>Med-large</td><td>Large (areas)</td></tr>
+    <tr><td>Convergence</td><td>Slow</td><td>Fast</td><td>Very fast</td></tr>
+    <tr><td>VLSM</td><td>v2 only</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Admin distance</td><td>120</td><td>90</td><td>110</td></tr>
+  </table>
+
+  <h3>7. BGP — Inter-AS Routing</h3>
+  <ul>
+    <li><strong>Policy-based</strong>, not performance-based — driven by business agreements.</li>
+    <li><strong>eBGP</strong>: between different AS. <strong>iBGP</strong>: propagate eBGP-learned routes inside an AS.</li>
+    <li><strong>AS-PATH</strong> attribute prevents loops.</li>
+    <li><strong>Hot-potato routing</strong>: dump traffic to nearest gateway as fast as possible — minimize cost inside your own AS.</li>
+  </ul>
+
+  <details>
+    <summary>📝 Practice Problem 10.1 — Dijkstra</summary>
+    <p>Run Dijkstra from node A:</p>
+    <pre>A-B: 4 ; A-C: 2 ; B-C: 1 ; B-D: 5 ; C-D: 8 ; C-E: 10 ; D-E: 2</pre>
+    <div class="callout solution">
+      <strong>Solution:</strong>
+      <table>
+        <tr><th>Step</th><th>N'</th><th>D(B)</th><th>D(C)</th><th>D(D)</th><th>D(E)</th></tr>
+        <tr><td>0</td><td>{A}</td><td>4/A</td><td>2/A</td><td>∞</td><td>∞</td></tr>
+        <tr><td>1</td><td>{A,C}</td><td>3/C</td><td>—</td><td>10/C</td><td>12/C</td></tr>
+        <tr><td>2</td><td>{A,C,B}</td><td>—</td><td>—</td><td>8/B</td><td>12/C</td></tr>
+        <tr><td>3</td><td>{A,C,B,D}</td><td>—</td><td>—</td><td>—</td><td>10/D</td></tr>
+      </table>
+      <p>Shortest paths from A: B=3 (via C), C=2, D=8 (via B), E=10 (via D).</p>
+    </div>
+  </details>
+</section>
+
+
+<!-- ============================================================== -->
+<!-- CHAPTER 11 -->
+<!-- ============================================================== -->
+<section class="chapter ch11" id="ch11">
+  <div class="chapter-banner"><span>Chapter 11 — SDN, MAC Addresses, ARP, Error Detection, Multiple Access</span><span class="num">11</span></div>
+
+  <h3>1. SDN Architecture</h3>
+  <div class="diagram">
+    <svg viewBox="0 0 700 280" width="700">
+      <rect x="180" y="20" width="340" height="50" rx="6" fill="#22c55e" opacity="0.3" stroke="#22c55e"/>
+      <text x="350" y="50" text-anchor="middle" fill="currentColor" font-weight="bold">Applications (routing, firewall, load balance)</text>
+      <text x="350" y="90" text-anchor="middle" fill="#a78bfa" font-size="11" font-style="italic">Northbound API (REST)</text>
+      <rect x="180" y="100" width="340" height="60" rx="6" fill="#a78bfa" opacity="0.3" stroke="#a78bfa"/>
+      <text x="350" y="125" text-anchor="middle" fill="currentColor" font-weight="bold">SDN Controller</text>
+      <text x="350" y="145" text-anchor="middle" fill="#94a3b8" font-size="11">State DB · Topology · Stats</text>
+      <text x="350" y="180" text-anchor="middle" fill="#06b6d4" font-size="11" font-style="italic">Southbound API (OpenFlow, TCP 6653)</text>
+
+      <rect x="40" y="200" width="120" height="60" rx="6" fill="#06b6d4" opacity="0.3" stroke="#06b6d4"/>
+      <text x="100" y="235" text-anchor="middle" fill="currentColor">SDN Switch 1</text>
+      <rect x="200" y="200" width="120" height="60" rx="6" fill="#06b6d4" opacity="0.3" stroke="#06b6d4"/>
+      <text x="260" y="235" text-anchor="middle" fill="currentColor">SDN Switch 2</text>
+      <rect x="360" y="200" width="120" height="60" rx="6" fill="#06b6d4" opacity="0.3" stroke="#06b6d4"/>
+      <text x="420" y="235" text-anchor="middle" fill="currentColor">SDN Switch 3</text>
+      <rect x="520" y="200" width="120" height="60" rx="6" fill="#06b6d4" opacity="0.3" stroke="#06b6d4"/>
+      <text x="580" y="235" text-anchor="middle" fill="currentColor">SDN Switch 4</text>
+
+      <line x1="350" y1="160" x2="100" y2="200" stroke="#94a3b8" stroke-dasharray="3 3"/>
+      <line x1="350" y1="160" x2="260" y2="200" stroke="#94a3b8" stroke-dasharray="3 3"/>
+      <line x1="350" y1="160" x2="420" y2="200" stroke="#94a3b8" stroke-dasharray="3 3"/>
+      <line x1="350" y1="160" x2="580" y2="200" stroke="#94a3b8" stroke-dasharray="3 3"/>
+    </svg>
+    <div class="caption">One SDN switch can replace router + L2 switch + firewall + NAT + LB.</div>
+  </div>
+
+  <h4>Flow Table</h4>
+  <table>
+    <tr><th>Match Fields</th><th>Action</th><th>Stats</th></tr>
+    <tr><td>Ingress port, MAC src/dst, IP src/dst, TCP/UDP port, VLAN</td><td>Forward / Drop / Modify / Send to controller</td><td>Packet count, byte count</td></tr>
+  </table>
+
+  <h3>2. MAC Address Anatomy</h3>
+  <ul>
+    <li><strong>48 bits</strong>, hex format <code>AA:BB:CC:DD:EE:FF</code></li>
+    <li>First 24 bits = <strong>OUI</strong> (manufacturer, assigned by IEEE) | Last 24 bits = device-unique</li>
+    <li>Broadcast: <code>FF:FF:FF:FF:FF:FF</code></li>
+    <li><strong>Random/locally administered MAC</strong> (privacy): bit 7 of first byte = 1</li>
+  </ul>
+
+  <table>
+    <tr><th>Property</th><th>MAC Address</th><th>IP Address</th></tr>
+    <tr><td>Layer</td><td>L2 (Data Link)</td><td>L3 (Network)</td></tr>
+    <tr><td>Scope</td><td>Single link</td><td>End-to-end Internet</td></tr>
+    <tr><td>Portability</td><td>Fixed to NIC</td><td>Changes per network</td></tr>
+    <tr><td>Format</td><td>48-bit hex</td><td>32-bit (IPv4)</td></tr>
+    <tr><td>Analogy</td><td>National ID</td><td>Postal address</td></tr>
+  </table>
+
+  <h3>3. ARP — Address Resolution Protocol</h3>
+  <div class="diagram">
+    <svg viewBox="0 0 700 200" width="700">
+      <circle cx="80" cy="100" r="28" fill="#22c55e"/><text x="80" y="105" text-anchor="middle" fill="#fff" font-weight="bold">A</text>
+      <circle cx="320" cy="40" r="28" fill="#0891b2"/><text x="320" y="45" text-anchor="middle" fill="#fff" font-weight="bold">B</text>
+      <circle cx="560" cy="100" r="28" fill="#a78bfa"/><text x="560" y="105" text-anchor="middle" fill="#fff" font-weight="bold">C</text>
+      <line x1="20" y1="170" x2="620" y2="170" stroke="#475569" stroke-width="3"/>
+      <line x1="80" y1="128" x2="80" y2="170" stroke="#475569"/>
+      <line x1="320" y1="68" x2="320" y2="170" stroke="#475569"/>
+      <line x1="560" y1="128" x2="560" y2="170" stroke="#475569"/>
+
+      <text x="350" y="110" fill="#facc15" font-size="12" font-weight="bold">①</text>
+      <text x="350" y="125" fill="#facc15" font-size="11">"Who has IP B? Tell A"</text>
+      <text x="350" y="140" fill="#94a3b8" font-size="11">→ broadcast FF:FF:FF:FF:FF:FF</text>
+
+      <text x="80" y="195" text-anchor="middle" fill="#94a3b8" font-size="11">A: ARP table empty for B</text>
+    </svg>
+    <div class="caption">A broadcasts ARP Request; only B replies (unicast); A caches B's MAC.</div>
+  </div>
+
+  <h4>Same Subnet vs Different Subnet</h4>
+  <table>
+    <tr><th>Scenario</th><th>IP dst (in packet)</th><th>MAC dst (in frame)</th></tr>
+    <tr><td>Same subnet</td><td>Final destination IP</td><td>ARP for destination → its MAC</td></tr>
+    <tr><td>Different subnet</td><td>Final destination IP (unchanged hop-by-hop!)</td><td>ARP for default gateway → router MAC (changes at every router)</td></tr>
+  </table>
+  <div class="callout tip"><strong>💡 Key principle:</strong> IP is end-to-end; MAC is hop-by-hop.</div>
+
+  <h3>4. Error Detection</h3>
+  <h4>4.1 Parity</h4>
+  <ul>
+    <li><strong>Single parity:</strong> add 1 bit so total 1s is even (or odd). Detects 1-bit errors only.</li>
+    <li><strong>2D parity:</strong> rows and columns have parity → can <em>detect AND correct</em> single-bit errors.</li>
+  </ul>
+
+  <h4>4.2 CRC (Cyclic Redundancy Check) — Used in Ethernet</h4>
+  <pre>Sender:
+  1. Append r zeros to data D → D·2^r  (r = degree of generator G)
+  2. XOR-divide D·2^r by G
+  3. Remainder R = CRC bits
+  4. Send  D + R
+
+Receiver:
+  1. XOR-divide received bitstream by G
+  2. Remainder = 0 → no error detected
+     Remainder ≠ 0 → error detected, drop frame</pre>
+
+  <div class="callout example">
+    <strong>📘 CRC Worked Example</strong><br>
+    Data D = <code>101110</code>, Generator G = <code>1001</code> (so r = 3)
+    <pre>Step 1: Append 3 zeros → 101110000
+
+Step 2: XOR-divide 101110000 by 1001:
+
+  101110000
+  1001          ← XOR
+  ─────
+   01010000
+    1001       ← XOR
+    ────
+    0011000
+      1001     ← XOR
+      ────
+      0001000
+       1001    ← XOR
+       ───
+       0000010   ← we already passed end of dividend
+
+Quotient = (ignored)
+Remainder R = 011 (3 bits — the CRC)
+
+Step 3: Transmit D + R = 101110 011</pre>
+    <strong>Receiver check:</strong> divide <code>101110011</code> by <code>1001</code> → remainder = 0 → OK.
+  </div>
+
+  <h3>5. Multiple Access Protocols</h3>
+  <div class="diagram">
+    <svg viewBox="0 0 700 280" width="700">
+      <rect x="280" y="10" width="140" height="40" rx="6" fill="#a78bfa" opacity="0.3" stroke="#a78bfa"/>
+      <text x="350" y="35" text-anchor="middle" fill="currentColor" font-weight="bold">Multiple Access</text>
+
+      <rect x="40" y="80" width="160" height="40" rx="6" fill="#06b6d4" opacity="0.3" stroke="#06b6d4"/>
+      <text x="120" y="105" text-anchor="middle" fill="currentColor" font-weight="bold">Channel Partitioning</text>
+      <rect x="270" y="80" width="160" height="40" rx="6" fill="#22c55e" opacity="0.3" stroke="#22c55e"/>
+      <text x="350" y="105" text-anchor="middle" fill="currentColor" font-weight="bold">Random Access</text>
+      <rect x="500" y="80" width="160" height="40" rx="6" fill="#f59e0b" opacity="0.3" stroke="#f59e0b"/>
+      <text x="580" y="105" text-anchor="middle" fill="currentColor" font-weight="bold">Taking Turns</text>
+
+      <line x1="350" y1="50" x2="120" y2="80" stroke="#94a3b8"/>
+      <line x1="350" y1="50" x2="350" y2="80" stroke="#94a3b8"/>
+      <line x1="350" y1="50" x2="580" y2="80" stroke="#94a3b8"/>
+
+      <text x="120" y="160" text-anchor="middle" fill="currentColor" font-size="13">TDMA</text>
+      <text x="120" y="180" text-anchor="middle" fill="currentColor" font-size="13">FDMA</text>
+      <text x="120" y="200" text-anchor="middle" fill="currentColor" font-size="13">CDMA</text>
+      <text x="350" y="160" text-anchor="middle" fill="currentColor" font-size="13">CSMA/CD (Ethernet)</text>
+      <text x="350" y="180" text-anchor="middle" fill="currentColor" font-size="13">CSMA/CA (WiFi)</text>
+      <text x="580" y="160" text-anchor="middle" fill="currentColor" font-size="13">Polling</text>
+      <text x="580" y="180" text-anchor="middle" fill="currentColor" font-size="13">Token Passing (Bluetooth)</text>
+    </svg>
+  </div>
+
+  <h4>CSMA/CD (Ethernet)</h4>
+  <pre>1. Sense channel
+2. If idle → transmit; while transmitting, listen for collision
+3. If collision detected:
+     a. Send 48-bit JAM signal
+     b. Abort transmission
+     c. Wait random time (binary exp. backoff)
+     d. Retry from step 1</pre>
+
+  <h4>Binary Exponential Backoff</h4>
+  <div class="formula">After m-th collision: K ∈ {0, 1, …, 2<sup>m</sup>−1}; wait K × 512 bit-times</div>
+  <table>
+    <tr><th>Collision #</th><th>Wait set K</th></tr>
+    <tr><td>1</td><td>{0, 1}</td></tr>
+    <tr><td>2</td><td>{0, 1, 2, 3}</td></tr>
+    <tr><td>3</td><td>{0, …, 7}</td></tr>
+    <tr><td>10+</td><td>{0, …, 1023} (capped)</td></tr>
+    <tr><td>16</td><td>Give up — report error</td></tr>
+  </table>
+
+  <h4>CSMA/CA (WiFi)</h4>
+  <pre>1. Sense channel for DIFS duration
+2. If idle → transmit (no collision detection in radio!)
+3. If busy → backoff + wait
+4. Receiver sends ACK after SIFS
+5. No ACK? → assume collision, exponential backoff, retry</pre>
+  <div class="callout warn"><strong>Why not CSMA/CD on WiFi?</strong> Transmitting signal swamps reception → can't hear collisions while sending.</div>
+
+  <h3>6. WiFi & Ethernet Standard Tables</h3>
+  <table>
+    <tr><th>WiFi</th><th>Frequency</th><th>Max Speed</th></tr>
+    <tr><td>802.11b</td><td>2.4 GHz</td><td>11 Mbps</td></tr>
+    <tr><td>802.11a / g</td><td>5 / 2.4 GHz</td><td>54 Mbps</td></tr>
+    <tr><td>802.11n (WiFi 4)</td><td>2.4 + 5</td><td>600 Mbps</td></tr>
+    <tr><td>802.11ac (WiFi 5)</td><td>5</td><td>3.5 Gbps</td></tr>
+    <tr><td>802.11ax (WiFi 6/6E)</td><td>2.4 + 5 + 6</td><td>9.6 Gbps</td></tr>
+    <tr><td>802.11be (WiFi 7)</td><td>2.4 + 5 + 6</td><td>46 Gbps</td></tr>
+  </table>
+
+  <details>
+    <summary>📝 Practice Problem 11.1 — CRC</summary>
+    <p>Compute CRC for D = <code>1101011011</code> with G = <code>10011</code>.</p>
+    <div class="callout solution">
+      <strong>Solution:</strong>
+      <pre>r = 4 → append 4 zeros → 11010110110000
+
+Long XOR-divide by 10011:
+  1101011011 0000
+  10011             → XOR
+  ─────────
+   10001011 0000
+   10011            → XOR
+   ─────
+    00010110 0000
+       10011        → XOR
+       ────
+       0010110 000
+         10011      → XOR
+         ────
+         00100 1000
+            10011   → XOR
+            ────
+            00010 100
+                ...
+Final remainder = 1110
+
+Transmit: 1101011011 1110</pre>
+    </div>
+  </details>
+</section>
+
+
+<!-- ============================================================== -->
+<!-- CHAPTER 12 -->
+<!-- ============================================================== -->
+<section class="chapter ch12" id="ch12">
+  <div class="chapter-banner"><span>Chapter 12 — Ethernet, UTP, Switches, VLANs, A Day in the Life</span><span class="num">12</span></div>
+
+  <h3>1. Ethernet Frame Structure</h3>
+  <div class="diagram">
+    <svg viewBox="0 0 720 130" width="720">
+      <rect x="20" y="40" width="80" height="50" fill="#06b6d4" opacity="0.7"/>
+      <text x="60" y="65" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Preamble</text>
+      <text x="60" y="80" text-anchor="middle" fill="#fff" font-size="10">8 B</text>
+      <rect x="100" y="40" width="100" height="50" fill="#22c55e" opacity="0.7"/>
+      <text x="150" y="65" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Dest MAC</text>
+      <text x="150" y="80" text-anchor="middle" fill="#fff" font-size="10">6 B</text>
+      <rect x="200" y="40" width="100" height="50" fill="#22c55e" opacity="0.5"/>
+      <text x="250" y="65" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Src MAC</text>
+      <text x="250" y="80" text-anchor="middle" fill="#fff" font-size="10">6 B</text>
+      <rect x="300" y="40" width="60" height="50" fill="#facc15" opacity="0.7"/>
+      <text x="330" y="65" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Type</text>
+      <text x="330" y="80" text-anchor="middle" fill="#fff" font-size="10">2 B</text>
+      <rect x="360" y="40" width="240" height="50" fill="#a78bfa" opacity="0.7"/>
+      <text x="480" y="65" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Payload (IP datagram)</text>
+      <text x="480" y="80" text-anchor="middle" fill="#fff" font-size="10">46 – 1500 B</text>
+      <rect x="600" y="40" width="100" height="50" fill="#ef4444" opacity="0.7"/>
+      <text x="650" y="65" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">CRC (FCS)</text>
+      <text x="650" y="80" text-anchor="middle" fill="#fff" font-size="10">4 B</text>
+
+      <text x="20" y="30" fill="#94a3b8" font-size="10">→ Direction of transmission →</text>
+      <text x="60" y="115" text-anchor="middle" fill="#94a3b8" font-size="10">10101010×7 + 10101011</text>
+      <text x="330" y="115" text-anchor="middle" fill="#94a3b8" font-size="10">0x0800 = IPv4</text>
+    </svg>
+    <div class="caption">802.3 Ethernet frame — connectionless, unreliable; CSMA/CD MAC.</div>
+  </div>
+
+  <h4>Properties</h4>
+  <ul>
+    <li><strong>Connectionless:</strong> no handshake before sending.</li>
+    <li><strong>Unreliable:</strong> no link-layer ACK/NAK — TCP recovers losses higher up.</li>
+    <li><strong>MAC:</strong> CSMA/CD with binary exponential backoff (mostly historical now since switches eliminate collisions).</li>
+  </ul>
+
+  <h3>2. UTP Cable & Connectors</h3>
+  <table>
+    <tr><th>Category</th><th>Max Speed</th><th>Length</th><th>Application</th></tr>
+    <tr><td>CAT3</td><td>10 Mbps</td><td>100 m</td><td>10BASE-T</td></tr>
+    <tr><td>CAT5</td><td>100 Mbps</td><td>100 m</td><td>Fast Ethernet</td></tr>
+    <tr><td>CAT5e</td><td>1 Gbps</td><td>100 m</td><td>Gigabit (most common)</td></tr>
+    <tr><td>CAT6</td><td>10 Gbps</td><td>55 m @10G</td><td>10G Ethernet</td></tr>
+    <tr><td>CAT6a</td><td>10 Gbps</td><td>100 m</td><td>10G Ethernet</td></tr>
+    <tr><td>CAT7</td><td>10 Gbps</td><td>100 m</td><td>Shielded pairs</td></tr>
+  </table>
+
+  <p><strong>T-568B color order:</strong> White-Orange · Orange · White-Green · Blue · White-Blue · Green · White-Brown · Brown</p>
+
+  <table>
+    <tr><th>Cable Type</th><th>Wiring</th><th>Use</th></tr>
+    <tr><td>Standard Patch</td><td>Both ends T-568B</td><td>PC ↔ Switch (most common)</td></tr>
+    <tr><td>Crossover</td><td>Pins 1↔3, 2↔6 swapped</td><td>PC ↔ PC (legacy; Auto-MDIX makes it obsolete)</td></tr>
+  </table>
+
+  <h3>3. Ethernet Switch — Self-Learning</h3>
+  <pre>On receiving a frame on port p:
+  1. Record  table[src_MAC] = (port p, timestamp)
+  2. Lookup  table[dest_MAC]
+  3. If found:
+       if entry.port == p:  drop (already there)
+       else:                forward to entry.port
+     else: FLOOD on all ports except p</pre>
+
+  <div class="callout example">
+    <strong>📘 Single-Switch Self-Learning Trace</strong><br>
+    A (port 1) sends to A' (port 4) — switch table starts empty.
+    <table>
+      <tr><th>Event</th><th>Action</th><th>Table after</th></tr>
+      <tr><td>A→A' on port 1</td><td>Record A:1; flood (A' unknown)</td><td>{A:1}</td></tr>
+      <tr><td>A' replies on port 4</td><td>Record A':4; lookup A → port 1; forward</td><td>{A:1, A':4}</td></tr>
+      <tr><td>Future A↔A'</td><td>Direct forwarding port 1 ↔ port 4</td><td>—</td></tr>
+    </table>
+  </div>
+
+  <h3>4. Switch vs Router</h3>
+  <table>
+    <tr><th></th><th>Switch (L2)</th><th>Router (L3)</th></tr>
+    <tr><td>Examines</td><td>MAC headers</td><td>IP headers</td></tr>
+    <tr><td>Table built by</td><td>Self-learning (flooding)</td><td>Routing protocols (RIP/OSPF/BGP)</td></tr>
+    <tr><td>Address used</td><td>MAC</td><td>IP</td></tr>
+    <tr><td>Broadcast domain</td><td>Same</td><td>Separates</td></tr>
+  </table>
+
+  <h3>5. VLAN — 802.1Q</h3>
+  <div class="diagram">
+    <svg viewBox="0 0 720 200" width="720">
+      <text x="20" y="20" fill="#94a3b8" font-size="11">Standard 802.3 frame:</text>
+      <rect x="20" y="30" width="80" height="40" fill="#06b6d4" opacity="0.7"/><text x="60" y="55" text-anchor="middle" fill="#fff" font-size="10">Preamble</text>
+      <rect x="100" y="30" width="80" height="40" fill="#22c55e" opacity="0.7"/><text x="140" y="55" text-anchor="middle" fill="#fff" font-size="10">Dst MAC</text>
+      <rect x="180" y="30" width="80" height="40" fill="#22c55e" opacity="0.5"/><text x="220" y="55" text-anchor="middle" fill="#fff" font-size="10">Src MAC</text>
+      <rect x="260" y="30" width="50" height="40" fill="#facc15" opacity="0.7"/><text x="285" y="55" text-anchor="middle" fill="#fff" font-size="10">Type</text>
+      <rect x="310" y="30" width="200" height="40" fill="#a78bfa" opacity="0.7"/><text x="410" y="55" text-anchor="middle" fill="#fff" font-size="10">Data</text>
+      <rect x="510" y="30" width="60" height="40" fill="#ef4444" opacity="0.7"/><text x="540" y="55" text-anchor="middle" fill="#fff" font-size="10">CRC</text>
+
+      <text x="20" y="100" fill="#94a3b8" font-size="11">802.1Q VLAN-tagged frame (4-byte tag inserted):</text>
+      <rect x="20" y="110" width="60" height="40" fill="#06b6d4" opacity="0.7"/><text x="50" y="135" text-anchor="middle" fill="#fff" font-size="10">Preamble</text>
+      <rect x="80" y="110" width="60" height="40" fill="#22c55e" opacity="0.7"/><text x="110" y="135" text-anchor="middle" fill="#fff" font-size="10">Dst MAC</text>
+      <rect x="140" y="110" width="60" height="40" fill="#22c55e" opacity="0.5"/><text x="170" y="135" text-anchor="middle" fill="#fff" font-size="10">Src MAC</text>
+      <rect x="200" y="110" width="60" height="40" fill="#f59e0b" opacity="0.9" stroke="#facc15" stroke-width="2"/><text x="230" y="130" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">TPID</text><text x="230" y="145" text-anchor="middle" fill="#fff" font-size="9">0x8100</text>
+      <rect x="260" y="110" width="60" height="40" fill="#f59e0b" opacity="0.7" stroke="#facc15" stroke-width="2"/><text x="290" y="130" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">TCI</text><text x="290" y="145" text-anchor="middle" fill="#fff" font-size="9">VLAN ID</text>
+      <rect x="320" y="110" width="40" height="40" fill="#facc15" opacity="0.7"/><text x="340" y="135" text-anchor="middle" fill="#fff" font-size="10">Type</text>
+      <rect x="360" y="110" width="180" height="40" fill="#a78bfa" opacity="0.7"/><text x="450" y="135" text-anchor="middle" fill="#fff" font-size="10">Data</text>
+      <rect x="540" y="110" width="50" height="40" fill="#ef4444" opacity="0.7"/><text x="565" y="135" text-anchor="middle" fill="#fff" font-size="10">CRC*</text>
+
+      <text x="280" y="180" text-anchor="middle" fill="#94a3b8" font-size="11">TCI = 3-bit priority + 1 DEI + 12-bit VLAN ID (1–4094)</text>
+    </svg>
+    <div class="caption">802.1Q: 4-byte VLAN tag inserted between Src MAC and Type; CRC recomputed.</div>
+  </div>
+
+  <table>
+    <tr><th>Port mode</th><th>VLANs carried</th><th>Tagging</th><th>Use</th></tr>
+    <tr><td>Access</td><td>Exactly 1 VLAN</td><td>Untagged</td><td>End devices</td></tr>
+    <tr><td>Trunk</td><td>Multiple VLANs</td><td>Tagged (802.1Q)</td><td>Switch ↔ switch / router</td></tr>
+    <tr><td>General</td><td>Mixed</td><td>Tagged + untagged</td><td>Hybrid (rare)</td></tr>
+  </table>
+  <div class="callout tip"><strong>💡</strong> Inter-VLAN routing requires a Layer-3 device (router or L3 switch). VLAN 1 is the default management VLAN.</div>
+
+  <h3>6. A Day in the Life — Web Request Walkthrough</h3>
+  <p>Student laptop on campus (68.80.2.0/24) wants <code>www.google.com</code>.</p>
+  <div class="grid">
+    <div class="card">
+      <h4>① DHCP — Get IP</h4>
+      <p>Broadcast DISCOVER → OFFER → REQUEST → ACK. Laptop now has IP, mask, gateway, DNS.</p>
+    </div>
+    <div class="card">
+      <h4>② ARP — Find Gateway MAC</h4>
+      <p>Laptop broadcasts "Who has gateway IP?". Router replies with its MAC.</p>
+    </div>
+    <div class="card">
+      <h4>③ DNS — Resolve Google</h4>
+      <p>UDP/IP packet to DNS server (via gateway). Returns 64.233.169.105.</p>
+    </div>
+    <div class="card">
+      <h4>④ TCP 3-way Handshake</h4>
+      <p>SYN → SYN-ACK → ACK to Google's IP.</p>
+    </div>
+    <div class="card">
+      <h4>⑤ HTTP GET</h4>
+      <p>HTTP request inside TCP; server returns the web page.</p>
+    </div>
+  </div>
+
+  <details>
+    <summary>📝 Practice Problem 12.1 — Switch Table Building</summary>
+    <p>4-port switch starts with empty table. Sequence: H1 → H3, H3 → H1, H4 → H2.</p>
+    <div class="callout solution">
+      <table>
+        <tr><th>Frame</th><th>Action</th><th>Table</th></tr>
+        <tr><td>H1 (port 1) → H3 (port 3)</td><td>Record H1:1; flood</td><td>{H1:1}</td></tr>
+        <tr><td>H3 (port 3) → H1 (port 1)</td><td>Record H3:3; H1 known → forward to port 1</td><td>{H1:1, H3:3}</td></tr>
+        <tr><td>H4 (port 4) → H2 (port 2)</td><td>Record H4:4; H2 unknown → flood</td><td>{H1:1, H3:3, H4:4}</td></tr>
+      </table>
+    </div>
+  </details>
+</section>
+
+
+<!-- ============================================================== -->
+<!-- CHAPTER 13 -->
+<!-- ============================================================== -->
+<section class="chapter ch13" id="ch13">
+  <div class="chapter-banner"><span>Chapter 13 — Wireless Networks & Firewalls</span><span class="num">13</span></div>
+
+  <h3>1. Wireless Network Elements</h3>
+  <ol>
+    <li><strong>Wireless Hosts</strong> — laptops, phones, IoT (mobile or stationary).</li>
+    <li><strong>Base Station / AP</strong> — relay between wired backbone and wireless hosts.</li>
+    <li><strong>Wireless Link</strong> — RF channel; CSMA/CA coordinates access.</li>
+    <li><strong>Connection Mode</strong> — Infrastructure (with AP, supports handoff) vs Ad Hoc (no AP, peer-to-peer).</li>
+  </ol>
+
+  <h3>2. Wireless Link Characteristics</h3>
+  <p>Three impairments make wireless harder than wired:</p>
+  <ul>
+    <li><strong>Path Loss</strong> — signal attenuates with distance.</li>
+    <li><strong>Interference</strong> — 2.4 GHz shared with Bluetooth, microwaves, cordless phones.</li>
+    <li><strong>Multipath</strong> — reflections cause copies arriving at different times.</li>
+  </ul>
+
+  <h4>SNR vs BER</h4>
+  <div class="formula">BER = (bit errors) / (bits sent)</div>
+  <p>↑ Transmit power → ↑ SNR → ↓ BER.<br>
+  As SNR drops (mobile moves away), system uses <strong>rate adaptation</strong>:</p>
+  <table>
+    <tr><th>Modulation</th><th>Throughput</th><th>SNR needed</th></tr>
+    <tr><td>BPSK</td><td>1 Mbps</td><td>Lowest</td></tr>
+    <tr><td>QAM16</td><td>4 Mbps</td><td>Mid</td></tr>
+    <tr><td>QAM256</td><td>8 Mbps</td><td>High</td></tr>
+  </table>
+
+  <h3>3. 802.11 Standards</h3>
+  <table>
+    <tr><th>Standard</th><th>WiFi #</th><th>Frequency</th><th>Max Speed</th></tr>
+    <tr><td>802.11b (1999)</td><td>—</td><td>2.4 GHz</td><td>11 Mbps</td></tr>
+    <tr><td>802.11g (2003)</td><td>—</td><td>2.4 GHz</td><td>54 Mbps</td></tr>
+    <tr><td>802.11n (2009)</td><td>WiFi 4</td><td>2.4 + 5</td><td>600 Mbps</td></tr>
+    <tr><td>802.11ac (2013)</td><td>WiFi 5</td><td>5 GHz</td><td>3.5 Gbps</td></tr>
+    <tr><td>802.11ax (2020)</td><td>WiFi 6/6E</td><td>2.4 + 5 + 6</td><td>14 Gbps</td></tr>
+  </table>
+
+  <h4>2.4 GHz vs 5 GHz</h4>
+  <table>
+    <tr><th></th><th>2.4 GHz</th><th>5 GHz</th></tr>
+    <tr><td>Speed</td><td>Slower</td><td>Faster</td></tr>
+    <tr><td>Range</td><td>Long</td><td>Short</td></tr>
+    <tr><td>Channels</td><td>14 (overlap; use 1, 6, 11)</td><td>23 (non-overlapping)</td></tr>
+  </table>
+
+  <h3>4. CSMA/CA</h3>
+  <pre>Sender:
+  if channel idle for DIFS → transmit
+  else → random backoff (count down only when channel idle)
+  no ACK? → increase backoff, retry
+
+Receiver:
+  on correct frame → wait SIFS → send ACK</pre>
+
+  <h4>Hidden Terminal Problem & RTS/CTS</h4>
+  <div class="diagram">
+    <svg viewBox="0 0 700 220" width="700">
+      <circle cx="100" cy="120" r="30" fill="#22c55e"/><text x="100" y="125" text-anchor="middle" fill="#fff" font-weight="bold">A</text>
+      <circle cx="350" cy="120" r="30" fill="#a78bfa"/><text x="350" y="125" text-anchor="middle" fill="#fff" font-weight="bold">AP</text>
+      <circle cx="600" cy="120" r="30" fill="#06b6d4"/><text x="600" y="125" text-anchor="middle" fill="#fff" font-weight="bold">B</text>
+      <ellipse cx="100" cy="120" rx="180" ry="100" fill="none" stroke="#22c55e" stroke-dasharray="4 4"/>
+      <ellipse cx="600" cy="120" rx="180" ry="100" fill="none" stroke="#06b6d4" stroke-dasharray="4 4"/>
+      <text x="350" y="40" text-anchor="middle" fill="#facc15" font-size="13" font-weight="bold">A and B can't hear each other → "hidden terminals"</text>
+      <text x="350" y="200" text-anchor="middle" fill="#94a3b8" font-size="12">RTS/CTS solves this: AP broadcasts CTS heard by both A and B</text>
+    </svg>
+  </div>
+
+  <h3>5. 802.11 Frame</h3>
+  <table>
+    <tr><th>Field</th><th>Size</th><th>Purpose</th></tr>
+    <tr><td>Frame Control</td><td>2 B</td><td>Type, subtype, flags</td></tr>
+    <tr><td>Duration</td><td>2 B</td><td>Reserved time (RTS/CTS)</td></tr>
+    <tr><td>Address 1</td><td>6 B</td><td>Receiver MAC</td></tr>
+    <tr><td>Address 2</td><td>6 B</td><td>Transmitter MAC</td></tr>
+    <tr><td>Address 3</td><td>6 B</td><td>Router interface attached to AP</td></tr>
+    <tr><td>Seq Control</td><td>2 B</td><td>Sequence number</td></tr>
+    <tr><td>Address 4</td><td>6 B</td><td>Ad-hoc only</td></tr>
+    <tr><td>Payload</td><td>0–2312 B</td><td>Data</td></tr>
+    <tr><td>CRC</td><td>4 B</td><td>Error check</td></tr>
+  </table>
+
+  <h3>6. WiFi Security</h3>
+  <table>
+    <tr><th></th><th>WEP (1999)</th><th>WPA (2003)</th><th>WPA2 (2004)</th></tr>
+    <tr><td>Encryption</td><td>RC4 (static key)</td><td>RC4 + TKIP</td><td><strong>AES</strong></td></tr>
+    <tr><td>Integrity</td><td>CRC-32</td><td>MIC</td><td>CBC-MAC</td></tr>
+    <tr><td>Key mgmt</td><td>None</td><td>Dynamic</td><td>Dynamic</td></tr>
+    <tr><td>Use?</td><td>❌ broken in 5 min</td><td>Only if WPA2 unavailable</td><td>✅ Yes</td></tr>
+  </table>
+  <ul>
+    <li><strong>WPA2-Personal</strong>: PSK (one shared password)</li>
+    <li><strong>WPA2-Enterprise</strong>: 802.1X / EAP / RADIUS server (per-user authentication)</li>
+  </ul>
+
+  <h3>7. Firewalls</h3>
+
+  <h4>Why a firewall?</h4>
+  <ol>
+    <li>Prevent DoS (e.g., SYN flooding).</li>
+    <li>Prevent illegal modification / data exfiltration.</li>
+    <li>Allow only authorized access to the inside.</li>
+    <li>Privacy/stealth (drop policy → no replies → port appears closed).</li>
+  </ol>
+
+  <h4>Zone Segmentation</h4>
+  <div class="diagram">
+    <svg viewBox="0 0 720 230" width="720">
+      <rect x="20" y="40" width="180" height="160" fill="#22c55e" opacity="0.15" stroke="#22c55e" stroke-width="2"/>
+      <text x="110" y="30" text-anchor="middle" fill="#22c55e" font-weight="bold">Trusted (LAN)</text>
+      <text x="110" y="90" text-anchor="middle" fill="currentColor" font-size="12">Workstations</text>
+      <text x="110" y="110" text-anchor="middle" fill="currentColor" font-size="12">Internal servers</text>
+      <text x="110" y="130" text-anchor="middle" fill="currentColor" font-size="12">Sensitive data</text>
+      <text x="110" y="170" text-anchor="middle" fill="#22c55e" font-size="11">Trust: HIGH</text>
+
+      <rect x="270" y="40" width="180" height="160" fill="#facc15" opacity="0.15" stroke="#facc15" stroke-width="2"/>
+      <text x="360" y="30" text-anchor="middle" fill="#facc15" font-weight="bold">DMZ</text>
+      <text x="360" y="90" text-anchor="middle" fill="currentColor" font-size="12">Web, Mail, DNS</text>
+      <text x="360" y="110" text-anchor="middle" fill="currentColor" font-size="12">FTP servers</text>
+      <text x="360" y="130" text-anchor="middle" fill="currentColor" font-size="12">Public-facing</text>
+      <text x="360" y="170" text-anchor="middle" fill="#facc15" font-size="11">Trust: MEDIUM</text>
+
+      <rect x="520" y="40" width="180" height="160" fill="#ef4444" opacity="0.15" stroke="#ef4444" stroke-width="2"/>
+      <text x="610" y="30" text-anchor="middle" fill="#ef4444" font-weight="bold">Untrusted (Internet)</text>
+      <text x="610" y="120" text-anchor="middle" fill="currentColor" font-size="12">Public Internet</text>
+      <text x="610" y="170" text-anchor="middle" fill="#ef4444" font-size="11">Trust: ZERO</text>
+    </svg>
+    <div class="caption">Trust flows from high → low; reverse direction is blocked by default.</div>
+  </div>
+
+  <table>
+    <tr><th>From → To</th><th>Default</th><th>Logic</th></tr>
+    <tr><td>Trusted → Untrusted</td><td>✅ Allow</td><td>Users browsing internet</td></tr>
+    <tr><td>Untrusted → Trusted</td><td>❌ Block</td><td>Prevent attacks</td></tr>
+    <tr><td>Untrusted → DMZ</td><td>✅ Allow (filtered)</td><td>Customers reach web server</td></tr>
+    <tr><td>DMZ → Trusted</td><td>❌ Block</td><td>Compromise contained in DMZ</td></tr>
+  </table>
+
+  <h4>Firewall Types</h4>
+  <table>
+    <tr><th>Type</th><th>Security Level</th><th>How it works</th></tr>
+    <tr><td>Stateless Packet Filter</td><td>Basic</td><td>Inspect each packet by IP/port (no memory)</td></tr>
+    <tr><td>Stateful Inspection</td><td>Moderate</td><td>Tracks TCP connection state (SYN/FIN)</td></tr>
+    <tr><td>NGFW</td><td>High</td><td>+ DPI, antivirus, app awareness (L7)</td></tr>
+    <tr><td>Proxy</td><td>Very High</td><td>Middleman; client never reaches internal directly</td></tr>
+  </table>
+
+  <h4>Strategies</h4>
+  <div class="grid">
+    <div class="card">
+      <h4 style="color:var(--bad)">Blacklist (default ACCEPT)</h4>
+      <p>Allow everything; block known bad. Flexible. Good for outbound.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--good)">Whitelist (default DROP)</h4>
+      <p>Block everything; explicitly allow good. Safer. Standard for inbound.</p>
+    </div>
+  </div>
+
+  <h4>ACL Example (Stateless)</h4>
+  <table>
+    <tr><th>Policy</th><th>Direction</th><th>Proto</th><th>Source</th><th>Destination</th><th>Action</th></tr>
+    <tr><td>Block external web</td><td>Outbound</td><td>TCP</td><td>Internal LAN</td><td>any:80</td><td>DROP</td></tr>
+    <tr><td>Public web hosting</td><td>Inbound</td><td>TCP</td><td>Any</td><td>WebSrv:80</td><td>ALLOW</td></tr>
+    <tr><td>Default inbound</td><td>Inbound</td><td>TCP SYN</td><td>Any</td><td>Any</td><td>DROP</td></tr>
+    <tr><td>Anti-Smurf</td><td>Inbound</td><td>ICMP</td><td>Any</td><td>broadcast</td><td>DROP</td></tr>
+    <tr><td>Stealth (no traceroute)</td><td>Outbound</td><td>ICMP</td><td>Internal</td><td>any (TTL Exp)</td><td>DROP</td></tr>
+  </table>
+
+  <h3>8. IDS — Intrusion Detection System</h3>
+  <p>Goes beyond packet headers — performs <strong>Deep Packet Inspection</strong> + <strong>cross-session correlation</strong>:</p>
+  <ul>
+    <li><strong>Signature matching</strong>: against database of known attacks</li>
+    <li><strong>Anomaly detection</strong>: deviations from normal traffic profile (catches zero-days)</li>
+    <li>Detects port scanning, network mapping, DoS abnormal volumes</li>
+  </ul>
+  <table>
+    <tr><th>Type</th><th>Scope</th><th>Sources</th></tr>
+    <tr><td>HIDS (Host-based)</td><td>Single host</td><td>File integrity, audit logs, syscalls</td></tr>
+    <tr><td>NIDS (Network-based)</td><td>Whole network</td><td>PCAP, port mirror, SNMP, Syslog</td></tr>
+  </table>
+
+  <details>
+    <summary>📝 Practice Problem 13.1 — Firewall ACL Design</summary>
+    <p><strong>Q:</strong> Allow outbound web (HTTP/HTTPS) and DNS for internal LAN <code>10.0.0.0/24</code>; allow inbound to public web server <code>10.0.0.10:80</code>; block everything else.</p>
+    <div class="callout solution">
+      <table>
+        <tr><th>#</th><th>Dir</th><th>Proto</th><th>Source</th><th>Dest</th><th>Action</th></tr>
+        <tr><td>1</td><td>Out</td><td>TCP</td><td>10.0.0.0/24:any</td><td>any:80,443</td><td>ALLOW</td></tr>
+        <tr><td>2</td><td>In</td><td>TCP ACK</td><td>any:80,443</td><td>10.0.0.0/24</td><td>ALLOW</td></tr>
+        <tr><td>3</td><td>Out</td><td>UDP</td><td>10.0.0.0/24:any</td><td>any:53</td><td>ALLOW</td></tr>
+        <tr><td>4</td><td>In</td><td>UDP</td><td>any:53</td><td>10.0.0.0/24</td><td>ALLOW</td></tr>
+        <tr><td>5</td><td>In</td><td>TCP</td><td>any</td><td>10.0.0.10:80</td><td>ALLOW</td></tr>
+        <tr><td>6</td><td>any</td><td>any</td><td>any</td><td>any</td><td>DROP (default)</td></tr>
+      </table>
+    </div>
+  </details>
+</section>
+
+
+<!-- ============================================================== -->
+<!-- INTERACTIVE TOOLS -->
+<!-- ============================================================== -->
+<section class="chapter" id="tools">
+  <div class="chapter-banner" style="background:linear-gradient(90deg,#0891b2,#a78bfa)"><span>🛠️ Interactive Tools</span><span class="num">⚙️</span></div>
+
+  <h3>Subnet / CIDR Calculator</h3>
+  <div class="calc">
+    <p>Enter an IP and prefix to compute the network, broadcast, host range, and capacity.</p>
+    <input id="calc-ip" type="text" placeholder="192.168.1.137" value="192.168.10.135" style="width:180px">
+    <span style="font-size:18px">/</span>
+    <input id="calc-pfx" type="number" placeholder="24" value="26" min="1" max="32" style="width:80px">
+    <button onclick="computeSubnet()">Compute</button>
+    <div id="calc-out" class="calc-out"></div>
+  </div>
+
+  <h3>VLSM Quick Plan</h3>
+  <div class="calc">
+    <p>Enter base block (e.g. <code>192.168.0.0/24</code>) and required host counts (comma separated, e.g. <code>60,30,10,2</code>).</p>
+    <input id="vlsm-base" type="text" value="192.168.0.0/24" style="width:180px">
+    <input id="vlsm-needs" type="text" placeholder="60,30,10,2" value="60,30,10,2" style="width:200px">
+    <button onclick="planVLSM()">Plan</button>
+    <div id="vlsm-out" class="calc-out"></div>
+  </div>
+
+  <h3>CRC Calculator</h3>
+  <div class="calc">
+    <p>Compute CRC remainder by XOR division.</p>
+    <input id="crc-data" type="text" placeholder="data bits" value="101110" style="width:200px">
+    <input id="crc-gen" type="text" placeholder="generator" value="1001" style="width:120px">
+    <button onclick="computeCRC()">Compute CRC</button>
+    <div id="crc-out" class="calc-out"></div>
+  </div>
+</section>
+
+
+<!-- ============================================================== -->
+<!-- QUIZZES & EXERCISES -->
+<!-- ============================================================== -->
+<section class="chapter" id="quiz">
+  <div class="chapter-banner" style="background:linear-gradient(90deg,#0891b2,#a78bfa)"><span>🧠 Quizzes & Exercises</span><span class="num">?</span></div>
+
+  <p>Test your understanding with <strong>40 multiple-choice questions</strong> across all chapters and <strong>15 worked exercises</strong>. Click an option to instantly see if you got it right and read the explanation. Use the controls below to track your score, jump to unanswered questions, or reset the quiz.</p>
+
+  <div class="quiz-controls">
+    <span class="score">Score: <span id="score-val">0</span> / <span id="score-total">0</span></span>
+    <div class="progress"><div id="progress-bar"></div></div>
+    <span id="score-pct" style="font-weight:600">0%</span>
+    <button onclick="revealAll()">👁️ Show All Answers</button>
+    <button class="reset" onclick="resetQuiz()">🔁 Reset</button>
+  </div>
+
+  <h3>Part A — Multiple Choice (40 questions)</h3>
+  <p class="caption">Select one answer per question. Correct answer turns green, wrong turns red, and the explanation appears.</p>
+
+  <div id="mcq-container">
+    <!-- Chapter 7 -->
+    <div class="mcq" data-correct="b">
+      <span class="qnum">1</span><span class="qtext">In the Network Layer, which function operates on the <em>data plane</em>?<span class="chap-tag t7">Ch7</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q1" value="a"><span> a) Computing shortest paths with Dijkstra</span></label></li>
+        <li><label><input type="radio" name="q1" value="b"><span> b) Forwarding a packet from input to output port</span></label></li>
+        <li><label><input type="radio" name="q1" value="c"><span> c) Exchanging routes via BGP</span></label></li>
+        <li><label><input type="radio" name="q1" value="d"><span> d) Network configuration management</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: b.</strong> Forwarding (move a packet input → output) is per-router and runs at hardware speed (ns) — that's the data plane. Routing/path computation is the control plane.</div>
+    </div>
+
+    <div class="mcq" data-correct="c">
+      <span class="qnum">2</span><span class="qtext">A Linux router shows TTL=64 on outbound packets. After traversing 3 routers, what TTL arrives at the destination?<span class="chap-tag t7">Ch7</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q2" value="a"><span> a) 64</span></label></li>
+        <li><label><input type="radio" name="q2" value="b"><span> b) 63</span></label></li>
+        <li><label><input type="radio" name="q2" value="c"><span> c) 61</span></label></li>
+        <li><label><input type="radio" name="q2" value="d"><span> d) 60</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: c.</strong> Each router decrements TTL by 1. Source TTL=64; after 3 hops → 64−3=61. If TTL hits 0, router sends ICMP Type 11 (Time Exceeded).</div>
+    </div>
+
+    <div class="mcq" data-correct="d">
+      <span class="qnum">3</span><span class="qtext">Which port does a DHCP <em>client</em> listen on?<span class="chap-tag t7">Ch7</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q3" value="a"><span> a) UDP 53</span></label></li>
+        <li><label><input type="radio" name="q3" value="b"><span> b) TCP 67</span></label></li>
+        <li><label><input type="radio" name="q3" value="c"><span> c) UDP 67</span></label></li>
+        <li><label><input type="radio" name="q3" value="d"><span> d) UDP 68</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: d.</strong> DHCP server = UDP 67, client = UDP 68. The DORA exchange (Discover/Offer/Request/Ack) uses these two ports.</div>
+    </div>
+
+    <div class="mcq" data-correct="b">
+      <span class="qnum">4</span><span class="qtext">What is the IPv4 header's minimum and maximum length?<span class="chap-tag t7">Ch7</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q4" value="a"><span> a) 16 / 40 bytes</span></label></li>
+        <li><label><input type="radio" name="q4" value="b"><span> b) 20 / 60 bytes</span></label></li>
+        <li><label><input type="radio" name="q4" value="c"><span> c) 24 / 64 bytes</span></label></li>
+        <li><label><input type="radio" name="q4" value="d"><span> d) 40 / 60 bytes</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: b.</strong> IHL field counts 32-bit words: minimum value 5 (= 20 bytes, no options), maximum 15 (= 60 bytes, with options).</div>
+    </div>
+
+    <div class="mcq" data-correct="a">
+      <span class="qnum">5</span><span class="qtext">A class-B address belongs to which range?<span class="chap-tag t7">Ch7</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q5" value="a"><span> a) 128.0.0.0 – 191.255.255.255</span></label></li>
+        <li><label><input type="radio" name="q5" value="b"><span> b) 192.0.0.0 – 223.255.255.255</span></label></li>
+        <li><label><input type="radio" name="q5" value="c"><span> c) 1.0.0.0 – 126.255.255.255</span></label></li>
+        <li><label><input type="radio" name="q5" value="d"><span> d) 224.0.0.0 – 239.255.255.255</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: a.</strong> Class A: 1–126 /8. Class B: 128–191 /16. Class C: 192–223 /24. Class D (multicast): 224–239. Class E reserved.</div>
+    </div>
+
+    <!-- Chapter 8 -->
+    <div class="mcq" data-correct="c">
+      <span class="qnum">6</span><span class="qtext">For the network <code>192.168.10.0/26</code>, how many <em>usable</em> hosts are available?<span class="chap-tag t8">Ch8</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q6" value="a"><span> a) 64</span></label></li>
+        <li><label><input type="radio" name="q6" value="b"><span> b) 63</span></label></li>
+        <li><label><input type="radio" name="q6" value="c"><span> c) 62</span></label></li>
+        <li><label><input type="radio" name="q6" value="d"><span> d) 30</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: c.</strong> /26 → 32−26 = 6 host bits → 2⁶ = 64 total IPs → 64−2 = <strong>62 usable</strong> (subtract network + broadcast).</div>
+    </div>
+
+    <div class="mcq" data-correct="b">
+      <span class="qnum">7</span><span class="qtext">What is the broadcast address of <code>172.16.20.50/22</code>?<span class="chap-tag t8">Ch8</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q7" value="a"><span> a) 172.16.20.255</span></label></li>
+        <li><label><input type="radio" name="q7" value="b"><span> b) 172.16.23.255</span></label></li>
+        <li><label><input type="radio" name="q7" value="c"><span> c) 172.16.31.255</span></label></li>
+        <li><label><input type="radio" name="q7" value="d"><span> d) 172.16.255.255</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: b.</strong> /22 → mask 255.255.252.0, block size 4 in 3rd octet. Network 172.16.20.0; range 20.0–23.255; broadcast = <strong>172.16.23.255</strong>.</div>
+    </div>
+
+    <div class="mcq" data-correct="d">
+      <span class="qnum">8</span><span class="qtext">Which is NOT a private (RFC 1918) IPv4 range?<span class="chap-tag t8">Ch8</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q8" value="a"><span> a) 10.0.0.0/8</span></label></li>
+        <li><label><input type="radio" name="q8" value="b"><span> b) 172.16.0.0/12</span></label></li>
+        <li><label><input type="radio" name="q8" value="c"><span> c) 192.168.0.0/16</span></label></li>
+        <li><label><input type="radio" name="q8" value="d"><span> d) 169.254.0.0/16</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: d.</strong> 169.254.0.0/16 is APIPA / link-local (auto-assigned when DHCP fails), NOT RFC 1918 private space.</div>
+    </div>
+
+    <div class="mcq" data-correct="a">
+      <span class="qnum">9</span><span class="qtext">When 200 LAN hosts share one public IP via NAT, what disambiguates concurrent connections?<span class="chap-tag t8">Ch8</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q9" value="a"><span> a) Source port number rewriting (PAT)</span></label></li>
+        <li><label><input type="radio" name="q9" value="b"><span> b) MAC address swap</span></label></li>
+        <li><label><input type="radio" name="q9" value="c"><span> c) TTL increment</span></label></li>
+        <li><label><input type="radio" name="q9" value="d"><span> d) IPv6 address embedding</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: a.</strong> PAT (Port Address Translation, a.k.a. NAPT) rewrites the source port so the NAT table can map (public IP, port) ↔ (private IP, port).</div>
+    </div>
+
+    <div class="mcq" data-correct="c">
+      <span class="qnum">10</span><span class="qtext">Which IPv6 statement is TRUE?<span class="chap-tag t8">Ch8</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q10" value="a"><span> a) Routers fragment large packets</span></label></li>
+        <li><label><input type="radio" name="q10" value="b"><span> b) Header includes a checksum</span></label></li>
+        <li><label><input type="radio" name="q10" value="c"><span> c) Routers do not fragment; only sender does (Path MTU Discovery)</span></label></li>
+        <li><label><input type="radio" name="q10" value="d"><span> d) ARP is used for address resolution</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: c.</strong> IPv6 drops router fragmentation, has NO header checksum, and uses NDP (Neighbor Discovery Protocol) instead of ARP.</div>
+    </div>
+
+    <div class="mcq" data-correct="b">
+      <span class="qnum">11</span><span class="qtext">Compress <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code>:<span class="chap-tag t8">Ch8</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q11" value="a"><span> a) 2001:db8::ff00::42:8329</span></label></li>
+        <li><label><input type="radio" name="q11" value="b"><span> b) 2001:db8::ff00:42:8329</span></label></li>
+        <li><label><input type="radio" name="q11" value="c"><span> c) 2001:db8:0:0:0:ff00:42:8329 only</span></label></li>
+        <li><label><input type="radio" name="q11" value="d"><span> d) 2001::db8:ff00:42:8329</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: b.</strong> Drop leading zeros in each group; replace one longest run of all-zero groups with <code>::</code>. Only ONE <code>::</code> per address.</div>
+    </div>
+
+    <div class="mcq" data-correct="d">
+      <span class="qnum">12</span><span class="qtext">An ICMP "Destination Unreachable, Port Unreachable" has Type and Code:<span class="chap-tag t8">Ch8</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q12" value="a"><span> a) 0 / 0</span></label></li>
+        <li><label><input type="radio" name="q12" value="b"><span> b) 8 / 0</span></label></li>
+        <li><label><input type="radio" name="q12" value="c"><span> c) 11 / 0</span></label></li>
+        <li><label><input type="radio" name="q12" value="d"><span> d) 3 / 3</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: d.</strong> Type 3 = Destination Unreachable; Code 3 = Port Unreachable. Type 8 = Echo Request, Type 0 = Echo Reply, Type 11 = Time Exceeded.</div>
+    </div>
+
+    <!-- Chapter 9 -->
+    <div class="mcq" data-correct="b">
+      <span class="qnum">13</span><span class="qtext">A router's forwarding table has these prefixes. Which matches <code>192.168.1.130</code>?<br>
+        <code>192.168.0.0/16 → A · 192.168.1.0/24 → B · 192.168.1.128/25 → C · 0.0.0.0/0 → D</code><span class="chap-tag t9">Ch9</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q13" value="a"><span> a) Port A</span></label></li>
+        <li><label><input type="radio" name="q13" value="b"><span> b) Port C (longest prefix)</span></label></li>
+        <li><label><input type="radio" name="q13" value="c"><span> c) Port B</span></label></li>
+        <li><label><input type="radio" name="q13" value="d"><span> d) Port D</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: b.</strong> 192.168.1.130 falls in 192.168.1.128/25 (range .128–.255). LPM picks the LONGEST match → <code>/25</code> (Port C).</div>
+    </div>
+
+    <div class="mcq" data-correct="c">
+      <span class="qnum">14</span><span class="qtext">Head-of-Line (HOL) blocking occurs in:<span class="chap-tag t9">Ch9</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q14" value="a"><span> a) Output ports</span></label></li>
+        <li><label><input type="radio" name="q14" value="b"><span> b) The CPU</span></label></li>
+        <li><label><input type="radio" name="q14" value="c"><span> c) Input port queues, when the front packet blocks others</span></label></li>
+        <li><label><input type="radio" name="q14" value="d"><span> d) The forwarding table</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: c.</strong> HOL blocking happens at INPUT queues — a packet at the head waiting for a busy fabric blocks all packets behind it, even if their destinations are free.</div>
+    </div>
+
+    <div class="mcq" data-correct="b">
+      <span class="qnum">15</span><span class="qtext">Modern (Appenzeller) buffer-sizing rule for a router with N TCP flows:<span class="chap-tag t9">Ch9</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q15" value="a"><span> a) Buffer = RTT × C</span></label></li>
+        <li><label><input type="radio" name="q15" value="b"><span> b) Buffer = RTT × C / √N</span></label></li>
+        <li><label><input type="radio" name="q15" value="c"><span> c) Buffer = N × MTU</span></label></li>
+        <li><label><input type="radio" name="q15" value="d"><span> d) Buffer = C / RTT</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: b.</strong> Classic RFC 3439 says RTT×C; Appenzeller (2004) showed for many independent flows you need only <strong>RTT×C/√N</strong>.</div>
+    </div>
+
+    <div class="mcq" data-correct="a">
+      <span class="qnum">16</span><span class="qtext">Three flows have weights 3, 1, 1 in WFQ. Flow 1 gets which fraction of bandwidth?<span class="chap-tag t9">Ch9</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q16" value="a"><span> a) 3/5</span></label></li>
+        <li><label><input type="radio" name="q16" value="b"><span> b) 1/3</span></label></li>
+        <li><label><input type="radio" name="q16" value="c"><span> c) 3/4</span></label></li>
+        <li><label><input type="radio" name="q16" value="d"><span> d) 1/5</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: a.</strong> WFQ share = w<sub>i</sub> / Σw<sub>j</sub> = 3 / (3+1+1) = <strong>3/5</strong> of the link.</div>
+    </div>
+
+    <div class="mcq" data-correct="d">
+      <span class="qnum">17</span><span class="qtext">Which protocol family is an IGP?<span class="chap-tag t9">Ch9</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q17" value="a"><span> a) BGP</span></label></li>
+        <li><label><input type="radio" name="q17" value="b"><span> b) ICMP</span></label></li>
+        <li><label><input type="radio" name="q17" value="c"><span> c) ARP</span></label></li>
+        <li><label><input type="radio" name="q17" value="d"><span> d) OSPF / RIP / EIGRP</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: d.</strong> IGPs (Interior Gateway Protocols) run inside an AS: OSPF (link-state), RIP (DV), EIGRP (hybrid). BGP is an EGP (Exterior).</div>
+    </div>
+
+    <div class="mcq" data-correct="b">
+      <span class="qnum">18</span><span class="qtext">SNMP runs on which transport protocol/port for agents?<span class="chap-tag t9">Ch9</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q18" value="a"><span> a) TCP 161</span></label></li>
+        <li><label><input type="radio" name="q18" value="b"><span> b) UDP 161 (162 for traps)</span></label></li>
+        <li><label><input type="radio" name="q18" value="c"><span> c) TCP 6653</span></label></li>
+        <li><label><input type="radio" name="q18" value="d"><span> d) UDP 53</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: b.</strong> SNMP polls on UDP 161 (manager → agent), traps on UDP 162 (agent → manager).</div>
+    </div>
+
+    <!-- Chapter 10 -->
+    <div class="mcq" data-correct="c">
+      <span class="qnum">19</span><span class="qtext">Which routing algorithm is used by OSPF?<span class="chap-tag t10">Ch10</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q19" value="a"><span> a) Bellman-Ford</span></label></li>
+        <li><label><input type="radio" name="q19" value="b"><span> b) Diffusing Update Algorithm</span></label></li>
+        <li><label><input type="radio" name="q19" value="c"><span> c) Dijkstra (Link-State)</span></label></li>
+        <li><label><input type="radio" name="q19" value="d"><span> d) Path Vector</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: c.</strong> OSPF floods Link-State Advertisements; each router builds a global topology and runs <strong>Dijkstra's SPF</strong>.</div>
+    </div>
+
+    <div class="mcq" data-correct="a">
+      <span class="qnum">20</span><span class="qtext">RIP's maximum hop count (after which a destination is "unreachable") is:<span class="chap-tag t10">Ch10</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q20" value="a"><span> a) 15</span></label></li>
+        <li><label><input type="radio" name="q20" value="b"><span> b) 16</span></label></li>
+        <li><label><input type="radio" name="q20" value="c"><span> c) 32</span></label></li>
+        <li><label><input type="radio" name="q20" value="d"><span> d) 255</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: a.</strong> RIP treats 16 as ∞ (unreachable), so 15 is the maximum usable hop count — limits RIP to small networks.</div>
+    </div>
+
+    <div class="mcq" data-correct="b">
+      <span class="qnum">21</span><span class="qtext">"Count to infinity" is a problem of which algorithm?<span class="chap-tag t10">Ch10</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q21" value="a"><span> a) Dijkstra</span></label></li>
+        <li><label><input type="radio" name="q21" value="b"><span> b) Distance-Vector / Bellman-Ford</span></label></li>
+        <li><label><input type="radio" name="q21" value="c"><span> c) BGP path selection</span></label></li>
+        <li><label><input type="radio" name="q21" value="d"><span> d) Static routing</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: b.</strong> DV protocols can loop after a link fails — neighbors keep updating distances slowly. Mitigated by split-horizon and poisoned reverse.</div>
+    </div>
+
+    <div class="mcq" data-correct="d">
+      <span class="qnum">22</span><span class="qtext">"Hot potato" routing in BGP means:<span class="chap-tag t10">Ch10</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q22" value="a"><span> a) Route through the longest AS-path</span></label></li>
+        <li><label><input type="radio" name="q22" value="b"><span> b) Send only to neighbors with high LOCAL_PREF</span></label></li>
+        <li><label><input type="radio" name="q22" value="c"><span> c) Always use IGP routes</span></label></li>
+        <li><label><input type="radio" name="q22" value="d"><span> d) Hand off traffic to nearest egress AS as soon as possible</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: d.</strong> Hot-potato dumps traffic to the nearest exit point (cheapest IGP cost), making it the next AS's problem.</div>
+    </div>
+
+    <div class="mcq" data-correct="a">
+      <span class="qnum">23</span><span class="qtext">A BGP UPDATE between two routers in DIFFERENT autonomous systems is called:<span class="chap-tag t10">Ch10</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q23" value="a"><span> a) eBGP session</span></label></li>
+        <li><label><input type="radio" name="q23" value="b"><span> b) iBGP session</span></label></li>
+        <li><label><input type="radio" name="q23" value="c"><span> c) OSPF area-0 link</span></label></li>
+        <li><label><input type="radio" name="q23" value="d"><span> d) Multicast tree</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: a.</strong> eBGP = External BGP (between ASes). iBGP propagates eBGP-learned routes inside the same AS.</div>
+    </div>
+
+    <!-- Chapter 11 -->
+    <div class="mcq" data-correct="c">
+      <span class="qnum">24</span><span class="qtext">An SDN controller speaks to switches via the:<span class="chap-tag t11">Ch11</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q24" value="a"><span> a) Northbound API</span></label></li>
+        <li><label><input type="radio" name="q24" value="b"><span> b) Eastbound API</span></label></li>
+        <li><label><input type="radio" name="q24" value="c"><span> c) Southbound API (e.g., OpenFlow)</span></label></li>
+        <li><label><input type="radio" name="q24" value="d"><span> d) Westbound API</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: c.</strong> Southbound = controller ↔ switches (OpenFlow, NETCONF). Northbound = controller ↔ apps (REST).</div>
+    </div>
+
+    <div class="mcq" data-correct="b">
+      <span class="qnum">25</span><span class="qtext">A MAC address is composed of:<span class="chap-tag t11">Ch11</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q25" value="a"><span> a) 32 bits — network + host</span></label></li>
+        <li><label><input type="radio" name="q25" value="b"><span> b) 48 bits = 24-bit OUI + 24-bit NIC-specific</span></label></li>
+        <li><label><input type="radio" name="q25" value="c"><span> c) 64 bits flat ID</span></label></li>
+        <li><label><input type="radio" name="q25" value="d"><span> d) 128 bits like IPv6</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: b.</strong> 48-bit MAC: first 24 bits OUI (vendor, IEEE-assigned), last 24 bits unique per NIC. Broadcast = FF:FF:FF:FF:FF:FF.</div>
+    </div>
+
+    <div class="mcq" data-correct="d">
+      <span class="qnum">26</span><span class="qtext">When host A wants to send to B in the SAME subnet, ARP resolves:<span class="chap-tag t11">Ch11</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q26" value="a"><span> a) The default gateway's MAC</span></label></li>
+        <li><label><input type="radio" name="q26" value="b"><span> b) DNS for B</span></label></li>
+        <li><label><input type="radio" name="q26" value="c"><span> c) The DHCP server</span></label></li>
+        <li><label><input type="radio" name="q26" value="d"><span> d) B's MAC address from B's IP</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: d.</strong> Same-subnet → ARP for destination's MAC. Different subnet → ARP for the GATEWAY's MAC (IP stays end-to-end).</div>
+    </div>
+
+    <div class="mcq" data-correct="a">
+      <span class="qnum">27</span><span class="qtext">CRC with generator <code>1001</code> has a remainder of how many bits?<span class="chap-tag t11">Ch11</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q27" value="a"><span> a) 3 bits</span></label></li>
+        <li><label><input type="radio" name="q27" value="b"><span> b) 4 bits</span></label></li>
+        <li><label><input type="radio" name="q27" value="c"><span> c) 8 bits</span></label></li>
+        <li><label><input type="radio" name="q27" value="d"><span> d) 1 bit</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: a.</strong> CRC remainder length = generator length − 1. Generator <code>1001</code> = 4 bits → r = 3.</div>
+    </div>
+
+    <div class="mcq" data-correct="b">
+      <span class="qnum">28</span><span class="qtext">Wired Ethernet uses which medium-access protocol?<span class="chap-tag t11">Ch11</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q28" value="a"><span> a) Pure ALOHA</span></label></li>
+        <li><label><input type="radio" name="q28" value="b"><span> b) CSMA/CD with binary exponential backoff</span></label></li>
+        <li><label><input type="radio" name="q28" value="c"><span> c) Token passing</span></label></li>
+        <li><label><input type="radio" name="q28" value="d"><span> d) FDMA</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: b.</strong> Ethernet listens before sending (CS), aborts on detected collision (CD), and waits a random time chosen from {0,…,2ᵐ−1} × 512 bit-times.</div>
+    </div>
+
+    <div class="mcq" data-correct="c">
+      <span class="qnum">29</span><span class="qtext">After m=3 collisions, K is chosen uniformly from:<span class="chap-tag t11">Ch11</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q29" value="a"><span> a) {0,1,2,3}</span></label></li>
+        <li><label><input type="radio" name="q29" value="b"><span> b) {0,…,4}</span></label></li>
+        <li><label><input type="radio" name="q29" value="c"><span> c) {0,…,7}</span></label></li>
+        <li><label><input type="radio" name="q29" value="d"><span> d) {0,…,15}</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: c.</strong> Range is {0,…,2ᵐ−1}. m=3 → 2³−1 = 7, so K ∈ {0,1,…,7}. Capped at m=10.</div>
+    </div>
+
+    <!-- Chapter 12 -->
+    <div class="mcq" data-correct="b">
+      <span class="qnum">30</span><span class="qtext">Cat 6a UTP supports up to:<span class="chap-tag t12">Ch12</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q30" value="a"><span> a) 100 Mbps · 100 m</span></label></li>
+        <li><label><input type="radio" name="q30" value="b"><span> b) 10 Gbps · 100 m</span></label></li>
+        <li><label><input type="radio" name="q30" value="c"><span> c) 1 Gbps · 1000 m</span></label></li>
+        <li><label><input type="radio" name="q30" value="d"><span> d) 40 Gbps · 100 m</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: b.</strong> Cat6a: 10GbE up to 100m. Cat6: 10GbE only up to ~55m. Cat5e: 1GbE up to 100m.</div>
+    </div>
+
+    <div class="mcq" data-correct="a">
+      <span class="qnum">31</span><span class="qtext">Switch self-learning fills the table by recording:<span class="chap-tag t12">Ch12</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q31" value="a"><span> a) The SOURCE MAC and its arrival port</span></label></li>
+        <li><label><input type="radio" name="q31" value="b"><span> b) The DESTINATION MAC of every frame</span></label></li>
+        <li><label><input type="radio" name="q31" value="c"><span> c) The IP address from ARP packets only</span></label></li>
+        <li><label><input type="radio" name="q31" value="d"><span> d) Whatever DHCP advertises</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: a.</strong> Each incoming frame teaches the switch where its SRC MAC lives. Unknown DST → flood to all ports except the arrival port.</div>
+    </div>
+
+    <div class="mcq" data-correct="d">
+      <span class="qnum">32</span><span class="qtext">An 802.1Q VLAN tag is how many bytes, and what is the TPID value?<span class="chap-tag t12">Ch12</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q32" value="a"><span> a) 2 bytes / 0x0800</span></label></li>
+        <li><label><input type="radio" name="q32" value="b"><span> b) 4 bytes / 0x0806</span></label></li>
+        <li><label><input type="radio" name="q32" value="c"><span> c) 8 bytes / 0x86DD</span></label></li>
+        <li><label><input type="radio" name="q32" value="d"><span> d) 4 bytes / 0x8100</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: d.</strong> 802.1Q tag = 4 bytes total: TPID (2 B) = 0x8100 + TCI (2 B = PCP 3b + DEI 1b + VLAN ID 12b).</div>
+    </div>
+
+    <div class="mcq" data-correct="c">
+      <span class="qnum">33</span><span class="qtext">Which port type carries multiple VLANs between switches?<span class="chap-tag t12">Ch12</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q33" value="a"><span> a) Access port</span></label></li>
+        <li><label><input type="radio" name="q33" value="b"><span> b) Hub port</span></label></li>
+        <li><label><input type="radio" name="q33" value="c"><span> c) Trunk port (tagged)</span></label></li>
+        <li><label><input type="radio" name="q33" value="d"><span> d) Loopback</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: c.</strong> Trunk = tagged 802.1Q traffic for many VLANs. Access = single untagged VLAN, for end hosts.</div>
+    </div>
+
+    <div class="mcq" data-correct="b">
+      <span class="qnum">34</span><span class="qtext">In a "day in the life" web request, what is the FIRST broadcast a host sends after boot (no IP yet)?<span class="chap-tag t12">Ch12</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q34" value="a"><span> a) DNS query</span></label></li>
+        <li><label><input type="radio" name="q34" value="b"><span> b) DHCP Discover</span></label></li>
+        <li><label><input type="radio" name="q34" value="c"><span> c) ARP request for gateway</span></label></li>
+        <li><label><input type="radio" name="q34" value="d"><span> d) HTTP GET</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: b.</strong> Boot sequence: DHCP Discover (broadcast) → Offer/Request/Ack → ARP for gateway → DNS resolve → TCP handshake → HTTP.</div>
+    </div>
+
+    <!-- Chapter 13 -->
+    <div class="mcq" data-correct="a">
+      <span class="qnum">35</span><span class="qtext">802.11 uses CSMA/CA instead of CSMA/CD because:<span class="chap-tag t13">Ch13</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q35" value="a"><span> a) Wireless cannot reliably detect collisions while transmitting</span></label></li>
+        <li><label><input type="radio" name="q35" value="b"><span> b) WiFi is full-duplex by default</span></label></li>
+        <li><label><input type="radio" name="q35" value="c"><span> c) CSMA/CD requires fiber</span></label></li>
+        <li><label><input type="radio" name="q35" value="d"><span> d) IEEE banned CD in 802.11</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: a.</strong> A radio can't simultaneously transmit and listen well, and signal-strength differences mask collisions — so we AVOID them with random backoff + ACKs.</div>
+    </div>
+
+    <div class="mcq" data-correct="c">
+      <span class="qnum">36</span><span class="qtext">RTS/CTS solves which 802.11 problem?<span class="chap-tag t13">Ch13</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q36" value="a"><span> a) Slow boot</span></label></li>
+        <li><label><input type="radio" name="q36" value="b"><span> b) Replay attacks</span></label></li>
+        <li><label><input type="radio" name="q36" value="c"><span> c) Hidden terminal problem</span></label></li>
+        <li><label><input type="radio" name="q36" value="d"><span> d) IPv6 misconfiguration</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: c.</strong> Stations out of each other's range but in range of the AP can collide at the AP. RTS/CTS reserves the medium and silences neighbors via NAV.</div>
+    </div>
+
+    <div class="mcq" data-correct="b">
+      <span class="qnum">37</span><span class="qtext">Which WiFi security uses AES-CCMP?<span class="chap-tag t13">Ch13</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q37" value="a"><span> a) WEP</span></label></li>
+        <li><label><input type="radio" name="q37" value="b"><span> b) WPA2</span></label></li>
+        <li><label><input type="radio" name="q37" value="c"><span> c) Open network</span></label></li>
+        <li><label><input type="radio" name="q37" value="d"><span> d) WPA-TKIP only</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: b.</strong> WPA2 mandates AES-CCMP (strong). WEP = RC4 (broken). WPA = TKIP (deprecated). WPA3 adds SAE.</div>
+    </div>
+
+    <div class="mcq" data-correct="d">
+      <span class="qnum">38</span><span class="qtext">A stateful firewall decides on:<span class="chap-tag t13">Ch13</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q38" value="a"><span> a) Only the destination IP</span></label></li>
+        <li><label><input type="radio" name="q38" value="b"><span> b) Only TCP/UDP port</span></label></li>
+        <li><label><input type="radio" name="q38" value="c"><span> c) Application-layer payload only</span></label></li>
+        <li><label><input type="radio" name="q38" value="d"><span> d) The 5-tuple PLUS connection state (SYN/ESTABLISHED/RELATED)</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: d.</strong> Stateful inspection tracks the connection table; allows reply traffic for ESTABLISHED flows without an explicit reverse rule. Stateless = packet-by-packet ACL only.</div>
+    </div>
+
+    <div class="mcq" data-correct="a">
+      <span class="qnum">39</span><span class="qtext">A whitelist firewall policy means:<span class="chap-tag t13">Ch13</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q39" value="a"><span> a) Default DROP — only explicitly listed traffic is allowed</span></label></li>
+        <li><label><input type="radio" name="q39" value="b"><span> b) Default ACCEPT — only listed traffic is blocked</span></label></li>
+        <li><label><input type="radio" name="q39" value="c"><span> c) Allow all incoming, block all outgoing</span></label></li>
+        <li><label><input type="radio" name="q39" value="d"><span> d) Logs only, never drops</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: a.</strong> Whitelist (allow-list) = deny-by-default + explicit allow rules — the safer model. Blacklist = allow-by-default.</div>
+    </div>
+
+    <div class="mcq" data-correct="c">
+      <span class="qnum">40</span><span class="qtext">A NIDS that watches for unknown attacks by learning normal patterns uses:<span class="chap-tag t13">Ch13</span></span>
+      <ul class="opts">
+        <li><label><input type="radio" name="q40" value="a"><span> a) Signature matching</span></label></li>
+        <li><label><input type="radio" name="q40" value="b"><span> b) MAC filtering</span></label></li>
+        <li><label><input type="radio" name="q40" value="c"><span> c) Anomaly detection</span></label></li>
+        <li><label><input type="radio" name="q40" value="d"><span> d) Port forwarding</span></label></li>
+      </ul>
+      <div class="explain"><strong>Answer: c.</strong> Signature IDS catches KNOWN attacks (Snort/Suricata rules). Anomaly IDS catches deviations from baseline — useful for zero-days but more false positives.</div>
+    </div>
+  </div>
+
+  <h3>Part B — Worked Exercises</h3>
+  <p>Each exercise has a click-to-reveal full solution. Try it on paper first, then check.</p>
+
+  <!-- E1: subnet -->
+  <div class="ex-card">
+    <h4>Exercise 1 — Subnet basics <span class="chap-tag t8">Ch8</span></h4>
+    <p>Given <code>192.168.50.85/27</code>, find: (a) subnet mask in dotted decimal, (b) network address, (c) broadcast, (d) usable host range, (e) total usable hosts.</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre>(a) /27 → 32−27 = 5 host bits → mask: 11111111.11111111.11111111.11100000
+    = 255.255.255.224
+
+(b) Block size in 4th octet = 2^5 = 32
+    .85 falls in block .64–.95  (since 64 ≤ 85 ≤ 95)
+    Network = 192.168.50.64
+
+(c) Broadcast = network + block − 1 = 192.168.50.95
+
+(d) First host = 192.168.50.65
+    Last host  = 192.168.50.94
+
+(e) Usable = 2^5 − 2 = 30 hosts</pre>
+    </details>
+  </div>
+
+  <!-- E2: VLSM -->
+  <div class="ex-card">
+    <h4>Exercise 2 — VLSM allocation <span class="chap-tag t8">Ch8</span></h4>
+    <p>You have <code>10.0.0.0/24</code>. Allocate subnets for: HR (50 hosts), Sales (25 hosts), Lab (10 hosts), and a router-router link (2 hosts). Show prefixes and ranges.</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre>Sort largest-first: HR(50) > Sales(25) > Lab(10) > Link(2)
+
+HR  : need 50 → 6 host bits (2^6−2=62 ≥ 50) → /26
+      10.0.0.0/26    range .1–.62    bcast .63
+
+Sales: need 25 → 5 host bits (2^5−2=30 ≥ 25) → /27
+       Start at .64 (next aligned)
+       10.0.0.64/27  range .65–.94   bcast .95
+
+Lab : need 10 → 4 host bits (2^4−2=14 ≥ 10) → /28
+       Start at .96
+       10.0.0.96/28  range .97–.110  bcast .111
+
+Link: need 2  → 2 host bits (2^2−2=2)  → /30
+       Start at .112
+       10.0.0.112/30 range .113–.114 bcast .115
+
+Used: 64+32+16+4 = 116 of 256 IPs
+Free: .116–.255 (140 IPs) for future growth</pre>
+    </details>
+  </div>
+
+  <!-- E3: LPM -->
+  <div class="ex-card">
+    <h4>Exercise 3 — Longest Prefix Match <span class="chap-tag t9">Ch9</span></h4>
+    <p>A router has these entries. To which port goes packet <code>10.20.30.200</code>?</p>
+    <pre>10.0.0.0/8       → P1
+10.20.0.0/16     → P2
+10.20.30.0/24    → P3
+10.20.30.128/25  → P4
+0.0.0.0/0        → P5 (default)</pre>
+    <details>
+      <summary>Show solution</summary>
+      <pre>Test each prefix against 10.20.30.200:
+
+10.0.0.0/8       → 10 == 10           ✓ match (8 bits)
+10.20.0.0/16     → 10.20 == 10.20      ✓ match (16 bits)
+10.20.30.0/24    → 10.20.30 ==         ✓ match (24 bits)
+10.20.30.128/25  → 4th octet 200 = 11001000
+                   prefix 128/25 covers .128–.255
+                   200 is in .128–.255 ✓ match (25 bits)
+0.0.0.0/0        → always              ✓ match (0 bits)
+
+Longest match = /25 → forward to P4.</pre>
+    </details>
+  </div>
+
+  <!-- E4: NAT -->
+  <div class="ex-card">
+    <h4>Exercise 4 — NAT translation table <span class="chap-tag t8">Ch8</span></h4>
+    <p>LAN host <code>192.168.1.10:5000</code> opens a TCP connection to <code>8.8.8.8:80</code>. The NAT router's public IP is <code>203.0.113.7</code> and it picks port <code>40001</code>. Show the inbound and outbound packet headers and the NAT table entry.</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre>Outbound (LAN → Internet) — BEFORE NAT:
+  src 192.168.1.10:5000  dst 8.8.8.8:80
+
+Outbound — AFTER NAT (router rewrites):
+  src 203.0.113.7:40001  dst 8.8.8.8:80
+
+NAT table:
+  ┌─────────────────────────┬──────────────────────────┐
+  │ Inside (private)        │ Outside (public)         │
+  ├─────────────────────────┼──────────────────────────┤
+  │ 192.168.1.10 : 5000     │ 203.0.113.7 : 40001      │
+  └─────────────────────────┴──────────────────────────┘
+
+Inbound reply (Internet → LAN) — BEFORE reverse NAT:
+  src 8.8.8.8:80    dst 203.0.113.7:40001
+
+Inbound — AFTER reverse NAT (table lookup):
+  src 8.8.8.8:80    dst 192.168.1.10:5000
+
+Note: the same public IP supports thousands of concurrent flows
+because the (public IP, port) tuple uniquely identifies each one.</pre>
+    </details>
+  </div>
+
+  <!-- E5: Dijkstra -->
+  <div class="ex-card">
+    <h4>Exercise 5 — Dijkstra step-by-step <span class="chap-tag t10">Ch10</span></h4>
+    <p>Topology (undirected, costs):</p>
+    <pre>     2       3
+  A ───── B ───── C
+  │       │       │
+ 5│      1│      1│
+  │       │       │
+  D ───── E ───── F
+     2       4</pre>
+    <p>Run Dijkstra from <strong>A</strong>. Show the visited set N′ and tentative distances at each step, then list the shortest path A → F and its cost.</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre>Init: D(A)=0; D(B)=2; D(D)=5; rest = ∞.   N′ = {A}
+
+Step 1: pick min not in N′ → B (D=2)
+  N′ = {A,B}
+  Update from B:
+    D(C) = 2 + 3 = 5
+    D(E) = 2 + 1 = 3
+    D(D) unchanged (5 vs A→B→? no shorter)
+
+Step 2: pick min → E (D=3)
+  N′ = {A,B,E}
+  Update from E:
+    D(D) = min(5, 3+2) = 5  unchanged
+    D(F) = 3 + 4 = 7
+
+Step 3: pick min → C or D (both =5).  Pick C.
+  N′ = {A,B,E,C}
+  Update from C:
+    D(F) = min(7, 5+1) = 6  ← improved via C
+
+Step 4: pick min → D (=5)   No useful updates.
+  N′ = {A,B,E,C,D}
+
+Step 5: pick F (=6).  Done.
+
+Shortest path A → F :  A → B → C → F   cost = 2+3+1 = 6</pre>
+    </details>
+  </div>
+
+  <!-- E6: Bellman-Ford -->
+  <div class="ex-card">
+    <h4>Exercise 6 — Distance-Vector update <span class="chap-tag t10">Ch10</span></h4>
+    <p>Router X knows: c(X,V)=2, c(X,W)=5. From its neighbors it just received:</p>
+    <pre>D_V(Y) = 3
+D_W(Y) = 1</pre>
+    <p>Compute X's new D_X(Y) using Bellman-Ford and pick its next-hop.</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre>Bellman-Ford:
+  D_X(Y) = min { c(X,V) + D_V(Y) ,  c(X,W) + D_W(Y) }
+         = min { 2 + 3        ,    5 + 1        }
+         = min { 5 , 6 }
+         = 5
+
+Best next-hop = V  (the argmin)
+
+If, later, c(X,V) becomes 4 instead of 2:
+  D_X(Y) = min { 4+3 , 5+1 } = min(7,6) = 6 → next-hop W
+
+This shows DV updates triggered by link-cost changes —
+and why "count to infinity" can occur if a path disappears.</pre>
+    </details>
+  </div>
+
+  <!-- E7: CRC -->
+  <div class="ex-card">
+    <h4>Exercise 7 — CRC computation <span class="chap-tag t11">Ch11</span></h4>
+    <p>Data <code>D = 1101011011</code>, generator <code>G = 10011</code> (degree 4). Compute the CRC remainder R and the transmitted bits T.</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre>r = |G| − 1 = 4. Append r zeros to D:
+  D · 2^r = 1101011011 · 0000 = 11010110110000
+
+Long division (XOR) by 10011:
+
+  11010110110000  ÷ 10011
+
+  10011|11010110110000
+        10011
+        -----
+        01001110110000   (XOR row 1)
+         10011
+         -----
+         00000010110000  (no shift bit, just slide)
+              10011
+              -----
+              00010110000
+               10011
+               -----
+               00000110000
+                  10011
+                  -----
+                  00000111000  ... continue
+
+(Tip: use the interactive CRC calculator above to view every step.)
+
+Final remainder R = 1110
+
+Transmit T = D · 2^r XOR R = 11010110111110
+              ↑ original D ↑   ↑ CRC bits ↑
+T = 1101011011 1110</pre>
+    </details>
+  </div>
+
+  <!-- E8: Backoff -->
+  <div class="ex-card">
+    <h4>Exercise 8 — Binary exponential backoff <span class="chap-tag t11">Ch11</span></h4>
+    <p>An Ethernet station has just experienced its 4th consecutive collision. (a) From what set is K chosen? (b) If K=5 and the slot time is 51.2 μs (10 Mbps), how long does the station wait?</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre>(a) After m=4 collisions:
+    K ∈ {0, 1, 2, …, 2^m − 1}
+       = {0, 1, …, 15}    (16 choices)
+
+(b) Wait = K × 512 bit-times
+        = K × slot time
+        = 5 × 51.2 μs
+        = 256 μs
+
+After m=10, K is capped at {0,…,1023}; after m=16 the
+controller gives up and reports an error.</pre>
+    </details>
+  </div>
+
+  <!-- E9: Switch table -->
+  <div class="ex-card">
+    <h4>Exercise 9 — Switch self-learning <span class="chap-tag t12">Ch12</span></h4>
+    <p>A switch has 4 ports (1–4). MAC table is initially empty. Frames arrive in order:</p>
+    <pre>1) src=AA dst=BB  on port 1
+2) src=BB dst=AA  on port 2
+3) src=CC dst=AA  on port 3
+4) src=DD dst=CC  on port 4</pre>
+    <p>For each frame: action (forward to specific port / flood) and the resulting MAC table.</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre>Frame 1 (AA→BB on port 1):
+   table empty → BB unknown → FLOOD to ports 2,3,4
+   Learn: AA on port 1
+   Table: {AA:1}
+
+Frame 2 (BB→AA on port 2):
+   AA known → port 1 → forward to port 1 only
+   Learn: BB on port 2
+   Table: {AA:1, BB:2}
+
+Frame 3 (CC→AA on port 3):
+   AA known → port 1 → forward to port 1
+   Learn: CC on port 3
+   Table: {AA:1, BB:2, CC:3}
+
+Frame 4 (DD→CC on port 4):
+   CC known → port 3 → forward to port 3 only
+   Learn: DD on port 4
+   Table: {AA:1, BB:2, CC:3, DD:4}</pre>
+    </details>
+  </div>
+
+  <!-- E10: VLAN -->
+  <div class="ex-card">
+    <h4>Exercise 10 — VLAN trunking <span class="chap-tag t12">Ch12</span></h4>
+    <p>Two switches S1 and S2 are linked by a trunk port. PCs are in VLAN 10 (Sales) or VLAN 20 (Eng). Describe what happens when:<br>
+    (a) PC1 (VLAN 10, on S1) sends to PC2 (VLAN 10, on S2).<br>
+    (b) PC1 (VLAN 10) tries to ping PC3 (VLAN 20).</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre>(a) Same VLAN across switches:
+    PC1 → S1 access port (VLAN 10, untagged)
+    S1 places it on the trunk WITH 802.1Q tag VID=10
+    Frame on trunk: [Eth | TPID=0x8100, VID=10 | payload | FCS]
+    S2 receives, reads VID=10, removes tag,
+    forwards out access port that belongs to VLAN 10 → PC2
+    ✓ delivered (Layer 2 only)
+
+(b) Different VLANs:
+    PC1 ARPs for "PC3" — but they are in DIFFERENT VLANs,
+    which are different broadcast domains.
+    The ARP request stays inside VLAN 10 → never reaches PC3.
+    To communicate, traffic MUST be ROUTED at Layer 3:
+      router-on-a-stick (sub-interfaces per VLAN), or
+      L3 switch with SVI per VLAN.
+    Default gateway in PC1 = SVI of VLAN 10
+    Default gateway in PC3 = SVI of VLAN 20</pre>
+    </details>
+  </div>
+
+  <!-- E11: ARP -->
+  <div class="ex-card">
+    <h4>Exercise 11 — ARP cross-subnet flow <span class="chap-tag t11">Ch11</span></h4>
+    <p>Host A (192.168.1.10/24, MAC AA) wants to reach Host B (10.0.0.5/24, MAC BB) through Router R (LAN side 192.168.1.1, MAC RR; WAN side 10.0.0.1, MAC SS). List the SRC/DST IP and SRC/DST MAC at: (1) the LAN segment, (2) the WAN segment.</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre>A is in 192.168.1.0/24, B is in 10.0.0.0/24 — DIFFERENT subnets.
+A's route table sends non-local traffic to gateway 192.168.1.1.
+A ARPs for the GATEWAY (not B), gets RR.
+
+(1) LAN segment (A → R):
+    SRC IP  = 192.168.1.10  (A)
+    DST IP  = 10.0.0.5      (B — final destination!)
+    SRC MAC = AA            (A)
+    DST MAC = RR            (router's LAN MAC)
+
+R receives, decrements TTL, looks up 10.0.0.5 → forward out WAN.
+R ARPs in WAN for 10.0.0.5 → gets BB.
+
+(2) WAN segment (R → B):
+    SRC IP  = 192.168.1.10  (unchanged — IP is end-to-end)
+    DST IP  = 10.0.0.5      (unchanged)
+    SRC MAC = SS            (router's WAN MAC)
+    DST MAC = BB            (B)
+
+Key: IP stays fixed end-to-end; MAC is rewritten each hop.</pre>
+    </details>
+  </div>
+
+  <!-- E12: WFQ -->
+  <div class="ex-card">
+    <h4>Exercise 12 — Weighted Fair Queueing <span class="chap-tag t9">Ch9</span></h4>
+    <p>A 100 Mbps link serves three flows with weights 4, 3, 1. (a) What share does each receive when all are backlogged? (b) If flow 3 has no traffic, what do flows 1 and 2 get?</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre>(a) All backlogged:
+    Σw = 4 + 3 + 1 = 8
+    Flow 1 = 4/8 × 100 = 50 Mbps
+    Flow 2 = 3/8 × 100 = 37.5 Mbps
+    Flow 3 = 1/8 × 100 = 12.5 Mbps
+
+(b) Flow 3 idle → its share is redistributed by weight:
+    Σw = 4 + 3 = 7
+    Flow 1 = 4/7 × 100 ≈ 57.14 Mbps
+    Flow 2 = 3/7 × 100 ≈ 42.86 Mbps
+
+This "work-conserving" property is what makes WFQ better
+than fixed reservation: idle bandwidth is reused.</pre>
+    </details>
+  </div>
+
+  <!-- E13: WiFi -->
+  <div class="ex-card">
+    <h4>Exercise 13 — DIFS / SIFS timing <span class="chap-tag t13">Ch13</span></h4>
+    <p>In 802.11, why is SIFS shorter than DIFS, and what is the purpose of each?</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre>SIFS = Short Inter-Frame Space (smallest IFS)
+   Used between PARTS of a single transaction:
+     Data → SIFS → ACK
+     RTS  → SIFS → CTS → SIFS → Data → SIFS → ACK
+   Short so that nobody else can interrupt an ongoing exchange.
+
+DIFS = DCF Inter-Frame Space  (DIFS > SIFS)
+   Used by a NEW sender that wants to acquire the channel.
+   It must idle for DIFS, then run random backoff in contention window.
+
+Effect:
+  - Within an exchange (data/ACK pair) you only wait SIFS,
+    so you ALWAYS beat anyone else trying to start a new tx.
+  - This guarantees ACKs are sent before any new contender can talk.
+  - PIFS (between SIFS and DIFS) is used by the AP for PCF polling.
+
+Order: SIFS  <  PIFS  <  DIFS  <  EIFS</pre>
+    </details>
+  </div>
+
+  <!-- E14: Firewall ruleset -->
+  <div class="ex-card">
+    <h4>Exercise 14 — Firewall rule design <span class="chap-tag t13">Ch13</span></h4>
+    <p>Design a stateful whitelist ruleset for: (a) allow LAN hosts to browse HTTP/HTTPS, (b) allow inbound to a DMZ web server on TCP/443, (c) block everything else. Use ACL-style rules.</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre>Default policy : DROP all (whitelist model)
+Stateful inspection on (track CONN states).
+
+# Outbound web from LAN
+1) ALLOW from 192.168.0.0/24 to ANY  proto TCP  dport 80,443  state NEW,ESTABLISHED
+2) ALLOW from ANY to 192.168.0.0/24  proto TCP  sport 80,443  state ESTABLISHED
+
+# Inbound to DMZ web server
+3) ALLOW from ANY to 203.0.113.10  proto TCP  dport 443  state NEW,ESTABLISHED
+4) ALLOW from 203.0.113.10 to ANY  proto TCP  sport 443  state ESTABLISHED
+
+# DNS for everyone (LAN)
+5) ALLOW from 192.168.0.0/24 to ANY  proto UDP  dport 53   state NEW,ESTABLISHED
+6) ALLOW from ANY to 192.168.0.0/24  proto UDP  sport 53   state ESTABLISHED
+
+# ICMP echo from LAN only
+7) ALLOW from 192.168.0.0/24 to ANY  proto ICMP type echo-request  state NEW
+8) ALLOW from ANY to 192.168.0.0/24  proto ICMP type echo-reply    state ESTABLISHED
+
+# Implicit final rule (whitelist):
+9) DROP all   (logged)
+
+Notes:
+- Rules 2/4/6/8 can be replaced by ONE general rule
+  "ALLOW state ESTABLISHED,RELATED" — simpler & safer.
+- Block private IPs from arriving on the WAN side (anti-spoof).
+- Place WAN-facing services in DMZ, NEVER in the trusted zone.</pre>
+    </details>
+  </div>
+
+  <!-- E15: Day in life -->
+  <div class="ex-card">
+    <h4>Exercise 15 — A day in the life of a web request <span class="chap-tag t12">Ch12</span></h4>
+    <p>A laptop with no IP just connected to the LAN. You open <code>https://example.com</code>. List, in order, every protocol exchange from boot until the first HTTP byte arrives.</p>
+    <details>
+      <summary>Show solution</summary>
+      <pre>1)  DHCP DORA           (UDP 68→67 broadcast)
+        Discover → Offer → Request → Ack
+        Laptop now has IP, mask, gateway, DNS.
+
+2)  ARP for default gateway  (Layer 2 broadcast)
+        "Who has 192.168.1.1?"  → router replies with its MAC.
+
+3)  DNS query for example.com   (UDP 53, recursive)
+        Sent to DNS server learned via DHCP.
+        Reply: A 93.184.216.34.
+
+4)  ARP again (if DNS server is in same subnet — already cached
+    from step 2 if it was the gateway).
+
+5)  TCP three-way handshake to 93.184.216.34:443
+        SYN → SYN/ACK → ACK
+        Frames go: laptop → switch → router → ISP → ... → server.
+
+6)  TLS 1.3 handshake     (inside TCP)
+        ClientHello → ServerHello + Cert + Finished → Finished
+        Encrypted channel established.
+
+7)  HTTP/2 GET /            (inside TLS)
+        First HTTP byte arrives.
+
+Time budget (LAN ≈ 2 ms RTT, WAN ≈ 30 ms RTT):
+  DHCP   :  ~10 ms (one-time, on join)
+  ARP    :  ~2  ms
+  DNS    :  ~30 ms (cached → 0)
+  TCP    :  ~30 ms (1 RTT)
+  TLS 1.3:  ~30 ms (1 RTT)
+  HTTP   :  ~30 ms first byte
+
+→ Total cold start ≈ 130 ms; warm cache ≈ 60 ms.</pre>
+    </details>
+  </div>
+
+</section>
+
+
+<!-- ============================================================== -->
+<!-- CHEAT SHEET -->
+<!-- ============================================================== -->
+<section class="chapter" id="cheat">
+  <div class="chapter-banner" style="background:linear-gradient(90deg,#1e293b,#475569)"><span>📋 Final Cheat Sheet</span><span class="num">∑</span></div>
+
+  <h3>Formulas</h3>
+  <table>
+    <tr><th>Topic</th><th>Formula</th></tr>
+    <tr><td>Host bits</td><td>32 − prefix</td></tr>
+    <tr><td>Total IPs in subnet</td><td>2<sup>host bits</sup></td></tr>
+    <tr><td>Usable hosts</td><td>2<sup>host bits</sup> − 2</td></tr>
+    <tr><td>Block size</td><td>2<sup>host bits</sup> = total IPs</td></tr>
+    <tr><td>Network address</td><td>IP AND mask</td></tr>
+    <tr><td>Broadcast address</td><td>Network OR (NOT mask)</td></tr>
+    <tr><td>Buffer size (RFC 3439)</td><td>Buffer = RTT × C</td></tr>
+    <tr><td>Buffer size (modern)</td><td>Buffer = RTT × C / √N</td></tr>
+    <tr><td>WFQ share</td><td>w<sub>i</sub> / Σw<sub>j</sub></td></tr>
+    <tr><td>Bellman-Ford</td><td>D<sub>x</sub>(y) = min<sub>v</sub>{ c(x,v) + D<sub>v</sub>(y) }</td></tr>
+    <tr><td>BER</td><td>(bit errors) / (bits sent)</td></tr>
+    <tr><td>Backoff (m-th collision)</td><td>K ∈ {0, …, 2<sup>m</sup>−1}; wait K × 512 bit-times</td></tr>
+  </table>
+
+  <h3>Top 20 Exam Tips</h3>
+  <ol>
+    <li>Forwarding = data plane (ns); Routing = control plane (ms).</li>
+    <li>TTL prevents loops; ICMP Type 11 = TTL Expired (used by traceroute).</li>
+    <li>Subnet's 3 special addresses: network (host bits 0), broadcast (host bits 1), usable range.</li>
+    <li>VLSM: <strong>largest subnet first</strong>.</li>
+    <li>Router-router links use /30 (2 usable IPs).</li>
+    <li>Don't forget: every router-to-router link is its own subnet.</li>
+    <li>LPM: pick the longest matching prefix; /32 = exact host; /0 = default.</li>
+    <li>Linux router needs <code>sysctl -w net.ipv4.ip_forward=1</code>.</li>
+    <li>Static routes: only add for INDIRECT networks; directly connected are auto.</li>
+    <li>NAT translates (private IP, port) ↔ (public IP, port).</li>
+    <li>IPv6 has no header checksum and no router fragmentation.</li>
+    <li>ARP: same subnet = ARP for dest; different subnet = ARP for gateway.</li>
+    <li>IP is end-to-end; MAC is hop-by-hop.</li>
+    <li>CSMA/CD = Ethernet (detect); CSMA/CA = WiFi (avoid + ACK).</li>
+    <li>Switch self-learning: record source MAC + arrival port; flood unknown destinations.</li>
+    <li>VLAN 1 = default; 802.1Q tag is 4 bytes (TPID 0x8100 + TCI w/ 12-bit VLAN ID).</li>
+    <li>OSPF = Link State (Dijkstra); RIP = Distance Vector (max 15 hops); BGP = inter-AS policy-based.</li>
+    <li>BGP "hot potato": dump traffic to nearest gateway ASAP.</li>
+    <li>WPA2-AES is the current WiFi security standard; WEP is broken.</li>
+    <li>Firewall whitelisting = default DROP (safe); blacklisting = default ACCEPT.</li>
+  </ol>
+
+  <h3>Protocol Port Reference</h3>
+  <table>
+    <tr><th>Service</th><th>Port</th><th>Transport</th></tr>
+    <tr><td>HTTP</td><td>80</td><td>TCP</td></tr>
+    <tr><td>HTTPS</td><td>443</td><td>TCP</td></tr>
+    <tr><td>DNS</td><td>53</td><td>UDP (TCP for zone xfer)</td></tr>
+    <tr><td>DHCP server / client</td><td>67 / 68</td><td>UDP</td></tr>
+    <tr><td>SSH</td><td>22</td><td>TCP</td></tr>
+    <tr><td>Telnet</td><td>23</td><td>TCP</td></tr>
+    <tr><td>SMTP</td><td>25</td><td>TCP</td></tr>
+    <tr><td>SNMP</td><td>161 / 162</td><td>UDP</td></tr>
+    <tr><td>OpenFlow (SDN)</td><td>6653</td><td>TCP</td></tr>
+  </table>
+</section>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+</main>
+</div>
+
+<script>
+function toggleTheme(){
+  const cur = document.documentElement.dataset.theme;
+  document.documentElement.dataset.theme = cur === 'light' ? '' : 'light';
+}
+
+// Subnet calculator
+function ipToInt(ip){
+  return ip.split('.').reduce((a,b) => (a<<8) + parseInt(b), 0) >>> 0;
+}
+function intToIp(n){
+  return [(n>>>24)&255, (n>>>16)&255, (n>>>8)&255, n&255].join('.');
+}
+function computeSubnet(){
+  const ip = document.getElementById('calc-ip').value.trim();
+  const p  = parseInt(document.getElementById('calc-pfx').value);
+  const out = document.getElementById('calc-out');
+  out.classList.add('show');
+  try {
+    if(p<1||p>32) throw new Error('Prefix must be 1-32');
+    const ipN = ipToInt(ip);
+    const mask = p === 0 ? 0 : (0xFFFFFFFF << (32-p)) >>> 0;
+    const net = (ipN & mask) >>> 0;
+    const bcast = (net | (~mask >>> 0)) >>> 0;
+    const hostBits = 32 - p;
+    const total = Math.pow(2, hostBits);
+    const usable = hostBits >= 2 ? total - 2 : (hostBits === 1 ? 0 : 1);
+    out.textContent =
+`IP/CIDR     : ${ip}/${p}
+Subnet mask : ${intToIp(mask)}
+Block size  : ${total}
+Host bits   : ${hostBits}
+Usable hosts: ${usable}
+
+Network     : ${intToIp(net)}
+First host  : ${hostBits>=2 ? intToIp(net+1) : '(none)'}
+Last host   : ${hostBits>=2 ? intToIp(bcast-1) : '(none)'}
+Broadcast   : ${intToIp(bcast)}`;
+  } catch(e){ out.textContent = 'Error: ' + e.message; }
+}
+
+// VLSM planner
+function planVLSM(){
+  const out = document.getElementById('vlsm-out');
+  out.classList.add('show');
+  try {
+    const base = document.getElementById('vlsm-base').value.trim();
+    const [bip, bpfx] = base.split('/');
+    const baseN = ipToInt(bip);
+    const baseP = parseInt(bpfx);
+    const baseSize = Math.pow(2, 32-baseP);
+    const needs = document.getElementById('vlsm-needs').value.split(',')
+      .map(s => parseInt(s.trim())).filter(n => n>0);
+    const sorted = needs.map((n,i) => ({orig:i+1, need:n}))
+      .sort((a,b) => b.need - a.need);
+    let cursor = baseN;
+    const rows = [];
+    let totalUsed = 0;
+    for(const item of sorted){
+      // smallest prefix where 2^h - 2 >= need
+      let h = 0;
+      while((Math.pow(2,h) - 2) < item.need) h++;
+      if(h<2) h = 2;
+      const sz = Math.pow(2, h);
+      const pfx = 32 - h;
+      // align cursor to block size
+      cursor = Math.ceil(cursor/sz)*sz;
+      if(cursor + sz > baseN + baseSize) {
+        rows.push(`Subnet ${item.orig} (need ${item.need}): NOT ENOUGH SPACE`);
+        continue;
+      }
+      const net = cursor;
+      const bcast = cursor + sz - 1;
+      rows.push(
+        `Subnet ${item.orig} (need ${item.need.toString().padStart(4)} hosts) → /${pfx}  ` +
+        `${intToIp(net)}/${pfx}  ` +
+        `range ${intToIp(net+1)} – ${intToIp(bcast-1)}  bcast ${intToIp(bcast)}`
+      );
+      cursor += sz;
+      totalUsed += sz;
+    }
+    rows.push('');
+    rows.push(`Used: ${totalUsed} / ${baseSize} IPs (${(totalUsed/baseSize*100).toFixed(1)}%)`);
+    rows.push(`Free: ${baseSize - totalUsed} IPs`);
+    out.textContent = rows.join('\n');
+  } catch(e){ out.textContent = 'Error: ' + e.message; }
+}
+
+// CRC by XOR division
+function computeCRC(){
+  const out = document.getElementById('crc-out');
+  out.classList.add('show');
+  try {
+    const data = document.getElementById('crc-data').value.trim();
+    const gen  = document.getElementById('crc-gen').value.trim();
+    if(!/^[01]+$/.test(data) || !/^[01]+$/.test(gen)) throw new Error('Use binary digits only');
+    const r = gen.length - 1;
+    let work = data + '0'.repeat(r);
+    const lines = [`Append ${r} zeros: ${work}`, ''];
+    let arr = work.split('').map(Number);
+    const G = gen.split('').map(Number);
+    for(let i=0; i<=arr.length - gen.length; i++){
+      if(arr[i] === 1){
+        const before = arr.join('');
+        for(let j=0; j<gen.length; j++) arr[i+j] ^= G[j];
+        lines.push(`pos ${i.toString().padStart(2)}: XOR  ${before}`);
+        lines.push(`             with ${' '.repeat(i)}${gen}`);
+        lines.push(`             →    ${arr.join('')}`);
+      }
+    }
+    const remainder = arr.slice(-r).join('');
+    lines.push('');
+    lines.push(`CRC (remainder): ${remainder}`);
+    lines.push(`Transmit       : ${data} ${remainder}`);
+    out.textContent = lines.join('\n');
+  } catch(e){ out.textContent = 'Error: ' + e.message; }
+}
+
+// Back to top button & active TOC
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('backTop');
+  btn.classList.toggle('show', window.scrollY > 600);
+
+  const sections = document.querySelectorAll('section.chapter');
+  let active = null;
+  sections.forEach(s => {
+    const r = s.getBoundingClientRect();
+    if(r.top < 200) active = s.id;
+  });
+  document.querySelectorAll('.toc li').forEach(li => li.classList.remove('active'));
+  if(active){
+    const link = document.querySelector(`.toc a[href="#${active}"]`);
+    if(link) link.parentElement.classList.add('active');
+  }
+});
+
+// ===== Quiz interactivity =====
+const mcqState = {answered: 0, correct: 0, total: 0};
+
+function setupQuiz(){
+  const cards = document.querySelectorAll('.mcq');
+  mcqState.total = cards.length;
+  document.getElementById('score-total').textContent = mcqState.total;
+
+  cards.forEach(card => {
+    const correct = card.dataset.correct;
+    const radios = card.querySelectorAll('input[type=radio]');
+    radios.forEach(r => {
+      r.addEventListener('change', () => {
+        if (card.classList.contains('answered')) return;
+        card.classList.add('answered');
+        const labels = card.querySelectorAll('label');
+        labels.forEach(l => {
+          const v = l.querySelector('input').value;
+          if (v === correct) l.classList.add('correct');
+          else if (v === r.value) l.classList.add('wrong');
+        });
+        mcqState.answered++;
+        if (r.value === correct) mcqState.correct++;
+        updateScore();
+      });
+    });
+  });
+}
+
+function updateScore(){
+  document.getElementById('score-val').textContent = mcqState.correct;
+  const pct = mcqState.answered === 0 ? 0
+    : Math.round(mcqState.correct / mcqState.answered * 100);
+  document.getElementById('score-pct').textContent = pct + '%';
+  document.getElementById('progress-bar').style.width =
+    (mcqState.answered / mcqState.total * 100) + '%';
+}
+
+function revealAll(){
+  document.querySelectorAll('.mcq').forEach(card => {
+    if (card.classList.contains('answered')) return;
+    card.classList.add('answered');
+    const correct = card.dataset.correct;
+    card.querySelectorAll('label').forEach(l => {
+      const v = l.querySelector('input').value;
+      if (v === correct) l.classList.add('correct');
+    });
+  });
+}
+
+function resetQuiz(){
+  document.querySelectorAll('.mcq').forEach(card => {
+    card.classList.remove('answered');
+    card.querySelectorAll('label').forEach(l => l.classList.remove('correct','wrong'));
+    card.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+  });
+  mcqState.answered = 0;
+  mcqState.correct = 0;
+  updateScore();
+}
+
+setupQuiz();
+
+// Run defaults
+computeSubnet();
+planVLSM();
+computeCRC();
+</script>
+</body>
+</html>
