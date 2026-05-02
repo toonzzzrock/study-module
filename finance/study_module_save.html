@@ -1,0 +1,2119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BAS357 Final — Interactive Study Module</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root { --c-fsa:#2563eb; --c-bep:#059669; --c-sens:#d97706; --c-risk:#dc2626; --c-term:#7c3aed; --c-q:#0f766e; }
+  html { scroll-behavior:smooth; }
+  body { font-family: 'Charter','Iowan Old Style','Georgia',serif; }
+  h1,h2,h3,h4,.font-sans { font-family: 'Inter',ui-sans-serif,system-ui,sans-serif; }
+  .sec-fsa  { border-left:6px solid var(--c-fsa); }
+  .sec-bep  { border-left:6px solid var(--c-bep); }
+  .sec-sens { border-left:6px solid var(--c-sens); }
+  .sec-risk { border-left:6px solid var(--c-risk); }
+  .sec-term { border-left:6px solid var(--c-term); }
+  .sec-q    { border-left:6px solid var(--c-q); }
+  table.tbl { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  table.tbl th, table.tbl td { border:1px solid #d1d5db; padding:6px 10px; text-align:left; vertical-align:top; }
+  table.tbl thead th { background:#f3f4f6; font-weight:600; }
+  table.tbl tbody tr:nth-child(even){ background:#fafafa; }
+  details.ex { border:1px solid #d1d5db; border-radius:8px; padding:10px 14px; margin:10px 0; background:#fff; }
+  details.ex[open] { background:#fefce8; }
+  details.ex > summary { cursor:pointer; font-weight:600; color:#111827; list-style:none; }
+  details.ex > summary::after { content:"▸ Show solution"; float:right; color:#6b7280; font-weight:500; font-size:0.85rem; }
+  details.ex[open] > summary::after { content:"▾ Hide solution"; }
+  /* Practice question cards */
+  .qcard { border:1px solid #d1d5db; border-radius:10px; padding:14px 18px; margin:14px 0; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.04); }
+  .qhead { display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+  .qnum  { background:#0f766e; color:#fff; width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-family:Inter,sans-serif; flex-shrink:0; }
+  .qtag  { font-size:0.7rem; padding:2px 8px; border-radius:99px; background:#e0f2fe; color:#075985; font-weight:600; text-transform:uppercase; letter-spacing:0.03em; }
+  details.sol { margin-top:10px; border-top:1px dashed #d1d5db; padding-top:8px; }
+  details.sol > summary { cursor:pointer; font-weight:600; color:#0f766e; list-style:none; user-select:none; }
+  details.sol > summary::before { content:"🔒 "; }
+  details.sol[open] > summary::before { content:"🔓 "; }
+  details.sol > summary::after { content:" — click to reveal"; color:#6b7280; font-weight:500; font-size:0.82rem; }
+  details.sol[open] > summary::after { content:" — hide"; }
+  details.sol[open] { background:#ecfdf5; padding:10px 14px; border-radius:6px; }
+  .callout { border-radius:8px; padding:12px 16px; margin:10px 0; }
+  .callout-warn { background:#fef3c7; border-left:4px solid #f59e0b; }
+  .callout-tip  { background:#dbeafe; border-left:4px solid #3b82f6; }
+  .callout-trap { background:#fee2e2; border-left:4px solid #ef4444; }
+  .formula-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px 14px; margin:8px 0; }
+  nav.toc a { display:block; padding:4px 8px; border-radius:4px; color:#374151; font-size:0.9rem; }
+  nav.toc a:hover { background:#e5e7eb; color:#111827; }
+  nav.toc a.sub { padding-left:22px; font-size:0.84rem; color:#6b7280; }
+  .chart-wrap { position:relative; height:340px; margin:14px 0; background:#fff; padding:8px; border:1px solid #e5e7eb; border-radius:8px; }
+  .chart-wrap.tall { height:420px; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:3px; font-size:0.9em; }
+  .pill { display:inline-block; font-size:0.7rem; padding:2px 8px; border-radius:99px; font-weight:600; letter-spacing:0.03em; text-transform:uppercase; }
+  section.card { background:#fff; padding:20px 26px; border-radius:10px; box-shadow:0 1px 3px rgba(0,0,0,0.05); margin-bottom:24px; }
+  .kbd { background:#fff; border:1px solid #d1d5db; border-bottom-width:2px; border-radius:4px; padding:1px 6px; font-family:ui-monospace,monospace; font-size:0.82em; }
+  .qbar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .qbar button { font-family:Inter,sans-serif; font-size:.8rem; padding:6px 12px; border:1px solid #cbd5e1; border-radius:6px; background:#f1f5f9; cursor:pointer; }
+  .qbar button:hover { background:#e2e8f0; }
+  td.ans { color:#94a3b8; font-style:italic; text-align:center; background:#f8fafc; }
+  /* Given-data tables in question prompts */
+  table.given { width:auto; min-width:60%; max-width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:0.92rem; background:#f8fafc; }
+  table.given th, table.given td { border:1px solid #cbd5e1; padding:5px 12px; text-align:left; }
+  table.given th { background:#e0e7ff; color:#1e3a8a; font-family:Inter,sans-serif; font-weight:600; width:42%; }
+  table.given td { font-family: ui-monospace, monospace; }
+  /* "Find" lists */
+  ol.find { background:#fff7ed; border-left:4px solid #f59e0b; padding:8px 12px 8px 32px; border-radius:4px; margin:8px 0 12px; font-size:0.92rem; }
+  ol.find li { margin:2px 0; }
+  .qcard { display:block; }
+  .qcard .lbl { font-family:Inter,sans-serif; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; font-weight:700; color:#475569; margin-top:6px; }
+</style>
+</head>
+<body class="bg-slate-100 text-slate-900">
+
+<header class="bg-slate-900 text-white py-6 px-8 shadow">
+  <h1 class="text-3xl font-bold">BAS357 — Final Exam Study Module</h1>
+  <p class="text-slate-300 mt-1">Financial Statement Analysis · Break-Even &amp; Sensitivity · Risk Analysis</p>
+</header>
+
+<div class="flex max-w-[1400px] mx-auto">
+
+<aside class="hidden lg:block w-64 sticky top-0 h-screen overflow-y-auto p-4 border-r border-slate-200 bg-white">
+  <p class="font-sans text-xs uppercase tracking-wider text-slate-500 mb-2">Contents</p>
+  <nav class="toc">
+    <a href="#s1">1. Foundations</a>
+    <a href="#s2">2. FSA Tools</a>
+    <a class="sub" href="#s2-1">2.1 Horizontal</a>
+    <a class="sub" href="#s2-2">2.2 Trend</a>
+    <a class="sub" href="#s2-3">2.3 Vertical</a>
+    <a href="#s3">3. Financial Ratios</a>
+    <a class="sub" href="#s3-1">3.1 Liquidity</a>
+    <a class="sub" href="#s3-2">3.2 Activity</a>
+    <a class="sub" href="#s3-3">3.3 Profitability</a>
+    <a class="sub" href="#s3-4">3.4 Leverage</a>
+    <a class="sub" href="#s3-5">3.5 Market</a>
+    <a class="sub" href="#s3-6">3.6 DuPont</a>
+    <a class="sub" href="#s3-7">3.7 Master Table</a>
+    <a class="sub" href="#s3-walgreen">Walgreen worked</a>
+    <a href="#s4">4. Break-Even / CVP</a>
+    <a class="sub" href="#s4-cm">4.2 Contribution Margin</a>
+    <a class="sub" href="#s4-bep">4.3 BEP</a>
+    <a class="sub" href="#s4-target">4.4 Target Profit</a>
+    <a class="sub" href="#s4-mos">4.5 MoS</a>
+    <a class="sub" href="#s4-dol">4.7 DOL</a>
+    <a class="sub" href="#s4-multi">4.8 Multi-product</a>
+    <a class="sub" href="#s4-fresno">Fresno / Porter / Jackson</a>
+    <a href="#s5">5. Sensitivity Analysis</a>
+    <a href="#s6">6. Risk Analysis</a>
+    <a class="sub" href="#s6-ev">6.5 Expected Value</a>
+    <a class="sub" href="#s6-sd">6.6 Variance / σ</a>
+    <a class="sub" href="#s6-cv">6.7 CV</a>
+    <a class="sub" href="#s6-tree">6.10 Decision Trees</a>
+    <a href="#s7">7. Terminology</a>
+    <a class="sub" href="#s7-abbr">7.0 Abbreviations</a>
+    <a href="#sQ" class="font-semibold text-emerald-700">★ Practice Questions</a>
+    <a class="sub" href="#sQ-fsa">FSA / Ratios</a>
+    <a class="sub" href="#sQ-bep">BEP / CVP</a>
+    <a class="sub" href="#sQ-sens">Sensitivity</a>
+    <a class="sub" href="#sQ-risk">Risk</a>
+    <a href="#sM" class="font-semibold text-rose-700">📝 Mock Exam (3hr)</a>
+    <a class="sub" href="#sM-p1">P1 · FSA 15%</a>
+    <a class="sub" href="#sM-p2">P2 · BEP/Sens 10%</a>
+    <a class="sub" href="#sM-p3">P3 · Risk 10%</a>
+    <a href="#s8">8. Exam Tactics</a>
+    <a class="sub" href="#s8-formula">Formula Sheet</a>
+  </nav>
+</aside>
+
+<main class="flex-1 p-6 lg:p-10 max-w-5xl">
+
+<!-- ========= 1. Foundations ========= -->
+<section id="s1" class="card sec-fsa">
+  <span class="pill" style="background:#dbeafe;color:#1e40af">Section 1 · FSA</span>
+  <h2 class="text-2xl font-bold mt-2 mb-4">Foundations: What Are Financial Statements?</h2>
+
+  <table class="tbl my-3">
+    <thead><tr><th>Statement</th><th>What it shows</th><th>Key line items</th></tr></thead>
+    <tbody>
+      <tr><td><b>Income Statement</b></td><td>Revenue and expenses over a period</td><td>Sales, COGS, Gross Profit, OpEx, Net Income</td></tr>
+      <tr><td><b>Balance Sheet</b></td><td>Snapshot of assets, liabilities, equity at one date</td><td>Current/Non-Current Assets, Liabilities, Equity</td></tr>
+      <tr><td><b>Cash Flows</b></td><td>Where cash came from and went</td><td>Operating, Investing, Financing</td></tr>
+    </tbody>
+  </table>
+
+  <div class="formula-box"><b>Balance sheet equation (always true):</b>
+    $$\text{Assets} = \text{Liabilities} + \text{Stockholders' Equity}$$
+  </div>
+
+  <h3 class="font-sans font-semibold text-lg mt-4">Multiple-step Income Statement</h3>
+  <pre class="bg-slate-50 border p-3 rounded text-sm overflow-x-auto">Sales (Net)
+  − Cost of Goods Sold
+  = Gross Profit
+  − Operating Expenses (Selling, G&amp;A, Depreciation)
+  = Income from Operations (Operating Income / EBIT)
+  ± Other revenues/expenses
+  = Income Before Taxes
+  − Income Taxes
+  = Net Income</pre>
+
+  <ul class="list-disc ml-6 mt-3 text-sm">
+    <li><b>Classified</b>: items grouped Current vs. Non-Current.</li>
+    <li><b>Comparative</b>: two+ years side-by-side — needed for trends.</li>
+    <li><b>Consolidated</b>: parent + subsidiary as one entity.</li>
+  </ul>
+</section>
+
+<!-- ========= 2. FSA Tools ========= -->
+<section id="s2" class="card sec-fsa">
+  <span class="pill" style="background:#dbeafe;color:#1e40af">Section 2 · FSA</span>
+  <h2 class="text-2xl font-bold mt-2 mb-4">Financial Statement Analysis — Tools</h2>
+
+  <h3 id="s2-1" class="font-sans font-semibold text-lg">2.1 Horizontal Analysis (Dollar &amp; % Change)</h3>
+  <div class="formula-box">
+    $$\text{Dollar Change} = \text{Analysis} - \text{Base}$$
+    $$\text{\% Change} = \dfrac{\text{Dollar Change}}{\text{Base}} \times 100\%$$
+  </div>
+  <div class="callout callout-warn"><b>Gotcha:</b> if Base = 0, % change is <i>undefined</i>. Write N/A.</div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Worked Example — Wiley Company (Exercise 1)</p>
+    <p class="text-sm mb-2">Compute Dollar Change and % Change for each item.</p>
+    <table class="tbl">
+      <thead><tr><th>Item</th><th>2025</th><th>2024</th><th>$ Change</th><th>% Change</th></tr></thead>
+      <tbody>
+        <tr><td>Accounts Receivable</td><td>$126,000</td><td>$160,000</td><td class="ans">?</td><td class="ans">?</td></tr>
+        <tr><td>Marketable Securities</td><td>$0</td><td>$250,000</td><td class="ans">?</td><td class="ans">?</td></tr>
+        <tr><td>Retained Earnings</td><td>$80,000</td><td>$50,000</td><td class="ans">?</td><td class="ans">?</td></tr>
+        <tr><td>Notes Receivable</td><td>$120,000</td><td>$140,000</td><td class="ans">?</td><td class="ans">?</td></tr>
+        <tr><td>Notes Payable</td><td>$890,000</td><td>$800,000</td><td class="ans">?</td><td class="ans">?</td></tr>
+        <tr><td>Cash</td><td>$84,000</td><td>$80,000</td><td class="ans">?</td><td class="ans">?</td></tr>
+        <tr><td>Sales</td><td>$970,000</td><td>$910,000</td><td class="ans">?</td><td class="ans">?</td></tr>
+      </tbody>
+    </table>
+    <details class="sol"><summary>Show solution</summary>
+      <table class="tbl mt-2">
+        <thead><tr><th>Item</th><th>2025</th><th>2024</th><th>$ Change</th><th>% Change</th></tr></thead>
+        <tbody>
+          <tr><td>Accounts Receivable</td><td>$126,000</td><td>$160,000</td><td>−$34,000</td><td>−21%</td></tr>
+          <tr><td>Marketable Securities</td><td>$0</td><td>$250,000</td><td>−$250,000</td><td>−100%</td></tr>
+          <tr><td>Retained Earnings</td><td>$80,000</td><td>$50,000</td><td>+$30,000</td><td>+60%</td></tr>
+          <tr><td>Notes Receivable</td><td>$120,000</td><td>$140,000</td><td>−$20,000</td><td>−14%</td></tr>
+          <tr><td>Notes Payable</td><td>$890,000</td><td>$800,000</td><td>+$90,000</td><td>+11%</td></tr>
+          <tr><td>Cash</td><td>$84,000</td><td>$80,000</td><td>+$4,000</td><td>+5%</td></tr>
+          <tr><td>Sales</td><td>$970,000</td><td>$910,000</td><td>+$60,000</td><td>+7%</td></tr>
+        </tbody>
+      </table>
+      <p class="mt-2 text-sm"><b>AR step-by-step:</b> $126{,}000 - 160{,}000 = -34{,}000$; then $-34{,}000 / 160{,}000 = -21\%$.</p>
+    </details>
+  </div>
+
+  <h3 id="s2-2" class="font-sans font-semibold text-lg mt-6">2.2 Trend Percentages</h3>
+  <div class="formula-box">$$\text{Trend \%} = \dfrac{\text{Analysis Period}}{\text{Base Period}} \times 100\%$$</div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Worked Example — Lopez Plumbing (base year = 2021)</p>
+    <p class="text-sm mb-2">Compute Trend % for each year (Base 2021 = 100%).</p>
+    <table class="tbl">
+      <thead><tr><th>Item</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr></thead>
+      <tbody>
+        <tr><td>Sales ($000)</td><td>50,000</td><td>59,000</td><td>61,500</td><td>74,000</td><td>81,400</td></tr>
+        <tr><td>Sales Trend %</td><td>100%</td><td class="ans">?</td><td class="ans">?</td><td class="ans">?</td><td class="ans">?</td></tr>
+        <tr><td>COGS ($000)</td><td>30,000</td><td>37,000</td><td>40,500</td><td>48,000</td><td>58,500</td></tr>
+        <tr><td>COGS Trend %</td><td>100%</td><td class="ans">?</td><td class="ans">?</td><td class="ans">?</td><td class="ans">?</td></tr>
+      </tbody>
+    </table>
+    <details class="sol"><summary>Show solution</summary>
+      <table class="tbl mt-2">
+        <thead><tr><th>Item</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr></thead>
+        <tbody>
+          <tr><td>Sales Trend %</td><td>100%</td><td>118%</td><td>123%</td><td>148%</td><td>163%</td></tr>
+          <tr><td>COGS Trend %</td><td>100%</td><td>123%</td><td>135%</td><td>160%</td><td>195%</td></tr>
+        </tbody>
+      </table>
+      <p class="text-sm mt-2">Sales grew 63%, COGS grew 95% — costs outpacing revenue is <b>unfavorable</b>.</p>
+      <div class="chart-wrap"><canvas id="chartTrend"></canvas></div>
+    </details>
+  </div>
+
+  <h3 id="s2-3" class="font-sans font-semibold text-lg mt-6">2.3 Vertical Analysis (Common-Size)</h3>
+  <div class="formula-box">$$\text{Component \%} = \dfrac{\text{Item}}{\text{Base}} \times 100\%$$
+    Base = Total Assets (BS) or Net Sales (IS).
+  </div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Worked Example — Price Company</p>
+    <p class="text-sm mb-2">Compute each line as a % of Sales (common-size income statement).</p>
+    <table class="tbl">
+      <thead><tr><th>Item</th><th>2025 $</th><th>2025 %</th><th>2024 $</th><th>2024 %</th></tr></thead>
+      <tbody>
+        <tr><td>Sales</td><td>$500,000</td><td>100%</td><td>$400,000</td><td>100%</td></tr>
+        <tr><td>COGS</td><td>$330,000</td><td class="ans">?</td><td>$268,000</td><td class="ans">?</td></tr>
+        <tr><td>Gross Profit</td><td>$170,000</td><td class="ans">?</td><td>$132,000</td><td class="ans">?</td></tr>
+        <tr><td>Operating Expenses</td><td>$125,000</td><td class="ans">?</td><td>$116,000</td><td class="ans">?</td></tr>
+        <tr><td>Net Income</td><td>$45,000</td><td class="ans">?</td><td>$16,000</td><td class="ans">?</td></tr>
+      </tbody>
+    </table>
+    <details class="sol"><summary>Show solution</summary>
+      <table class="tbl mt-2">
+        <thead><tr><th>Item</th><th>2025 %</th><th>2024 %</th></tr></thead>
+        <tbody>
+          <tr><td>COGS</td><td>66%</td><td>67%</td></tr>
+          <tr><td>Gross Profit</td><td>34%</td><td>33%</td></tr>
+          <tr><td>Operating Expenses</td><td>25%</td><td>29%</td></tr>
+          <tr><td>Net Income</td><td>9%</td><td>4%</td></tr>
+        </tbody>
+      </table>
+      <p class="text-sm mt-2">All shifts are <b>favorable</b>: COGS share fell, OpEx share fell, NI margin jumped 4% → 9%.</p>
+      <div class="chart-wrap"><canvas id="chartVertical"></canvas></div>
+    </details>
+  </div>
+</section>
+
+<!-- ========= 3. Ratios ========= -->
+<section id="s3" class="card sec-fsa">
+  <span class="pill" style="background:#dbeafe;color:#1e40af">Section 3 · FSA</span>
+  <h2 class="text-2xl font-bold mt-2 mb-4">Financial Ratios — Full Reference</h2>
+
+  <h3 id="s3-1" class="font-sans font-semibold text-lg">3.1 Liquidity</h3>
+  <table class="tbl">
+    <thead><tr><th>Ratio</th><th>Formula</th><th>Babson example</th></tr></thead>
+    <tbody>
+      <tr><td>Working Capital</td><td>$\text{CA} - \text{CL}$</td><td>$65{,}000-42{,}000=\mathbf{\$23{,}000}$</td></tr>
+      <tr><td>Current Ratio</td><td>$\text{CA} \div \text{CL}$</td><td>$65{,}000/42{,}000=\mathbf{1.55:1}$</td></tr>
+      <tr><td>Quick Ratio</td><td>$(\text{Cash}+\text{Mkt Sec}+\text{AR}) \div \text{CL}$</td><td>$50{,}000/42{,}000=\mathbf{1.19:1}$</td></tr>
+    </tbody>
+  </table>
+  <div class="callout callout-warn"><b>Quick Assets</b> = Cash + Marketable Securities + AR. Inventory & prepaid are <b>NOT</b> quick.</div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Exercise 4 — Roy's Toys</p>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Cash &amp; ST Investments</th><td>$47.3M</td></tr>
+        <tr><th>Receivables</th><td>$159.7M</td></tr>
+        <tr><th>Inventory</th><td>$72.3M</td></tr>
+        <tr><th>Prepaid Expenses</th><td>$32.0M</td></tr>
+        <tr><th>Current Liabilities</th><td>$130.1M</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>(a1) Quick Assets</li>
+      <li>(a2) Total Current Assets</li>
+      <li>(b1) Quick Ratio</li>
+      <li>(b2) Current Ratio</li>
+      <li>(b3) Working Capital</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>(a1) Quick Assets = $47.3 + 159.7 = \mathbf{\$207.0M}$</li>
+        <li>(a2) Total Current Assets = $207.0 + 72.3 + 32.0 = \mathbf{\$311.3M}$</li>
+        <li>(b1) Quick Ratio = $207.0/130.1 = \mathbf{1.6:1}$</li>
+        <li>(b2) Current Ratio = $311.3/130.1 = \mathbf{2.4:1}$</li>
+        <li>(b3) Working Capital = $311.3 - 130.1 = \mathbf{\$181.2M}$</li>
+      </ul>
+    </details>
+  </div>
+
+  <h3 id="s3-2" class="font-sans font-semibold text-lg mt-6">3.2 Activity / Efficiency</h3>
+  <table class="tbl">
+    <thead><tr><th>Ratio</th><th>Formula</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>AR Turnover</td><td>$\text{Net Sales} \div \text{Avg AR}$</td><td>$500{,}000/18{,}500=\mathbf{27.03\times}$</td></tr>
+      <tr><td>Inventory Turnover</td><td>$\text{COGS} \div \text{Avg Inventory}$</td><td>$140{,}000/11{,}000=\mathbf{12.73\times}$</td></tr>
+      <tr><td>Days to Collect</td><td>$365 \div \text{AR Turnover}$</td><td>—</td></tr>
+      <tr><td>Days to Sell</td><td>$365 \div \text{Inventory Turnover}$</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <div class="callout callout-trap"><b>Trap:</b> Net Sales for AR Turnover; <b>COGS</b> for Inventory Turnover.</div>
+
+  <h3 id="s3-3" class="font-sans font-semibold text-lg mt-6">3.3 Profitability</h3>
+  <table class="tbl">
+    <thead><tr><th>Ratio</th><th>Formula</th><th>Measures</th></tr></thead>
+    <tbody>
+      <tr><td>Gross Profit Rate</td><td>Gross Profit ÷ Net Sales</td><td>% kept after product cost</td></tr>
+      <tr><td>Net Profit Margin</td><td>NI ÷ Net Sales</td><td>% kept after all costs</td></tr>
+      <tr><td>EPS</td><td>NI ÷ Avg Shares</td><td>Profit per share</td></tr>
+      <tr><td>P/E</td><td>Market Price ÷ EPS</td><td>Market premium</td></tr>
+      <tr><td>ROA</td><td>NI ÷ Avg Total Assets</td><td>Asset profitability</td></tr>
+      <tr><td>ROE</td><td>NI ÷ Avg Equity</td><td>Owner profitability</td></tr>
+      <tr><td>Dividend Yield</td><td>Div/Share ÷ Mkt Price</td><td>Cash yield</td></tr>
+    </tbody>
+  </table>
+  <div class="callout callout-trap"><b>Trap:</b> ROA &amp; ROE use <b>average</b> assets/equity = (beginning + ending)/2.</div>
+
+  <h3 id="s3-4" class="font-sans font-semibold text-lg mt-6">3.4 Leverage / Solvency</h3>
+  <table class="tbl">
+    <thead><tr><th>Ratio</th><th>Formula</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>Debt Ratio</td><td>Total Liab ÷ Total Assets</td><td>$112{,}000/346{,}390=\mathbf{32.33\%}$</td></tr>
+      <tr><td>Times Interest Earned</td><td>EBIT ÷ Interest Expense</td><td>$84{,}000/7{,}300=\mathbf{11.5\times}$</td></tr>
+      <tr><td>Equity Multiplier</td><td>Total Assets ÷ Total Equity</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s3-5" class="font-sans font-semibold text-lg mt-6">3.5 Market</h3>
+  <table class="tbl">
+    <thead><tr><th>Ratio</th><th>Formula</th></tr></thead>
+    <tbody>
+      <tr><td>EPS</td><td>NI / Avg Shares</td></tr>
+      <tr><td>P/E</td><td>Market Price / EPS</td></tr>
+      <tr><td>Dividend Yield</td><td>Div/Share / Market Price</td></tr>
+      <tr><td>Book Value/Share</td><td>Total Equity / Shares Outstanding</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s3-6" class="font-sans font-semibold text-lg mt-6">3.6 DuPont Analysis</h3>
+  <div class="formula-box">
+    $$\text{ROE} = \underbrace{\dfrac{\text{NI}}{\text{Sales}}}_{\text{Margin}} \times \underbrace{\dfrac{\text{Sales}}{\text{Avg Assets}}}_{\text{Turnover}} \times \underbrace{\dfrac{\text{Avg Assets}}{\text{Avg Equity}}}_{\text{Leverage}}$$
+  </div>
+  <p class="text-sm">Quick check: <code>Margin × Turnover = ROA</code>; <code>ROA × EM = ROE</code>.</p>
+
+  <h3 id="s3-7" class="font-sans font-semibold text-lg mt-6">3.7 Master Ratio Summary</h3>
+  <input id="ratioFilter" placeholder="Filter ratios… (try 'turn' or 'liquid')" class="border rounded px-3 py-2 w-full mt-2 mb-2 text-sm" />
+  <table class="tbl" id="ratioTable">
+    <thead><tr><th>Category</th><th>Ratio</th><th>Formula</th></tr></thead>
+    <tbody>
+      <tr><td>Liquidity</td><td>Working Capital</td><td>CA − CL</td></tr>
+      <tr><td>Liquidity</td><td>Current Ratio</td><td>CA ÷ CL</td></tr>
+      <tr><td>Liquidity</td><td>Quick Ratio</td><td>(Cash + Mkt Sec + AR) ÷ CL</td></tr>
+      <tr><td>Activity</td><td>AR Turnover</td><td>Net Sales ÷ Avg. AR</td></tr>
+      <tr><td>Activity</td><td>Inventory Turnover</td><td>COGS ÷ Avg. Inventory</td></tr>
+      <tr><td>Activity</td><td>Asset Turnover</td><td>Sales ÷ Avg. Total Assets</td></tr>
+      <tr><td>Profitability</td><td>Gross Profit Rate</td><td>Gross Profit ÷ Sales</td></tr>
+      <tr><td>Profitability</td><td>Net Profit Margin</td><td>Net Income ÷ Sales</td></tr>
+      <tr><td>Profitability</td><td>ROA</td><td>NI ÷ Avg. Total Assets</td></tr>
+      <tr><td>Profitability</td><td>ROE</td><td>NI ÷ Avg. Equity</td></tr>
+      <tr><td>Profitability</td><td>EPS</td><td>NI ÷ Avg. Shares</td></tr>
+      <tr><td>Market</td><td>P/E</td><td>Market Price ÷ EPS</td></tr>
+      <tr><td>Market</td><td>Dividend Yield</td><td>Div/Share ÷ Market Price</td></tr>
+      <tr><td>Leverage</td><td>Debt Ratio</td><td>Total Liabilities ÷ Total Assets</td></tr>
+      <tr><td>Leverage</td><td>Times Interest Earned</td><td>EBIT ÷ Interest Expense</td></tr>
+      <tr><td>Leverage</td><td>Equity Multiplier</td><td>Total Assets ÷ Total Equity</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s3-walgreen" class="font-sans font-semibold text-lg mt-6">Exercise 5 — Walgreen (Full Solution)</h3>
+  <div class="qcard">
+    <p class="font-semibold mb-2">Exercise 5 — Walgreen</p>
+    <p class="lbl">Given (figures in $M)</p>
+    <table class="given">
+      <thead><tr><th>Item</th><th>2025</th><th>2024</th></tr></thead>
+      <tbody>
+        <tr><th>Quick Assets</th><td>3,464</td><td>4,053</td></tr>
+        <tr><th>Current Assets</th><td>10,760</td><td>12,322</td></tr>
+        <tr><th>Current Liabilities</th><td>8,722</td><td>8,083</td></tr>
+        <tr><th>Net Sales</th><td>71,633</td><td>72,184</td></tr>
+        <tr><th>Gross Profit</th><td>20,342</td><td>20,492</td></tr>
+        <tr><th>Net Income</th><td>2,127</td><td>2,714</td></tr>
+        <tr><th>Total Assets</th><td>33,462</td><td>27,454</td></tr>
+        <tr><th>Stockholders' Equity</th><td>18,236</td><td>14,847</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>(a) Working Capital, Current Ratio, Quick Ratio for each year</li>
+      <li>(b) Comment on liquidity</li>
+      <li>(c) % change in Net Sales and Net Income</li>
+      <li>(d) Gross Profit Rate, Net Income %, ROA, ROE for each year</li>
+      <li>(e) Comment on profitability</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <h4 class="font-sans font-semibold mt-3">a. Liquidity</h4>
+      <table class="tbl">
+        <thead><tr><th></th><th>2025</th><th>2024</th></tr></thead>
+        <tbody>
+          <tr><td>Working Capital</td><td>$2,038M</td><td>$4,239M</td></tr>
+          <tr><td>Current Ratio</td><td>1.23</td><td>1.52</td></tr>
+          <tr><td>Quick Ratio</td><td>0.40</td><td>0.50</td></tr>
+        </tbody>
+      </table>
+      <p class="text-sm mt-2"><b>b.</b> Liquidity deteriorated. WC fell $2.2B; both ratios dropped meaningfully.</p>
+      <h4 class="font-sans font-semibold mt-3">c. % Change</h4>
+      <ul class="list-disc ml-6 text-sm">
+        <li>Net Sales: $(71{,}633-72{,}184)/72{,}184 = \mathbf{-0.8\%}$</li>
+        <li>Net Income: $(2{,}127-2{,}714)/2{,}714 = \mathbf{-21.6\%}$</li>
+      </ul>
+      <h4 class="font-sans font-semibold mt-3">d. Profitability</h4>
+      <table class="tbl">
+        <thead><tr><th></th><th>2025</th><th>2024</th></tr></thead>
+        <tbody>
+          <tr><td>Gross Profit Rate</td><td>28.4%</td><td>28.4%</td></tr>
+          <tr><td>Net Income %</td><td>3.0%</td><td>3.8%</td></tr>
+          <tr><td>ROA</td><td>6.4%</td><td>9.9%</td></tr>
+          <tr><td>ROE</td><td>11.7%</td><td>18.3%</td></tr>
+        </tbody>
+      </table>
+      <p class="text-sm mt-2"><b>e.</b> Gross margin steady, but NI crashed 21.6% on 0.8% sales decline → non-COGS expenses surged. All profitability metrics declined.</p>
+      <div class="chart-wrap"><canvas id="chartWalgreen"></canvas></div>
+    </details>
+  </div>
+</section>
+
+<!-- ========= 4. CVP / BEP ========= -->
+<section id="s4" class="card sec-bep">
+  <span class="pill" style="background:#d1fae5;color:#065f46">Section 4 · BEP/CVP</span>
+  <h2 class="text-2xl font-bold mt-2 mb-4">Break-Even Point &amp; CVP Analysis</h2>
+
+  <table class="tbl">
+    <thead><tr><th>Cost type</th><th>Per unit</th><th>Total</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><td>Variable</td><td>Constant</td><td>Changes with volume</td><td>Materials, direct labor, commissions</td></tr>
+      <tr><td>Fixed</td><td>Decreases as volume rises</td><td>Constant</td><td>Rent, salary, insurance, depreciation</td></tr>
+      <tr><td>Mixed</td><td colspan="2">Has both fixed and variable components</td><td>Electricity (base + usage)</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s4-cm" class="font-sans font-semibold text-lg mt-6">4.2 Contribution Margin</h3>
+  <div class="formula-box">
+    $$\text{UCM} = \text{Selling Price} - \text{Variable Cost per Unit}$$
+    $$\text{CMR} = \dfrac{\text{UCM}}{\text{Selling Price}}$$
+  </div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Worked Example — Speedo Bikes</p>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Volume</th><td>500 bikes</td></tr>
+        <tr><th>Selling price</th><td>$500/bike</td></tr>
+        <tr><th>Variable cost</th><td>$300/bike</td></tr>
+        <tr><th>Fixed costs</th><td>$80,000</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>UCM (unit contribution margin)</li>
+      <li>CMR (contribution margin ratio)</li>
+      <li>Total CM and Operating Income</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <table class="tbl mt-2">
+        <thead><tr><th></th><th>Total</th><th>Per Unit</th><th>%</th></tr></thead>
+        <tbody>
+          <tr><td>Sales (500 bikes)</td><td>$250,000</td><td>$500</td><td>100%</td></tr>
+          <tr><td>Variable Costs</td><td>$150,000</td><td>$300</td><td>60%</td></tr>
+          <tr><td>Contribution Margin</td><td>$100,000</td><td>$200</td><td>40%</td></tr>
+          <tr><td>Fixed Costs</td><td>$80,000</td><td></td><td></td></tr>
+          <tr><td><b>Operating Income</b></td><td><b>$20,000</b></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="text-sm mt-2">UCM = $500-300 = \mathbf{\$200}$; CMR = $200/500 = \mathbf{40\%}$.</p>
+    </details>
+  </div>
+
+  <h3 id="s4-bep" class="font-sans font-semibold text-lg mt-6">4.3 Break-Even Point</h3>
+  <div class="formula-box">
+    $$\text{BEP (units)} = \dfrac{\text{FC}}{\text{UCM}} \qquad \text{BEP (\$)} = \dfrac{\text{FC}}{\text{CMR}}$$
+  </div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Worked Example — ABC Co.</p>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Selling price</th><td>$5.00 / unit</td></tr>
+        <tr><th>Variable cost</th><td>$3.00 / unit</td></tr>
+        <tr><th>Fixed costs</th><td>$200,000</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>UCM and CMR</li>
+      <li>BEP in units</li>
+      <li>BEP in dollars (and verify)</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>UCM = $5.00 − $3.00 = <b>$2.00</b>; CMR = $2.00 / $5.00 = <b>40%</b></li>
+        <li>BEP units = $200{,}000 / $2.00 = <b>100,000 units</b></li>
+        <li>BEP $ = $200{,}000 / 0.40 = <b>$500,000</b></li>
+        <li>Verify: 100,000 × $5.00 = $500,000 ✓</li>
+      </ul>
+      <div class="chart-wrap tall"><canvas id="chartBEP"></canvas></div>
+    </details>
+  </div>
+
+  <h3 id="s4-target" class="font-sans font-semibold text-lg mt-6">4.4 Target Profit</h3>
+  <div class="formula-box">$$\text{Units} = \dfrac{\text{FC}+\text{Target OI}}{\text{UCM}} \qquad \text{Sales\$} = \dfrac{\text{FC}+\text{Target OI}}{\text{CMR}}$$</div>
+
+  <h3 id="s4-mos" class="font-sans font-semibold text-lg mt-6">4.5 Margin of Safety</h3>
+  <div class="formula-box">$$\text{MoS\$} = \text{Actual Sales} - \text{BEP Sales}, \quad \text{OI} = \text{MoS\$} \times \text{CMR}$$</div>
+
+  <h3 id="s4-dol" class="font-sans font-semibold text-lg mt-6">4.7 Degree of Operating Leverage</h3>
+  <div class="formula-box">$$\text{DOL} = \dfrac{\text{CM}}{\text{OI}}$$ %ΔOI = %ΔSales × DOL</div>
+  <p class="text-sm">Speedo: 100k/20k = <b>5</b>. 10% sales bump ⇒ 50% OI bump.</p>
+
+  <h3 id="s4-multi" class="font-sans font-semibold text-lg mt-6">4.8 Multi-Product CVP</h3>
+  <div class="qcard">
+    <p class="font-semibold mb-2">Worked Example — Speedo Bikes + Carts</p>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <thead><tr><th>Product</th><th>Sales</th><th>Variable Costs</th></tr></thead>
+      <tbody>
+        <tr><th>Bikes</th><td>$250,000</td><td>$150,000</td></tr>
+        <tr><th>Carts</th><td>$300,000</td><td>$135,000</td></tr>
+        <tr><th>Total Fixed Costs</th><td colspan="2">$170,000</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Weighted-average (overall) CMR</li>
+      <li>Company-wide BEP in dollars</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <table class="tbl mt-2">
+        <thead><tr><th></th><th>Bikes</th><th>Carts</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td>Sales</td><td>$250k (100%)</td><td>$300k (100%)</td><td>$550k (100%)</td></tr>
+          <tr><td>Variable Costs</td><td>$150k (60%)</td><td>$135k (45%)</td><td>$285k (52%)</td></tr>
+          <tr><td>Contribution Margin</td><td>$100k (40%)</td><td>$165k (55%)</td><td>$265k (48%)</td></tr>
+          <tr><td>Fixed Costs</td><td colspan="2"></td><td>$170k</td></tr>
+          <tr><td>Operating Income</td><td colspan="2"></td><td>$95k</td></tr>
+        </tbody>
+      </table>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>Overall CMR = $265,000 / $550,000 = <b>48%</b></li>
+        <li>BEP = $170,000 / 0.48 = <b>$354,167</b></li>
+      </ul>
+      <p class="text-sm mt-2"><b>Trap:</b> Multi-product BEP is in <b>dollars</b>, not units (different products have different prices).</p>
+    </details>
+  </div>
+
+  <h3 id="s4-fresno" class="font-sans font-semibold text-lg mt-6">Course Exercises (4.9–4.11)</h3>
+  <div class="qcard">
+    <p class="font-semibold mb-2">Exercise — Fresno Processing Company</p>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Capacity</th><td>20,000 tons/year</td></tr>
+        <tr><th>Selling price</th><td>$200 / ton</td></tr>
+        <tr><th>VC — Cottonseed</th><td>$80 / ton</td></tr>
+        <tr><th>VC — Processing</th><td>$26 / ton</td></tr>
+        <tr><th>VC — Marketing</th><td>$44 / ton</td></tr>
+        <tr><th>Total Variable Cost</th><td>$150 / ton</td></tr>
+        <tr><th>FC — Processing</th><td>$340,000</td></tr>
+        <tr><th>FC — Administration</th><td>$300,000</td></tr>
+        <tr><th>Total Fixed Cost</th><td>$640,000 / year</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>UCM and CMR</li>
+      <li>BEP in dollars and tons</li>
+      <li>Sales (in $ and tons) required for target operating income of $240,000</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2"><b>(1) Contribution Margin:</b></p>
+      <ul class="list-disc ml-6 text-sm">
+        <li>UCM = $200 − $150 = <b>$50/ton</b></li>
+        <li>CMR = $50 / $200 = <b>25%</b></li>
+      </ul>
+      <p class="text-sm mt-2"><b>(2) Break-Even:</b></p>
+      <ul class="list-disc ml-6 text-sm">
+        <li>BEP $ = $640,000 / 0.25 = <b>$2,560,000</b></li>
+        <li>BEP tons = $640,000 / $50 = <b>12,800 tons</b></li>
+      </ul>
+      <p class="text-sm mt-2"><b>(3) Target $240,000 profit:</b></p>
+      <ul class="list-disc ml-6 text-sm">
+        <li>Required CM = $640,000 + $240,000 = $880,000</li>
+        <li>Sales $ = $880,000 / 0.25 = <b>$3,520,000</b></li>
+        <li>Tons = $3,520,000 / $200 = <b>17,600 tons</b></li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Exercise — Porter Corporation</p>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Fixed costs</th><td>$800,000</td></tr>
+        <tr><th>Variable cost</th><td>$45 / unit</td></tr>
+        <tr><th>Contribution Margin Ratio</th><td>25%</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>(a) Selling price per unit and UCM</li>
+      <li>(b) Units required for target operating income of $400,000</li>
+      <li>(c) Dollar sales for the same $400,000 target</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2"><b>(a) Selling price:</b></p>
+      <ul class="list-disc ml-6 text-sm">
+        <li>Variable cost ratio = 100% − 25% = 75%</li>
+        <li>$45 = 75% × P → P = $45 / 0.75 = <b>$60</b></li>
+        <li>UCM = $60 × 25% = <b>$15</b></li>
+      </ul>
+      <p class="text-sm mt-2"><b>(b) Units for $400k OI:</b> ($800,000 + $400,000) / $15 = <b>80,000 units</b></p>
+      <p class="text-sm mt-2"><b>(c) Dollar sales:</b> ($800,000 + $400,000) / 0.25 = <b>$4,800,000</b></p>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Exercise — Jackson Company</p>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Break-even revenue</th><td>$24,000</td></tr>
+        <tr><th>Variable cost ratio</th><td>$0.60 per $1 of sales</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>(a) CMR (Contribution Margin Ratio)</li>
+      <li>(b) Total Fixed Costs</li>
+      <li>(c) Sales required for target operating income of $36,000</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2"><b>(a) CMR:</b> 1 − 0.60 = <b>40%</b></p>
+      <p class="text-sm mt-2"><b>(b) Fixed Costs:</b> at BEP, Revenue × CMR = FC → $24,000 × 0.40 = <b>$9,600</b></p>
+      <p class="text-sm mt-2"><b>(c) Sales for $36k target:</b> ($9,600 + $36,000) / 0.40 = $45,600 / 0.40 = <b>$114,000</b></p>
+    </details>
+  </div>
+</section>
+
+<!-- ========= 5. Sensitivity ========= -->
+<section id="s5" class="card sec-sens">
+  <span class="pill" style="background:#fed7aa;color:#9a3412">Section 5 · Sensitivity</span>
+  <h2 class="text-2xl font-bold mt-2 mb-4">Sensitivity Analysis</h2>
+  <p>Change <b>one</b> driver, recompute, compare to base case. <i>Always rebuild the income statement.</i></p>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Worked Example — Speedo Three Scenarios</p>
+    <p class="lbl">Base case</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Volume</th><td>500 bikes</td></tr>
+        <tr><th>Selling price</th><td>$500/bike</td></tr>
+        <tr><th>Variable cost</th><td>$300/bike</td></tr>
+        <tr><th>Fixed costs</th><td>$80,000</td></tr>
+        <tr><th>Operating Income</th><td>$20,000</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Scenarios to evaluate</p>
+    <table class="given">
+      <thead><tr><th>Scenario</th><th>Change(s)</th></tr></thead>
+      <tbody>
+        <tr><th>A</th><td>Spend $12,000 on advertising → volume +10%</td></tr>
+        <tr><th>B</th><td>A's changes + cut price by 10% → volume +25% (vs base)</td></tr>
+        <tr><th>C</th><td>B's changes + replace $50,000 fixed salary with $25/bike commission → volume +50% (vs base)</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Recompute Operating Income for each scenario</li>
+      <li>Accept or reject each (compare with base $20,000)</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <table class="tbl mt-2">
+        <thead><tr><th>Scenario</th><th>Volume</th><th>Price</th><th>VC/u</th><th>FC</th><th>OI</th><th>Decision</th></tr></thead>
+        <tbody>
+          <tr><td>Base</td><td>500</td><td>$500</td><td>$300</td><td>$80,000</td><td>$20,000</td><td>—</td></tr>
+          <tr><td>A</td><td>550</td><td>$500</td><td>$300</td><td>$92,000</td><td>$18,000</td><td class="text-red-600">No (−$2k)</td></tr>
+          <tr><td>B</td><td>625</td><td>$450</td><td>$300</td><td>$92,000</td><td>$1,750</td><td class="text-red-600">No</td></tr>
+          <tr><td>C</td><td>750</td><td>$450</td><td>$325</td><td>$42,000</td><td>$51,750</td><td class="text-emerald-600">Yes ✓</td></tr>
+        </tbody>
+      </table>
+      <p class="text-sm mt-2"><b>Scenario A:</b> Rev = 550×500 = $275,000; VC = 550×300 = $165,000; CM = $110,000; FC = $80k+$12k = $92,000; OI = <b>$18,000</b> (−$2,000).</p>
+      <p class="text-sm mt-2"><b>Scenario B:</b> Rev = 625×450 = $281,250; VC = 625×300 = $187,500; CM = $93,750; FC = $92,000; OI = <b>$1,750</b>.</p>
+      <p class="text-sm mt-2"><b>Scenario C:</b> Rev = 750×450 = $337,500; VC = 750×325 = $243,750; CM = $93,750; FC = $92k − $50k = $42,000; OI = <b>$51,750</b>.</p>
+      <p class="text-sm mt-2"><b>Insight:</b> A and B alone hurt profit; only the bundled C package wins because it shifts a fixed salary into variable commission, which dramatically lowers FC.</p>
+      <div class="chart-wrap"><canvas id="chartSens"></canvas></div>
+    </details>
+  </div>
+</section>
+
+<!-- ========= 6. Risk ========= -->
+<section id="s6" class="card sec-risk">
+  <span class="pill" style="background:#fecaca;color:#7f1d1d">Section 6 · Risk</span>
+  <h2 class="text-2xl font-bold mt-2 mb-4">Risk Analysis</h2>
+
+  <p><b>Risk</b> = variability of possible outcomes (downside <i>and</i> upside).</p>
+
+  <h3 class="font-sans font-semibold text-lg mt-4">6.2 Types</h3>
+  <table class="tbl">
+    <thead><tr><th>Type</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Cost-Benefit</td><td>Compare benefits vs. all costs</td></tr>
+      <tr><td>Risk-Benefit</td><td>Rank benefits by likelihood &amp; impact</td></tr>
+      <tr><td>Needs Risk</td><td>Identify gaps to address</td></tr>
+      <tr><td>Business Impact</td><td>Day-by-day operational impact</td></tr>
+      <tr><td>Root Cause</td><td>Find <i>why</i> a recurring event happens</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="font-sans font-semibold text-lg mt-4">6.3 Quantitative vs. Qualitative</h3>
+  <table class="tbl">
+    <thead><tr><th></th><th>Quantitative</th><th>Qualitative</th></tr></thead>
+    <tbody>
+      <tr><td>Approach</td><td>Numerical (P, $)</td><td>Descriptive</td></tr>
+      <tr><td>Tools</td><td>Simulation, decision trees</td><td>SWOT, cause-effect</td></tr>
+      <tr><td>Output</td><td>Outcome distribution</td><td>Ranked risks</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="font-sans font-semibold text-lg mt-4">6.4 Six Steps</h3>
+  <ol class="list-decimal ml-6 text-sm">
+    <li>Identify Risks</li><li>Identify Uncertainty</li>
+    <li>Estimate Impact — <b>Risk Value = P × Cost</b></li>
+    <li>Build Models</li><li>Analyze Results</li><li>Implement Solutions</li>
+  </ol>
+
+  <h3 id="s6-ev" class="font-sans font-semibold text-lg mt-6">6.5 Expected Value</h3>
+  <div class="formula-box">$$\text{EV} = \sum_i P_i \cdot \text{Outcome}_i$$</div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Worked Example — Three-Scenario Project</p>
+    <p class="text-sm mb-2">A project has three possible annual returns. Compute the Expected Value.</p>
+    <table class="tbl">
+      <thead><tr><th>Scenario</th><th>Probability</th><th>Return</th><th>P × Return</th></tr></thead>
+      <tbody>
+        <tr><td>Boom</td><td>0.30</td><td>$120,000</td><td class="ans">?</td></tr>
+        <tr><td>Normal</td><td>0.50</td><td>$80,000</td><td class="ans">?</td></tr>
+        <tr><td>Bust</td><td>0.20</td><td>−$10,000</td><td class="ans">?</td></tr>
+        <tr><td colspan="3"><b>Expected Value</b></td><td class="ans">?</td></tr>
+      </tbody>
+    </table>
+    <details class="sol"><summary>Show solution</summary>
+      <table class="tbl mt-2">
+        <thead><tr><th>Scenario</th><th>Probability</th><th>Return</th><th>P × Return</th></tr></thead>
+        <tbody>
+          <tr><td>Boom</td><td>0.30</td><td>$120,000</td><td>$36,000</td></tr>
+          <tr><td>Normal</td><td>0.50</td><td>$80,000</td><td>$40,000</td></tr>
+          <tr><td>Bust</td><td>0.20</td><td>−$10,000</td><td>−$2,000</td></tr>
+          <tr><td colspan="3"><b>Expected Value</b></td><td><b>$74,000</b></td></tr>
+        </tbody>
+      </table>
+      <p class="text-sm mt-2">EV = 0.30(120,000) + 0.50(80,000) + 0.20(−10,000) = 36,000 + 40,000 − 2,000 = <b>$74,000</b>.</p>
+      <div class="chart-wrap"><canvas id="chartEV"></canvas></div>
+    </details>
+  </div>
+
+  <h3 id="s6-sd" class="font-sans font-semibold text-lg mt-6">6.6 Variance &amp; σ</h3>
+  <div class="formula-box">$$\sigma^2 = \sum_i P_i (\text{Outcome}_i-\text{EV})^2 \qquad \sigma = \sqrt{\sigma^2}$$</div>
+  <div class="qcard">
+    <p class="font-semibold mb-2">Worked Example — Variance &amp; σ for the three-scenario project</p>
+    <p class="text-sm mb-2">Using EV = $74,000 from the previous example, compute Variance and Standard Deviation.</p>
+    <table class="tbl">
+      <thead><tr><th>Scenario</th><th>P</th><th>Outcome</th><th>(Out − EV)</th><th>(Out − EV)²</th><th>P × (Out − EV)²</th></tr></thead>
+      <tbody>
+        <tr><td>Best</td><td>0.30</td><td>$120,000</td><td class="ans">?</td><td class="ans">?</td><td class="ans">?</td></tr>
+        <tr><td>Normal</td><td>0.50</td><td>$80,000</td><td class="ans">?</td><td class="ans">?</td><td class="ans">?</td></tr>
+        <tr><td>Worst</td><td>0.20</td><td>−$10,000</td><td class="ans">?</td><td class="ans">?</td><td class="ans">?</td></tr>
+        <tr><td colspan="5"><b>Variance (σ²)</b></td><td class="ans">?</td></tr>
+      </tbody>
+    </table>
+    <details class="sol"><summary>Show solution</summary>
+      <table class="tbl mt-2">
+        <thead><tr><th>Scenario</th><th>P</th><th>Outcome</th><th>(Out − EV)</th><th>(Out − EV)²</th><th>P × (Out − EV)²</th></tr></thead>
+        <tbody>
+          <tr><td>Best</td><td>0.30</td><td>$120,000</td><td>+$46,000</td><td>2,116,000,000</td><td>634,800,000</td></tr>
+          <tr><td>Normal</td><td>0.50</td><td>$80,000</td><td>+$6,000</td><td>36,000,000</td><td>18,000,000</td></tr>
+          <tr><td>Worst</td><td>0.20</td><td>−$10,000</td><td>−$84,000</td><td>7,056,000,000</td><td>1,411,200,000</td></tr>
+          <tr><td colspan="5"><b>Variance (σ²)</b></td><td><b>2,064,000,000</b></td></tr>
+        </tbody>
+      </table>
+      <p class="text-sm mt-2">$\sigma = \sqrt{2{,}064{,}000{,}000} \approx \mathbf{\$45{,}432}$. Outcomes deviate, on average, ~$45,432 from the EV of $74,000.</p>
+    </details>
+  </div>
+
+  <h3 id="s6-cv" class="font-sans font-semibold text-lg mt-6">6.7 CV</h3>
+  <div class="formula-box">$$\text{CV} = \dfrac{\sigma}{\text{EV}}$$ Lower CV = better risk-adjusted.</div>
+  <div class="qcard">
+    <p class="font-semibold mb-2">Worked Example — Project A vs Project B</p>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <thead><tr><th>Project</th><th>Expected Value (EV)</th><th>Standard Deviation (σ)</th></tr></thead>
+      <tbody>
+        <tr><th>A</th><td>$74,000</td><td>$45,432</td></tr>
+        <tr><th>B</th><td>$10,000</td><td>$8,000</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Coefficient of Variation (CV) for each project</li>
+      <li>Which is the better risk-adjusted option?</li>
+    </ol>
+    <table class="tbl">
+      <thead><tr><th>Project</th><th>EV</th><th>σ</th><th>CV</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>$74,000</td><td>$45,432</td><td class="ans">?</td></tr>
+        <tr><td>B</td><td>$10,000</td><td>$8,000</td><td class="ans">?</td></tr>
+      </tbody>
+    </table>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>CV(A) = $45,432 / $74,000 = <b>0.61</b></li>
+        <li>CV(B) = $8,000 / $10,000 = <b>0.80</b></li>
+      </ul>
+      <p class="text-sm mt-2">A has lower CV → <b>better risk-adjusted return</b> despite higher absolute σ.</p>
+      <div class="chart-wrap"><canvas id="chartCV"></canvas></div>
+    </details>
+  </div>
+
+  <h3 id="s6-tree" class="font-sans font-semibold text-lg mt-6">6.10 Decision Trees</h3>
+  <div class="qcard">
+    <p class="font-semibold mb-2">Worked Example — Decision Tree (Product A vs Product B)</p>
+    <p class="text-sm mb-2">A company can launch one product. Compute EV for each branch and choose.</p>
+    <table class="tbl">
+      <thead><tr><th>Product</th><th>State</th><th>P</th><th>Profit</th><th>P × Profit</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="2"><b>A</b></td><td>High demand</td><td>0.60</td><td>$500,000</td><td class="ans">?</td></tr>
+        <tr><td>Low demand</td><td>0.40</td><td>$100,000</td><td class="ans">?</td></tr>
+        <tr><td colspan="4"><b>EV(A)</b></td><td class="ans">?</td></tr>
+        <tr><td rowspan="2"><b>B</b></td><td>High demand</td><td>0.40</td><td>$700,000</td><td class="ans">?</td></tr>
+        <tr><td>Low demand</td><td>0.60</td><td>$50,000</td><td class="ans">?</td></tr>
+        <tr><td colspan="4"><b>EV(B)</b></td><td class="ans">?</td></tr>
+      </tbody>
+    </table>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>EV(A) = 0.60(500,000) + 0.40(100,000) = 300,000 + 40,000 = <b>$340,000</b></li>
+        <li>EV(B) = 0.40(700,000) + 0.60(50,000) = 280,000 + 30,000 = <b>$310,000</b></li>
+      </ul>
+      <p class="text-sm mt-2"><b>Decision:</b> Launch <b>Product A</b> (EV $340,000 &gt; $310,000).</p>
+      <div class="chart-wrap"><canvas id="chartTree"></canvas></div>
+    </details>
+  </div>
+
+  <h3 class="font-sans font-semibold text-lg mt-6">6.13 Mitigation</h3>
+  <p class="text-sm"><b>Accept · Avoid · Reduce · Transfer</b> (insurance/hedging) <b>· Share</b> (JV).</p>
+</section>
+
+<!-- ========= 7. Terminology ========= -->
+<section id="s7" class="card sec-term">
+  <span class="pill" style="background:#ede9fe;color:#5b21b6">Section 7 · Terminology</span>
+  <h2 class="text-2xl font-bold mt-2 mb-4">Terminology / Synonym Cheat Sheet</h2>
+
+  <h3 id="s7-abbr" class="font-sans font-semibold text-lg mt-2 mb-2">7.0 Abbreviations Master Table</h3>
+  <p class="text-sm text-slate-600 mb-2">Every abbreviation used in this module — full term first, abbreviation in parentheses. <b>Skim this once before reading other sections.</b></p>
+  <table class="tbl text-sm">
+    <thead><tr><th>Abbr</th><th>Full Term</th><th>Quick Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><b>FSA</b></td><td>Financial Statement Analysis</td><td>Reading I/S + B/S + CF together</td></tr>
+      <tr><td><b>I/S</b></td><td>Income Statement</td><td>Revenue − expenses over a period</td></tr>
+      <tr><td><b>B/S</b></td><td>Balance Sheet</td><td>Snapshot of assets, liabilities, equity</td></tr>
+      <tr><td><b>CF</b></td><td>Statement of Cash Flows</td><td>Cash in/out (Op, Inv, Fin)</td></tr>
+      <tr><td><b>CA</b></td><td>Current Assets</td><td>Cash + AR + Inv + Prepaid (≤ 1 yr)</td></tr>
+      <tr><td><b>CL</b></td><td>Current Liabilities</td><td>Debts due within 1 year</td></tr>
+      <tr><td><b>WC</b></td><td>Working Capital</td><td>CA − CL</td></tr>
+      <tr><td><b>AR</b></td><td>Accounts Receivable</td><td>Money customers owe us</td></tr>
+      <tr><td><b>AP</b></td><td>Accounts Payable</td><td>Money we owe suppliers</td></tr>
+      <tr><td><b>Inv</b></td><td>Inventory</td><td>Goods on hand</td></tr>
+      <tr><td><b>MktSec</b></td><td>Marketable Securities</td><td>Short-term investments easily converted to cash</td></tr>
+      <tr><td><b>PP&amp;E</b></td><td>Property, Plant &amp; Equipment</td><td>Long-term physical assets</td></tr>
+      <tr><td><b>COGS</b></td><td>Cost of Goods Sold</td><td>Direct cost of products sold</td></tr>
+      <tr><td><b>OpEx</b></td><td>Operating Expenses</td><td>SG&amp;A + other operating costs</td></tr>
+      <tr><td><b>SG&amp;A</b></td><td>Selling, General &amp; Administrative</td><td>Non-production overhead</td></tr>
+      <tr><td><b>GP</b></td><td>Gross Profit</td><td>Sales − COGS</td></tr>
+      <tr><td><b>GPR</b></td><td>Gross Profit Rate</td><td>GP ÷ Sales</td></tr>
+      <tr><td><b>OI</b></td><td>Operating Income</td><td>GP − OpEx (= EBIT)</td></tr>
+      <tr><td><b>EBIT</b></td><td>Earnings Before Interest &amp; Tax</td><td>Same as OI</td></tr>
+      <tr><td><b>NI</b></td><td>Net Income</td><td>Bottom-line profit after tax</td></tr>
+      <tr><td><b>NPM</b></td><td>Net Profit Margin</td><td>NI ÷ Sales</td></tr>
+      <tr><td><b>EPS</b></td><td>Earnings Per Share</td><td>NI ÷ Avg Shares</td></tr>
+      <tr><td><b>P/E</b></td><td>Price-to-Earnings Ratio</td><td>Market Price ÷ EPS</td></tr>
+      <tr><td><b>ROA</b></td><td>Return on Assets</td><td>NI ÷ Avg Total Assets</td></tr>
+      <tr><td><b>ROE</b></td><td>Return on Equity</td><td>NI ÷ Avg Equity</td></tr>
+      <tr><td><b>ROI</b></td><td>Return on Investment</td><td>Sometimes used as ROA</td></tr>
+      <tr><td><b>TIE</b></td><td>Times Interest Earned</td><td>EBIT ÷ Interest Expense</td></tr>
+      <tr><td><b>D/E</b></td><td>Debt-to-Equity Ratio</td><td>Total Liab ÷ Total Equity</td></tr>
+      <tr><td><b>FC</b></td><td>Fixed Costs</td><td>Don't change with volume</td></tr>
+      <tr><td><b>VC</b></td><td>Variable Costs</td><td>Change with each unit</td></tr>
+      <tr><td><b>CM</b></td><td>Contribution Margin</td><td>Sales − VC (covers FC + profit)</td></tr>
+      <tr><td><b>UCM</b></td><td>Unit Contribution Margin</td><td>Price − VC/unit</td></tr>
+      <tr><td><b>CMR</b></td><td>Contribution Margin Ratio</td><td>UCM ÷ Price (= P/V ratio)</td></tr>
+      <tr><td><b>P/V</b></td><td>Profit-Volume Ratio</td><td>Same as CMR</td></tr>
+      <tr><td><b>CVP</b></td><td>Cost-Volume-Profit Analysis</td><td>How costs &amp; profit change with volume</td></tr>
+      <tr><td><b>BEP</b></td><td>Break-Even Point</td><td>Volume where OI = 0</td></tr>
+      <tr><td><b>MoS</b></td><td>Margin of Safety</td><td>Actual Sales − BEP Sales</td></tr>
+      <tr><td><b>DOL</b></td><td>Degree of Operating Leverage</td><td>Total CM ÷ OI</td></tr>
+      <tr><td><b>EV</b></td><td>Expected Value</td><td>Σ(Probability × Outcome)</td></tr>
+      <tr><td><b>σ</b></td><td>Standard Deviation (sigma)</td><td>√Variance — absolute risk</td></tr>
+      <tr><td><b>Var</b></td><td>Variance</td><td>Σ[P × (Outcome − EV)²]</td></tr>
+      <tr><td><b>CV</b></td><td>Coefficient of Variation</td><td>σ ÷ EV — risk per unit return</td></tr>
+      <tr><td><b>P</b></td><td>Probability</td><td>0 ≤ P ≤ 1; ΣP = 1</td></tr>
+      <tr><td><b>NRV</b></td><td>Net Realizable Value</td><td>Selling price − costs to sell</td></tr>
+      <tr><td><b>SE</b></td><td>Stockholders' / Shareholders' Equity</td><td>Assets − Liabilities</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="font-sans font-semibold text-lg mt-6 mb-2">Synonym Cheat Sheet</h3>
+  <input id="termFilter" placeholder="Search terms…" class="border rounded px-3 py-2 w-full text-sm mb-3" />
+  <table class="tbl" id="termTable">
+    <thead><tr><th>Term</th><th>Synonyms</th></tr></thead>
+    <tbody>
+      <tr><td>Sales / Revenue</td><td>Net sales, Turnover, Top line</td></tr>
+      <tr><td>Cost of Goods Sold</td><td>Cost of sales</td></tr>
+      <tr><td>Gross Profit</td><td>Gross margin</td></tr>
+      <tr><td>Operating Income</td><td>EBIT, Income from operations</td></tr>
+      <tr><td>Net Income</td><td>Net profit, Net earnings, Bottom line</td></tr>
+      <tr><td>Contribution Margin</td><td>Marginal income, CM</td></tr>
+      <tr><td>CMR</td><td>P/V ratio, Contribution ratio</td></tr>
+      <tr><td>Break-Even Point</td><td>BEP, zero-profit point</td></tr>
+      <tr><td>Fixed Costs</td><td>Period costs, Overhead, FC</td></tr>
+      <tr><td>Variable Costs</td><td>Direct costs, VC</td></tr>
+      <tr><td>Activity Ratios</td><td>Efficiency, Turnover ratios</td></tr>
+      <tr><td>Leverage Ratios</td><td>Solvency, Debt, Gearing</td></tr>
+      <tr><td>Liquidity Ratios</td><td>Short-term solvency</td></tr>
+      <tr><td>AR Turnover</td><td>Debtor turnover</td></tr>
+      <tr><td>Inventory Turnover</td><td>Stock turnover</td></tr>
+      <tr><td>Times Interest Earned</td><td>Interest coverage ratio</td></tr>
+      <tr><td>ROA</td><td>ROI (sometimes)</td></tr>
+      <tr><td>Stockholders' Equity</td><td>Shareholders'/Owners' equity, Net assets, Book value</td></tr>
+      <tr><td>Standard Deviation</td><td>σ, sigma, spread</td></tr>
+      <tr><td>Coefficient of Variation</td><td>CV, risk per unit return</td></tr>
+      <tr><td>Expected Value</td><td>EV, weighted average, mean</td></tr>
+      <tr><td>Sunk Cost</td><td>Already spent — NOT in future decisions</td></tr>
+      <tr><td>Common-Size</td><td>Component %, Vertical analysis</td></tr>
+      <tr><td>Horizontal Analysis</td><td>Dollar/% change analysis</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ========= ★ PRACTICE QUESTIONS ========= -->
+<section id="sQ" class="card sec-q">
+  <span class="pill" style="background:#ccfbf1;color:#115e59">★ Practice Questions</span>
+  <h2 class="text-2xl font-bold mt-2 mb-2">Practice Questions</h2>
+  <p class="text-slate-600 text-sm mb-3">Solutions are <b>hidden by default</b>. Try each question with paper first, then click "🔒 Show solution" to check your work.</p>
+  <div class="qbar">
+    <button onclick="document.querySelectorAll('details.sol').forEach(d=>d.open=true)">▾ Reveal all solutions</button>
+    <button onclick="document.querySelectorAll('details.sol').forEach(d=>d.open=false)">▸ Hide all solutions</button>
+  </div>
+
+  <h3 id="sQ-fsa" class="font-sans font-semibold text-lg mt-4">A. Financial Statement Analysis &amp; Ratios</h3>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">1</span><span class="qtag">Horizontal</span></div>
+    <p>A company's Notes Payable was <b>$800,000</b> in 2024 and <b>$890,000</b> in 2025. Compute the dollar change and percentage change. Is this favorable or unfavorable?</p>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>$\Delta\$ = 890{,}000 - 800{,}000 = \mathbf{+\$90{,}000}$</li>
+        <li>$\%\Delta = 90{,}000/800{,}000 = \mathbf{+11.25\%}$</li>
+        <li><b>Unfavorable</b> — debt is rising (more financial obligation).</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">2</span><span class="qtag">Trend</span></div>
+    <p>Sales were $50,000 in 2021 (base) and $74,000 in 2024. COGS were $30,000 in 2021 and $48,000 in 2024. Compute trend % for each, and comment.</p>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>Sales 2024 trend = $74{,}000/50{,}000 = \mathbf{148\%}$</li>
+        <li>COGS 2024 trend = $48{,}000/30{,}000 = \mathbf{160\%}$</li>
+        <li>COGS rising faster than sales (60% vs 48%) ⇒ <b>unfavorable</b>; gross margin compressing.</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">3</span><span class="qtag">Vertical</span></div>
+    <p>If Sales = $500,000 and COGS = $330,000, what is COGS as a component %?</p>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2">Component % = $330{,}000/500{,}000 \times 100\% = \mathbf{66\%}$.</p>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">4</span><span class="qtag">Liquidity</span></div>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Cash</th><td>$40,000</td></tr>
+        <tr><th>Marketable Securities</th><td>$10,000</td></tr>
+        <tr><th>Accounts Receivable</th><td>$50,000</td></tr>
+        <tr><th>Inventory</th><td>$30,000</td></tr>
+        <tr><th>Prepaid Expenses</th><td>$5,000</td></tr>
+        <tr><th>Current Liabilities</th><td>$80,000</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>(a) Current Ratio</li>
+      <li>(b) Quick Ratio</li>
+      <li>(c) Working Capital</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>CA = 40+10+50+30+5 = $135k</li>
+        <li>(a) Current Ratio = $135/80 = \mathbf{1.69:1}$</li>
+        <li>Quick Assets = 40+10+50 = $100k (exclude inventory &amp; prepaid)</li>
+        <li>(b) Quick Ratio = $100/80 = \mathbf{1.25:1}$</li>
+        <li>(c) WC = $135-80 = \mathbf{\$55{,}000}$</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">5</span><span class="qtag">Activity</span></div>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Net Sales</th><td>$600,000</td></tr>
+        <tr><th>Beginning AR</th><td>$40,000</td></tr>
+        <tr><th>Ending AR</th><td>$60,000</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>AR Turnover</li>
+      <li>Days to Collect</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>Avg AR = (40+60)/2 = $50k</li>
+        <li>AR Turnover = $600/50 = \mathbf{12\times}$</li>
+        <li>Days to Collect = 365/12 ≈ <b>30.4 days</b></li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">6</span><span class="qtag">Activity · Trap</span></div>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <tbody>
+        <tr><th>COGS</th><td>$480,000</td></tr>
+        <tr><th>Beginning Inventory</th><td>$50,000</td></tr>
+        <tr><th>Ending Inventory</th><td>$70,000</td></tr>
+      </tbody>
+    </table>
+    <p class="text-sm mb-2">A student computes Inventory Turnover as $480 ÷ 70 = <b>6.86×</b>.</p>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Why is the student's answer wrong?</li>
+      <li>What is the correct Inventory Turnover?</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2">Wrong because they used <b>ending</b> inventory, not <b>average</b>.<br>
+      Avg Inv = (50+70)/2 = 60. Correct turnover = $480/60 = \mathbf{8\times}$.</p>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">7</span><span class="qtag">Profitability</span></div>
+    <p class="lbl">Given (figures in $M)</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Net Income</th><td>$2,127</td></tr>
+        <tr><th>Net Sales</th><td>$71,633</td></tr>
+        <tr><th>Beginning Total Assets</th><td>$27,454</td></tr>
+        <tr><th>Ending Total Assets</th><td>$33,462</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Net Profit Margin</li>
+      <li>ROA (use year-end Total Assets as the simplification)</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>NPM = 2,127/71,633 = \mathbf{3.0\%}$</li>
+        <li>ROA (year-end) = 2,127/33,462 = \mathbf{6.4\%}$</li>
+        <li>(If using average: ROA = 2,127/30,458 = 7.0%)</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">8</span><span class="qtag">Leverage</span></div>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <tbody>
+        <tr><th>EBIT</th><td>$84,000</td></tr>
+        <tr><th>Interest Expense</th><td>$7,300</td></tr>
+        <tr><th>Total Liabilities</th><td>$112,000</td></tr>
+        <tr><th>Total Assets</th><td>$346,390</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Times Interest Earned</li>
+      <li>Debt Ratio</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>TIE = 84,000/7,300 = \mathbf{11.5\times}$</li>
+        <li>Debt Ratio = 112,000/346,390 = \mathbf{32.33\%}$</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">9</span><span class="qtag">DuPont</span></div>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Sales</th><td>$1,000,000</td></tr>
+        <tr><th>Net Income</th><td>$80,000</td></tr>
+        <tr><th>Average Total Assets</th><td>$500,000</td></tr>
+        <tr><th>Average Equity</th><td>$250,000</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Use DuPont decomposition (Margin × Turnover × Equity Multiplier) to compute ROE</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>Margin = 80/1,000 = 8%</li>
+        <li>Asset Turnover = 1,000/500 = 2.0</li>
+        <li>Equity Multiplier = 500/250 = 2.0</li>
+        <li>ROE = 8% × 2 × 2 = \mathbf{32\%}$ (check: 80/250 = 32% ✓)</li>
+      </ul>
+    </details>
+  </div>
+
+  <h3 id="sQ-bep" class="font-sans font-semibold text-lg mt-6">B. Break-Even &amp; CVP</h3>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">10</span><span class="qtag">Contribution Margin</span></div>
+    <p>Selling price $80, variable cost per unit $48. Compute UCM and CMR.</p>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2">UCM = $80-48 = \mathbf{\$32}$. CMR = $32/80 = \mathbf{40\%}$.</p>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">11</span><span class="qtag">BEP</span></div>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Fixed costs</th><td>$300,000</td></tr>
+        <tr><th>Selling price</th><td>$50 / unit</td></tr>
+        <tr><th>Variable cost</th><td>$30 / unit</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>BEP in units</li>
+      <li>BEP in dollars (and verify against units × price)</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>UCM = $20; CMR = 40%</li>
+        <li>BEP units = $300{,}000/20 = \mathbf{15{,}000}$ units</li>
+        <li>BEP $ = $300{,}000/0.40 = \mathbf{\$750{,}000}$ ✓ (15{,}000 \times \$50)</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">12</span><span class="qtag">Target Profit</span></div>
+    <p>Same data as Q11. How many units (and dollar sales) to earn target operating income of $100,000?</p>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>Units = $(300{,}000+100{,}000)/20 = \mathbf{20{,}000}$</li>
+        <li>$ = $400{,}000/0.40 = \mathbf{\$1{,}000{,}000}$</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">13</span><span class="qtag">After-tax · Trap</span></div>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Fixed costs</th><td>$200,000</td></tr>
+        <tr><th>UCM</th><td>$25 / unit</td></tr>
+        <tr><th>Target Net Income (after tax)</th><td>$60,000</td></tr>
+        <tr><th>Tax rate</th><td>25%</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Units required to hit the target after-tax NI</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>Required OI = $60k/(1-0.25) = $80,000$</li>
+        <li>Units = $(200{,}000+80{,}000)/25 = \mathbf{11{,}200}$</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">14</span><span class="qtag">Margin of Safety</span></div>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Actual Sales</th><td>$250,000</td></tr>
+        <tr><th>BEP Sales</th><td>$180,000</td></tr>
+        <tr><th>CMR</th><td>35%</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Margin of Safety in dollars</li>
+      <li>Margin of Safety in %</li>
+      <li>Operating Income</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>MoS$ = 250-180 = \mathbf{\$70{,}000}$</li>
+        <li>MoS% = 70/250 = \mathbf{28\%}$</li>
+        <li>OI = 70,000 × 0.35 = \mathbf{\$24{,}500}$</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">15</span><span class="qtag">DOL</span></div>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Sales</th><td>$400,000</td></tr>
+        <tr><th>Variable Costs</th><td>$240,000</td></tr>
+        <tr><th>Fixed Costs</th><td>$100,000</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Contribution Margin</li>
+      <li>Operating Income</li>
+      <li>Degree of Operating Leverage (DOL)</li>
+      <li>If sales rise 8%, what is the % change in Operating Income?</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>CM = 400-240 = $160k</li>
+        <li>OI = 160-100 = $60k</li>
+        <li>DOL = 160/60 = \mathbf{2.67}$</li>
+        <li>%ΔOI = 8% × 2.67 = \mathbf{21.3\%}$</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">16</span><span class="qtag">Multi-product</span></div>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <thead><tr><th>Product</th><th>Sales</th><th>Variable Costs</th></tr></thead>
+      <tbody>
+        <tr><th>X</th><td>$200,000</td><td>$120,000</td></tr>
+        <tr><th>Y</th><td>$300,000</td><td>$150,000</td></tr>
+        <tr><th>Total Fixed Costs</th><td colspan="2">$120,000</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Weighted-average CMR</li>
+      <li>BEP in dollars</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>Total CM = (200-120) + (300-150) = $80 + $150 = $230k on $500k sales</li>
+        <li>Overall CMR = 230/500 = \mathbf{46\%}$</li>
+        <li>BEP = $120{,}000/0.46 = \mathbf{\$260{,}870}$ (≈)</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">17</span><span class="qtag">Reverse</span></div>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <tbody>
+        <tr><th>BEP (revenue)</th><td>$30,000</td></tr>
+        <tr><th>Variable cost ratio</th><td>70%</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Fixed Costs</li>
+      <li>Dollar sales required for target operating income of $24,000</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>CMR = 1 − 0.70 = 30%</li>
+        <li>FC = $30{,}000 \times 0.30 = \mathbf{\$9{,}000}$</li>
+        <li>$ Sales for $24k OI = (9{,}000+24{,}000)/0.30 = \mathbf{\$110{,}000}$</li>
+      </ul>
+    </details>
+  </div>
+
+  <h3 id="sQ-sens" class="font-sans font-semibold text-lg mt-6">C. Sensitivity</h3>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">18</span><span class="qtag">Single change</span></div>
+    <p class="lbl">Base case</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Volume</th><td>1,000 units</td></tr>
+        <tr><th>Selling price</th><td>$60 / unit</td></tr>
+        <tr><th>Variable cost</th><td>$36 / unit</td></tr>
+        <tr><th>Fixed costs</th><td>$15,000</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Proposed change</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Advertising spend</th><td>+$4,000 (added to FC)</td></tr>
+        <tr><th>Volume effect</th><td>+15%</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Recompute Operating Income</li>
+      <li>Accept or reject the proposal?</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>Base OI = 1{,}000 \times (60-36) - 15{,}000 = 24{,}000 - 15{,}000 = \mathbf{\$9{,}000}$</li>
+        <li>New volume = 1{,}150; CM = 1{,}150 \times 24 = $27{,}600</li>
+        <li>New FC = 15{,}000 + 4{,}000 = $19{,}000</li>
+        <li>New OI = 27{,}600 - 19{,}000 = \mathbf{\$8{,}600} → income FELL by $400. <b>Decision: No.</b></li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">19</span><span class="qtag">Bundled package</span></div>
+    <p class="text-sm mb-2">Use the same base case as Q18.</p>
+    <p class="lbl">Bundled changes</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Advertising spend</th><td>+$4,000 (added to FC)</td></tr>
+        <tr><th>Price cut</th><td>−5% (new price = $57)</td></tr>
+        <tr><th>Cost-structure shift</th><td>Replace $5,000 fixed salary with $3/unit commission</td></tr>
+        <tr><th>Volume effect</th><td>+30%</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Recompute Operating Income under the bundled package</li>
+      <li>Accept or reject?</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>Volume = 1{,}300; new price = $57; new VC = $36+3 = $39</li>
+        <li>Revenue = 1{,}300 \times 57 = $74{,}100</li>
+        <li>VC total = 1{,}300 \times 39 = $50{,}700</li>
+        <li>CM = $23{,}400</li>
+        <li>FC = 15{,}000 + 4{,}000 - 5{,}000 = $14{,}000</li>
+        <li>New OI = 23{,}400 - 14{,}000 = \mathbf{\$9{,}400} → +$400. <b>Decision: Yes (marginally).</b></li>
+      </ul>
+    </details>
+  </div>
+
+  <h3 id="sQ-risk" class="font-sans font-semibold text-lg mt-6">D. Risk Analysis</h3>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">20</span><span class="qtag">Expected Value</span></div>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <thead><tr><th>Scenario</th><th>Probability</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr><th>Best</th><td>0.40</td><td>+$200,000</td></tr>
+        <tr><th>Base</th><td>0.40</td><td>+$50,000</td></tr>
+        <tr><th>Worst</th><td>0.20</td><td>−$80,000</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Expected Value</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2">EV = 0.4(200) + 0.4(50) + 0.2(−80) = 80 + 20 − 16 = \mathbf{\$84{,}000}.</p>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">21</span><span class="qtag">σ &amp; CV</span></div>
+    <p class="text-sm mb-2">Use the same project distribution as Q20 (EV = $84,000).</p>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Variance (σ²)</li>
+      <li>Standard Deviation (σ)</li>
+      <li>Coefficient of Variation (CV)</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>Deviations: 200−84=116; 50−84=−34; −80−84=−164</li>
+        <li>Squared: 13,456; 1,156; 26,896 (in $k²)</li>
+        <li>P × sq: 0.4(13,456)+0.4(1,156)+0.2(26,896) = 5,382.4 + 462.4 + 5,379.2 = \mathbf{11,224} (in $k²)</li>
+        <li>σ = √11,224 ≈ \mathbf{\$105.9k}$</li>
+        <li>CV = 105.9/84 ≈ \mathbf{1.26}$ (high — risky)</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">22</span><span class="qtag">Risk Value</span></div>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <tbody>
+        <tr><th>Annual probability of fire</th><td>2%</td></tr>
+        <tr><th>Loss if fire occurs</th><td>$5,000,000</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Annual Risk Value</li>
+      <li>Reasonable mitigation options</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>Risk Value = 0.02 × $5{,}000{,}000 = \mathbf{\$100{,}000}/year</li>
+        <li>Reasonable: <b>Transfer</b> via fire insurance (premiums &lt; $100k = good deal); <b>Reduce</b> via sprinklers/fire-resistant materials; <b>Accept</b> only if reserves can absorb $5M.</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">23</span><span class="qtag">Decision Tree</span></div>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <thead><tr><th>Plan</th><th>State</th><th>Probability</th><th>Profit / Loss</th></tr></thead>
+      <tbody>
+        <tr><th rowspan="2">X</th><td>Success</td><td>0.70</td><td>+$400,000</td></tr>
+        <tr><td>Failure</td><td>0.30</td><td>−$50,000</td></tr>
+        <tr><th rowspan="2">Y</th><td>High</td><td>0.50</td><td>+$300,000</td></tr>
+        <tr><td>Low</td><td>0.50</td><td>+$80,000</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>EV of each plan</li>
+      <li>Which plan to choose?</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>EV(X) = 0.7(400) + 0.3(−50) = 280 − 15 = \mathbf{\$265k}$</li>
+        <li>EV(Y) = 0.5(300) + 0.5(80) = 150 + 40 = \mathbf{\$190k}$</li>
+        <li><b>Choose Plan X</b> (EV $265k &gt; $190k). Note: X has higher downside variability — check σ if risk-averse.</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">24</span><span class="qtag">Comparing risk</span></div>
+    <p class="lbl">Given</p>
+    <table class="given">
+      <thead><tr><th>Project</th><th>EV</th><th>σ</th></tr></thead>
+      <tbody>
+        <tr><th>A</th><td>$50,000</td><td>$20,000</td></tr>
+        <tr><th>B</th><td>$80,000</td><td>$40,000</td></tr>
+      </tbody>
+    </table>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>CV for each project</li>
+      <li>Which is better on a risk-adjusted basis?</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>CV(A) = 20/50 = \mathbf{0.40}$</li>
+        <li>CV(B) = 40/80 = \mathbf{0.50}$</li>
+        <li>A has lower CV ⇒ <b>better risk-adjusted</b>. (B has higher absolute return, but more risk per dollar of EV.)</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <div class="qhead"><span class="qnum">25</span><span class="qtag">Concept</span></div>
+    <p>Why is Expected Value not a "guaranteed" outcome? Give a 1-2 sentence explanation a non-finance friend would understand.</p>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2">EV is the long-run <i>average</i> if the scenario were repeated many times — any single trial can land far from EV (even at the worst-case outcome). A coin flip has EV = $0 of "winnings" per flip, but you never actually win $0 on any individual flip.</p>
+    </details>
+  </div>
+
+</section>
+
+<!-- ========= Mock Exam ========= -->
+<section id="sM" class="card sec-risk">
+  <span class="pill" style="background:#fee2e2;color:#991b1b">Mock Exam · 3 Hours · 35%</span>
+  <h2 class="text-2xl font-bold mt-2 mb-2">Mock Exam — 3 Problems</h2>
+  <p class="text-sm text-slate-600 mb-4">
+    Structure mirrors the real paper:
+    <b>P1</b> Financial Statement Analysis (15%) ·
+    <b>P2</b> Break-Even &amp; Sensitivity, 10 questions (10%) ·
+    <b>P3</b> Risk Analysis, 4 questions (10%).
+    Solutions hidden by default — try each part before revealing.
+  </p>
+
+  <!-- ===== Problem 1 ===== -->
+  <h3 id="sM-p1" class="font-sans font-bold text-xl mt-6 mb-2" style="color:#1e40af">
+    Problem 1 — Financial Statement Analysis (15%)
+  </h3>
+  <p class="lbl">Shared Data — Stellar Corp.</p>
+  <table class="given">
+    <thead><tr><th>Income Statement (in $000)</th><th>2025</th><th>2024</th><th>2023</th><th>2022 (base)</th></tr></thead>
+    <tbody>
+      <tr><th>Net Sales</th><td>1,260</td><td>1,150</td><td>1,080</td><td>1,000</td></tr>
+      <tr><th>COGS</th><td>756</td><td>667</td><td>626</td><td>580</td></tr>
+      <tr><th>Gross Profit</th><td>504</td><td>483</td><td>454</td><td>420</td></tr>
+      <tr><th>Operating Expenses</th><td>290</td><td>270</td><td>250</td><td>230</td></tr>
+      <tr><th>Operating Income</th><td>214</td><td>213</td><td>204</td><td>190</td></tr>
+      <tr><th>Interest Expense</th><td>24</td><td>22</td><td>20</td><td>18</td></tr>
+      <tr><th>Income Tax (25%)</th><td>47.5</td><td>47.75</td><td>46</td><td>43</td></tr>
+      <tr><th>Net Income</th><td>142.5</td><td>143.25</td><td>138</td><td>129</td></tr>
+    </tbody>
+  </table>
+  <table class="given">
+    <thead><tr><th>Balance Sheet (in $000)</th><th>2025</th><th>2024</th></tr></thead>
+    <tbody>
+      <tr><th>Cash &amp; Marketable Securities</th><td>80</td><td>70</td></tr>
+      <tr><th>Accounts Receivable (net)</th><td>140</td><td>120</td></tr>
+      <tr><th>Inventory</th><td>180</td><td>160</td></tr>
+      <tr><th>Prepaid Expenses</th><td>20</td><td>20</td></tr>
+      <tr><th>Total Current Assets</th><td>420</td><td>370</td></tr>
+      <tr><th>Net PP&amp;E</th><td>680</td><td>630</td></tr>
+      <tr><th>Total Assets</th><td>1,100</td><td>1,000</td></tr>
+      <tr><th>Current Liabilities</th><td>200</td><td>180</td></tr>
+      <tr><th>Long-Term Debt</th><td>300</td><td>280</td></tr>
+      <tr><th>Total Liabilities</th><td>500</td><td>460</td></tr>
+      <tr><th>Common Stock Equity</th><td>600</td><td>540</td></tr>
+      <tr><th>Avg Shares Outstanding</th><td>50</td><td>50</td></tr>
+      <tr><th>Market Price / share</th><td>$24.00</td><td>$21.00</td></tr>
+      <tr><th>Dividends per share</th><td>$1.20</td><td>$1.00</td></tr>
+    </tbody>
+  </table>
+
+  <!-- P1-A -->
+  <div class="qcard">
+    <p class="font-semibold mb-2">A) Dollar &amp; Percentage Changes (3%) — 2025 vs 2024</p>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>$ change &amp; % change for Net Sales</li>
+      <li>$ change &amp; % change for COGS</li>
+      <li>$ change &amp; % change for Operating Income</li>
+      <li>$ change &amp; % change for Net Income</li>
+      <li>One-sentence comment on profitability direction</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>Net Sales: $1,260 - 1,150 = \mathbf{+\$110}$; $110/1{,}150 = \mathbf{+9.57\%}$</li>
+        <li>COGS: $756 - 667 = \mathbf{+\$89}$; $89/667 = \mathbf{+13.34\%}$</li>
+        <li>Operating Income: $214 - 213 = \mathbf{+\$1}$; $1/213 = \mathbf{+0.47\%}$</li>
+        <li>Net Income: $142.5 - 143.25 = \mathbf{-\$0.75}$; $-0.75/143.25 = \mathbf{-0.52\%}$</li>
+        <li><b>Comment:</b> Sales grew ~9.6%, but COGS grew faster (~13.3%) — margin compression caused operating income to stagnate and NI to dip slightly.</li>
+      </ul>
+    </details>
+  </div>
+
+  <!-- P1-B -->
+  <div class="qcard">
+    <p class="font-semibold mb-2">B) Trend Analysis (4%) — Base year = 2022</p>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>Trend % for Net Sales for 2023, 2024, 2025</li>
+      <li>Trend % for COGS for 2023, 2024, 2025</li>
+      <li>Trend % for Operating Income for 2023, 2024, 2025</li>
+      <li>Brief comment: which line is growing fastest?</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2">Trend % = (Year ÷ Base) × 100, base 2022 = 100.</p>
+      <table class="tbl text-sm">
+        <thead><tr><th>Line</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr></thead>
+        <tbody>
+          <tr><td>Net Sales</td><td>100</td><td>108.0</td><td>115.0</td><td><b>126.0</b></td></tr>
+          <tr><td>COGS</td><td>100</td><td>107.9</td><td>115.0</td><td><b>130.3</b></td></tr>
+          <tr><td>Operating Income</td><td>100</td><td>107.4</td><td>112.1</td><td><b>112.6</b></td></tr>
+        </tbody>
+      </table>
+      <p class="text-sm mt-2"><b>Comment:</b> COGS is rising fastest (130.3 vs 126.0 sales). Operating Income trend has flattened — costs are eroding the sales-growth advantage.</p>
+    </details>
+  </div>
+
+  <!-- P1-C -->
+  <div class="qcard">
+    <p class="font-semibold mb-2">C) Common-Size Percentages (3%) — 2025 Income Statement</p>
+    <p class="lbl">Find</p>
+    <ol class="find">
+      <li>COGS as % of Net Sales</li>
+      <li>Gross Profit as % of Net Sales</li>
+      <li>Operating Expenses as % of Net Sales</li>
+      <li>Operating Income as % of Net Sales</li>
+      <li>Net Income as % of Net Sales</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2">Base = Net Sales = $1,260$.</p>
+      <ul class="list-disc ml-6 text-sm">
+        <li>COGS: $756/1{,}260 = \mathbf{60.0\%}$</li>
+        <li>Gross Profit: $504/1{,}260 = \mathbf{40.0\%}$</li>
+        <li>OpEx: $290/1{,}260 = \mathbf{23.0\%}$</li>
+        <li>Operating Income: $214/1{,}260 = \mathbf{17.0\%}$</li>
+        <li>Net Income: $142.5/1{,}260 = \mathbf{11.31\%}$</li>
+      </ul>
+    </details>
+  </div>
+
+  <!-- P1-D -->
+  <div class="qcard">
+    <p class="font-semibold mb-2">D) Financial Ratio Analysis (5%) — 2025</p>
+    <p class="lbl">Find (use averages where applicable)</p>
+    <ol class="find">
+      <li>Current Ratio &amp; Quick Ratio</li>
+      <li>AR Turnover &amp; Days to Collect</li>
+      <li>Inventory Turnover &amp; Days to Sell</li>
+      <li>Net Profit Margin, ROA, ROE</li>
+      <li>Debt Ratio &amp; Times Interest Earned</li>
+      <li>EPS &amp; P/E Ratio</li>
+    </ol>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2">Avg AR = $(140+120)/2=130$; Avg Inventory = $(180+160)/2=170$; Avg Total Assets = $(1{,}100+1{,}000)/2=1{,}050$; Avg Equity = $(600+540)/2=570$.</p>
+      <ul class="list-disc ml-6 text-sm mt-1">
+        <li>Current = $420/200 = \mathbf{2.10:1}$ &nbsp; · &nbsp; Quick = $(80+140)/200 = \mathbf{1.10:1}$</li>
+        <li>AR Turnover = $1{,}260/130 = \mathbf{9.69\times}$ &nbsp; · &nbsp; Days to Collect = $365/9.69 = \mathbf{37.7~\text{days}}$</li>
+        <li>Inventory Turnover = $756/170 = \mathbf{4.45\times}$ &nbsp; · &nbsp; Days to Sell = $365/4.45 = \mathbf{82.0~\text{days}}$</li>
+        <li>NPM = $142.5/1{,}260 = \mathbf{11.31\%}$ &nbsp; · &nbsp; ROA = $142.5/1{,}050 = \mathbf{13.57\%}$ &nbsp; · &nbsp; ROE = $142.5/570 = \mathbf{25.00\%}$</li>
+        <li>Debt Ratio = $500/1{,}100 = \mathbf{45.45\%}$ &nbsp; · &nbsp; TIE = $214/24 = \mathbf{8.92\times}$</li>
+        <li>EPS = $142.5/50 = \mathbf{\$2.85}$ &nbsp; · &nbsp; P/E = $24.00/2.85 = \mathbf{8.42\times}$</li>
+      </ul>
+      <p class="text-sm mt-2"><b>Verdict:</b> Liquidity healthy, ROE strong (leverage helping), but slowing inventory days (82) deserve attention.</p>
+    </details>
+  </div>
+
+  <!-- ===== Problem 2 ===== -->
+  <h3 id="sM-p2" class="font-sans font-bold text-xl mt-8 mb-2" style="color:#065f46">
+    Problem 2 — Break-Even &amp; Sensitivity Analysis (10 Questions = 10%)
+  </h3>
+  <p class="lbl">Shared Data — Aurora Bicycles (single product)</p>
+  <table class="given">
+    <tbody>
+      <tr><th>Selling Price / unit</th><td>$400</td></tr>
+      <tr><th>Variable Cost / unit</th><td>$240</td></tr>
+      <tr><th>Total Fixed Costs (annual)</th><td>$320,000</td></tr>
+      <tr><th>Current Sales Volume</th><td>3,000 units</td></tr>
+      <tr><th>Tax Rate</th><td>25%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Q1. Unit Contribution Margin (UCM) and CM Ratio</p>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2">UCM = $400 - 240 = \mathbf{\$160}$; CM Ratio = $160/400 = \mathbf{40\%}$.</p>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Q2. Break-Even Point in <b>units</b></p>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2">BEP = $320{,}000/160 = \mathbf{2{,}000~\text{units}}$.</p>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Q3. Break-Even Point in <b>dollars</b></p>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2">BEP$ = $320{,}000/0.40 = \mathbf{\$800{,}000}$ (or $2{,}000 \times \$400$).</p>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Q4. Operating Income at the current 3,000 units</p>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2">CM = $3{,}000 \times 160 = 480{,}000$; OI = $480{,}000 - 320{,}000 = \mathbf{\$160{,}000}$.</p>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Q5. Margin of Safety in units, dollars, and %</p>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>MoS units = $3{,}000 - 2{,}000 = \mathbf{1{,}000~\text{units}}$</li>
+        <li>MoS $ = $1{,}000 \times 400 = \mathbf{\$400{,}000}$</li>
+        <li>MoS % = $400{,}000/1{,}200{,}000 = \mathbf{33.33\%}$</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Q6. Units required to earn a target <b>pre-tax</b> profit of $200,000</p>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2">Units = $(320{,}000 + 200{,}000)/160 = \mathbf{3{,}250~\text{units}}$.</p>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Q7. Units required to earn a target <b>after-tax</b> profit of $180,000 (tax 25%)</p>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2">Required pre-tax OI = $180{,}000/(1-0.25) = 240{,}000$. Units = $(320{,}000+240{,}000)/160 = \mathbf{3{,}500~\text{units}}$.</p>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Q8. Degree of Operating Leverage (DOL) at 3,000 units, and predicted % Δ in OI if sales rise 15%</p>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>DOL = CM/OI = $480{,}000/160{,}000 = \mathbf{3.0}$</li>
+        <li>%Δ OI = $3.0 \times 15\% = \mathbf{+45\%}$ → new OI ≈ $160{,}000 \times 1.45 = \$232{,}000$</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Q9. Sensitivity — Price <b>cut</b> to $380 (variable cost &amp; fixed cost unchanged). New BEP units &amp; new OI at 3,000 units?</p>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>New UCM = $380 - 240 = 140$</li>
+        <li>New BEP units = $320{,}000/140 = \mathbf{2{,}286~\text{units}}$ (rounded up)</li>
+        <li>OI at 3,000 = $3{,}000 \times 140 - 320{,}000 = \mathbf{\$100{,}000}$ (down from $160K)</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Q10. Sensitivity — A $40,000 ad campaign is expected to lift sales to 3,400 units (price &amp; costs unchanged). Should management approve it?</p>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>New CM = $3{,}400 \times 160 = 544{,}000$</li>
+        <li>New Fixed = $320{,}000 + 40{,}000 = 360{,}000$</li>
+        <li>New OI = $544{,}000 - 360{,}000 = \mathbf{\$184{,}000}$ vs current $160{,}000$ → <b>incremental +$24,000 → APPROVE</b>.</li>
+      </ul>
+    </details>
+  </div>
+
+  <!-- ===== Problem 3 ===== -->
+  <h3 id="sM-p3" class="font-sans font-bold text-xl mt-8 mb-2" style="color:#991b1b">
+    Problem 3 — Risk Analysis (4 Questions = 10%)
+  </h3>
+  <p class="lbl">Shared Data — Two mutually exclusive projects (returns by economy)</p>
+  <table class="given">
+    <thead><tr><th>State of Economy</th><th>Probability</th><th>Project A Return</th><th>Project B Return</th></tr></thead>
+    <tbody>
+      <tr><th>Recession</th><td>0.20</td><td>4%</td><td>-2%</td></tr>
+      <tr><th>Normal</th><td>0.50</td><td>10%</td><td>12%</td></tr>
+      <tr><th>Boom</th><td>0.30</td><td>14%</td><td>22%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Q1. Expected Return E(R) for Project A and Project B</p>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>E(A) = $0.20(4) + 0.50(10) + 0.30(14) = 0.8 + 5.0 + 4.2 = \mathbf{10.0\%}$</li>
+        <li>E(B) = $0.20(-2) + 0.50(12) + 0.30(22) = -0.4 + 6.0 + 6.6 = \mathbf{12.2\%}$</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Q2. Variance and Standard Deviation σ for each project</p>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2"><b>Project A</b> (E=10):</p>
+      <ul class="list-disc ml-6 text-sm">
+        <li>$0.20(4-10)^2 = 0.20 \times 36 = 7.2$</li>
+        <li>$0.50(10-10)^2 = 0$</li>
+        <li>$0.30(14-10)^2 = 0.30 \times 16 = 4.8$</li>
+        <li>Var(A) = $\mathbf{12.0}$ → σ(A) = $\sqrt{12} = \mathbf{3.46\%}$</li>
+      </ul>
+      <p class="text-sm mt-2"><b>Project B</b> (E=12.2):</p>
+      <ul class="list-disc ml-6 text-sm">
+        <li>$0.20(-2-12.2)^2 = 0.20 \times 201.64 = 40.328$</li>
+        <li>$0.50(12-12.2)^2 = 0.50 \times 0.04 = 0.02$</li>
+        <li>$0.30(22-12.2)^2 = 0.30 \times 96.04 = 28.812$</li>
+        <li>Var(B) = $\mathbf{69.16}$ → σ(B) = $\sqrt{69.16} = \mathbf{8.32\%}$</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Q3. Coefficient of Variation (CV) for each — which project is riskier per unit of return?</p>
+    <details class="sol"><summary>Show solution</summary>
+      <ul class="list-disc ml-6 text-sm mt-2">
+        <li>CV(A) = $3.46/10.0 = \mathbf{0.346}$</li>
+        <li>CV(B) = $8.32/12.2 = \mathbf{0.682}$</li>
+        <li><b>Project B is riskier per unit of return</b> (CV roughly 2× A's).</li>
+      </ul>
+    </details>
+  </div>
+
+  <div class="qcard">
+    <p class="font-semibold mb-2">Q4. Recommendation — which project should a <b>risk-averse</b> investor choose, and why?</p>
+    <details class="sol"><summary>Show solution</summary>
+      <p class="text-sm mt-2">
+        Although Project B has a higher expected return (12.2% vs 10.0%), its σ (8.32%) and CV (0.682) are roughly double Project A's.
+        For a <b>risk-averse</b> investor, the extra 2.2 percentage points of return is not enough compensation for ~2× the risk per unit of return →
+        <b>choose Project A</b>. (A risk-tolerant investor seeking maximum E(R) would prefer B.)
+      </p>
+    </details>
+  </div>
+
+</section>
+
+<!-- ========= 8. Tactics ========= -->
+<section id="s8" class="card sec-fsa">
+  <span class="pill" style="background:#fef3c7;color:#92400e">Section 8 · Exam Tactics</span>
+  <h2 class="text-2xl font-bold mt-2 mb-4">Exam Tactics &amp; Common Traps</h2>
+
+  <div class="callout callout-tip">
+    <b>Big-picture strategy:</b>
+    <ol class="list-decimal ml-6 mt-1">
+      <li>Read the whole question first.</li>
+      <li>Label every number with units.</li>
+      <li>Check ratio direction.</li>
+      <li>Sanity-check the answer.</li>
+    </ol>
+  </div>
+
+  <h3 class="font-sans font-semibold text-lg mt-4">14 Common Traps</h3>
+  <div class="callout callout-trap"><b>1. Wrong "average" denominator.</b> ROA, ROE, AR/Inventory turnover use averages.</div>
+  <div class="callout callout-trap"><b>2. AR Turnover wants credit sales.</b> Use Net Sales as accepted simplification.</div>
+  <div class="callout callout-trap"><b>3. Inventory in Quick Ratio.</b> Quick = Cash + Mkt Sec + AR only.</div>
+  <div class="callout callout-trap"><b>4. COGS vs. Sales.</b> Inventory turnover uses COGS; AR uses Sales.</div>
+  <div class="callout callout-trap"><b>5. Mixed costs.</b> Salary + commission = mixed; split fixed vs variable.</div>
+  <div class="callout callout-trap"><b>6. Division by zero.</b> Base = 0 ⇒ % change is N/A.</div>
+  <div class="callout callout-trap"><b>7. Negative UCM.</b> No BEP exists — every sale loses money.</div>
+  <div class="callout callout-trap"><b>8. Sunk costs.</b> Ignore in forward-looking decisions.</div>
+  <div class="callout callout-trap"><b>9. BEP uses Operating Income</b>, not Net Income.</div>
+  <div class="callout callout-trap"><b>10. After-tax target.</b> Required OI = NI / (1 − Tax Rate).</div>
+  <div class="callout callout-trap"><b>11. Sensitivity — rebuild the I/S.</b> Don't shortcut.</div>
+  <div class="callout callout-trap"><b>12. Multi-product BEP in dollars,</b> not units.</div>
+  <div class="callout callout-trap"><b>13. EV is not guaranteed.</b> Long-run average only.</div>
+  <div class="callout callout-trap"><b>14. Higher DOL = higher risk.</b> Profits swing harder.</div>
+
+  <h3 class="font-sans font-semibold text-lg mt-6">Decision Guide — Which Tool?</h3>
+  <table class="tbl">
+    <thead><tr><th>Question</th><th>Tool</th></tr></thead>
+    <tbody>
+      <tr><td>"How much did X change vs last year?"</td><td>Horizontal ($ &amp; %)</td></tr>
+      <tr><td>"Is X growing faster than Y over 5 years?"</td><td>Trend %</td></tr>
+      <tr><td>"What % of sales is each expense?"</td><td>Vertical / Common-Size</td></tr>
+      <tr><td>"Can the company pay short-term debts?"</td><td>Current, Quick, WC</td></tr>
+      <tr><td>"How fast does the company collect?"</td><td>AR Turnover</td></tr>
+      <tr><td>"How fast does inventory move?"</td><td>Inventory Turnover</td></tr>
+      <tr><td>"Is the company profitable?"</td><td>ROA, ROE, NPM, GPR</td></tr>
+      <tr><td>"Is debt safe?"</td><td>Debt Ratio, TIE</td></tr>
+      <tr><td>"How many units to break even?"</td><td>BEP units</td></tr>
+      <tr><td>"How much revenue to break even?"</td><td>BEP $</td></tr>
+      <tr><td>"Hit profit target?"</td><td>Target Profit</td></tr>
+      <tr><td>"How safe above BEP?"</td><td>Margin of Safety</td></tr>
+      <tr><td>"What if price/cost/volume changes?"</td><td>Sensitivity (rebuild I/S)</td></tr>
+      <tr><td>"Probability-weighted return?"</td><td>EV</td></tr>
+      <tr><td>"How risky?"</td><td>σ, CV</td></tr>
+      <tr><td>"Best decision at each stage?"</td><td>Decision Tree</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s8-formula" class="font-sans font-semibold text-lg mt-6">Formula Quick-Sheet</h3>
+  <pre class="bg-slate-900 text-emerald-300 p-4 rounded text-xs overflow-x-auto leading-relaxed"># LIQUIDITY
+Current Ratio       = CA ÷ CL
+Quick Ratio         = (Cash + MktSec + AR) ÷ CL
+Working Capital     = CA − CL
+
+# ACTIVITY
+AR Turnover         = Net Sales ÷ Avg AR
+Inventory Turnover  = COGS ÷ Avg Inventory
+
+# PROFITABILITY
+Gross Profit Rate   = Gross Profit ÷ Sales
+Net Profit Margin   = NI ÷ Sales
+ROA                 = NI ÷ Avg Total Assets
+ROE                 = NI ÷ Avg Equity
+EPS                 = NI ÷ Avg Shares
+
+# MARKET
+P/E                 = Market Price ÷ EPS
+Dividend Yield      = Div/Share ÷ Market Price
+
+# LEVERAGE
+Debt Ratio          = Total Liab ÷ Total Assets
+Times Int Earned    = EBIT ÷ Interest Expense
+
+# ANALYSIS TOOLS
+% Change            = (Analysis − Base) ÷ Base × 100%
+Trend %             = Analysis ÷ Base × 100%
+Component %         = Item ÷ Base Amount × 100%
+
+# CVP / BEP
+UCM                 = Price − VC/unit
+CMR                 = UCM ÷ Price
+BEP units           = FC ÷ UCM
+BEP $               = FC ÷ CMR
+Target units        = (FC + Target OI) ÷ UCM
+Target $            = (FC + Target OI) ÷ CMR
+Margin of Safety    = Actual Sales − BEP Sales
+DOL                 = Total CM ÷ OI
+After-tax target    Required OI = NI ÷ (1 − Tax Rate)
+
+# RISK
+EV                  = Σ(P × Outcome)
+Variance            = Σ[P × (Outcome − EV)²]
+σ                   = √Variance
+CV                  = σ ÷ EV
+Risk Value          = P × Cost of Event</pre>
+
+  <h3 class="font-sans font-semibold text-lg mt-6 mb-2">Every Formula — One Simple Example</h3>
+  <p class="text-sm text-slate-600 mb-2">A single plug-in number set per formula so you can sanity-check the math at a glance.</p>
+  <table class="tbl text-sm">
+    <thead><tr><th>Formula</th><th>Plug-in</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3" class="bg-blue-50 font-semibold">LIQUIDITY</td></tr>
+      <tr><td>Current Ratio = CA ÷ CL</td><td>CA=$300K, CL=$150K</td><td>$300/150 = <b>2.0:1</b></td></tr>
+      <tr><td>Quick Ratio = (Cash + MktSec + AR) ÷ CL</td><td>Cash 50, MktSec 20, AR 80, CL 100</td><td>150/100 = <b>1.5:1</b></td></tr>
+      <tr><td>Working Capital = CA − CL</td><td>CA=$300K, CL=$150K</td><td><b>$150K</b></td></tr>
+      <tr><td colspan="3" class="bg-blue-50 font-semibold">ACTIVITY</td></tr>
+      <tr><td>AR Turnover = Net Sales ÷ Avg AR</td><td>Sales=$500K, Avg AR=$50K</td><td><b>10×</b></td></tr>
+      <tr><td>Days to Collect = 365 ÷ AR Turnover</td><td>AR Turnover = 10×</td><td><b>36.5 days</b></td></tr>
+      <tr><td>Inventory Turnover = COGS ÷ Avg Inventory</td><td>COGS=$300K, Avg Inv=$60K</td><td><b>5×</b></td></tr>
+      <tr><td>Days to Sell = 365 ÷ Inventory Turnover</td><td>Inv Turnover = 5×</td><td><b>73 days</b></td></tr>
+      <tr><td colspan="3" class="bg-blue-50 font-semibold">PROFITABILITY</td></tr>
+      <tr><td>Gross Profit Rate = GP ÷ Sales</td><td>GP=$200K, Sales=$500K</td><td><b>40%</b></td></tr>
+      <tr><td>Net Profit Margin = NI ÷ Sales</td><td>NI=$50K, Sales=$500K</td><td><b>10%</b></td></tr>
+      <tr><td>ROA = NI ÷ Avg Total Assets</td><td>NI=$50K, Avg TA=$500K</td><td><b>10%</b></td></tr>
+      <tr><td>ROE = NI ÷ Avg Equity</td><td>NI=$50K, Avg Eq=$250K</td><td><b>20%</b></td></tr>
+      <tr><td>EPS = NI ÷ Avg Shares</td><td>NI=$50K, Shares=10K</td><td><b>$5.00</b></td></tr>
+      <tr><td colspan="3" class="bg-blue-50 font-semibold">MARKET</td></tr>
+      <tr><td>P/E = Market Price ÷ EPS</td><td>Price=$60, EPS=$5</td><td><b>12×</b></td></tr>
+      <tr><td>Dividend Yield = Div/Share ÷ Market Price</td><td>Div=$3, Price=$60</td><td><b>5%</b></td></tr>
+      <tr><td colspan="3" class="bg-blue-50 font-semibold">LEVERAGE</td></tr>
+      <tr><td>Debt Ratio = Total Liab ÷ Total Assets</td><td>Liab=$200K, TA=$500K</td><td><b>40%</b></td></tr>
+      <tr><td>TIE = EBIT ÷ Interest Expense</td><td>EBIT=$80K, Int=$10K</td><td><b>8×</b></td></tr>
+      <tr><td>D/E = Total Liab ÷ Total Equity</td><td>Liab=$200K, Eq=$300K</td><td><b>0.67</b></td></tr>
+      <tr><td colspan="3" class="bg-blue-50 font-semibold">ANALYSIS TOOLS</td></tr>
+      <tr><td>% Change = (Analysis − Base) ÷ Base × 100%</td><td>Curr=$120, Base=$100</td><td><b>+20%</b></td></tr>
+      <tr><td>Trend % = Analysis ÷ Base × 100%</td><td>Year=$132, Base=$100</td><td><b>132%</b></td></tr>
+      <tr><td>Component % = Item ÷ Base × 100%</td><td>COGS=$300K, Sales=$500K</td><td><b>60%</b></td></tr>
+      <tr><td colspan="3" class="bg-green-50 font-semibold">CVP / BEP</td></tr>
+      <tr><td>UCM = Price − VC/unit</td><td>Price=$50, VC=$30</td><td><b>$20</b></td></tr>
+      <tr><td>CMR = UCM ÷ Price</td><td>UCM=$20, Price=$50</td><td><b>40%</b></td></tr>
+      <tr><td>BEP units = FC ÷ UCM</td><td>FC=$40K, UCM=$20</td><td><b>2,000 units</b></td></tr>
+      <tr><td>BEP $ = FC ÷ CMR</td><td>FC=$40K, CMR=40%</td><td><b>$100,000</b></td></tr>
+      <tr><td>Target units = (FC + Target OI) ÷ UCM</td><td>FC=$40K, Target=$20K, UCM=$20</td><td><b>3,000 units</b></td></tr>
+      <tr><td>Target $ = (FC + Target OI) ÷ CMR</td><td>FC=$40K, Target=$20K, CMR=40%</td><td><b>$150,000</b></td></tr>
+      <tr><td>Margin of Safety = Actual − BEP Sales</td><td>Actual=$150K, BEP=$100K</td><td><b>$50K (33.3%)</b></td></tr>
+      <tr><td>DOL = Total CM ÷ OI</td><td>CM=$60K, OI=$20K</td><td><b>3.0</b></td></tr>
+      <tr><td>After-tax → pre-tax OI = NI ÷ (1 − Tax)</td><td>NI=$30K, Tax=25%</td><td>OI = <b>$40K</b></td></tr>
+      <tr><td colspan="3" class="bg-red-50 font-semibold">RISK</td></tr>
+      <tr><td>EV = Σ(P × Outcome)</td><td>0.5×$100 + 0.5×$200</td><td><b>$150</b></td></tr>
+      <tr><td>Variance = Σ[P × (Outcome − EV)²]</td><td>0.5(100−150)² + 0.5(200−150)²</td><td><b>2,500</b></td></tr>
+      <tr><td>σ = √Variance</td><td>Var = 2,500</td><td><b>50</b></td></tr>
+      <tr><td>CV = σ ÷ EV</td><td>σ=50, EV=150</td><td><b>0.333</b></td></tr>
+      <tr><td>Risk Value = P × Cost of Event</td><td>P=10%, Cost=$200K</td><td><b>$20K</b></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-tip mt-4"><b>Unit-check before submitting:</b> right unit? right sign? right base? makes business sense?</div>
+</section>
+
+<footer class="text-center text-xs text-slate-500 py-6">
+  Built from <code>EXAM_STUDY_GUIDE.md</code> · BAS357 · Use <span class="kbd">Ctrl+F</span> to search.
+</footer>
+
+</main>
+</div>
+
+<script>
+const cFmt = v => '$' + v.toLocaleString();
+
+new Chart(document.getElementById('chartTrend'), {
+  type:'line',
+  data:{labels:['2021','2022','2023','2024','2025'],
+    datasets:[
+      {label:'Sales Trend %', data:[100,118,123,148,163], borderColor:'#2563eb', backgroundColor:'#2563eb22', tension:.2},
+      {label:'COGS Trend %',  data:[100,123,135,160,195], borderColor:'#dc2626', backgroundColor:'#dc262622', tension:.2},
+    ]},
+  options:{plugins:{title:{display:true,text:'Lopez Plumbing — Sales vs COGS Trend (Base 2021 = 100%)'}},
+           scales:{y:{title:{display:true,text:'Trend %'}}}}
+});
+
+new Chart(document.getElementById('chartVertical'), {
+  type:'bar',
+  data:{labels:['COGS','Gross Profit','Op Exp.','Net Income'],
+    datasets:[
+      {label:'2024 % of Sales', data:[67,33,29,4], backgroundColor:'#94a3b8'},
+      {label:'2025 % of Sales', data:[66,34,25,9], backgroundColor:'#2563eb'},
+    ]},
+  options:{plugins:{title:{display:true,text:'Price Co — Common-Size Income Statement'}},
+           scales:{y:{ticks:{callback:v=>v+'%'}}}}
+});
+
+new Chart(document.getElementById('chartWalgreen'), {
+  type:'bar',
+  data:{labels:['Current Ratio','Quick Ratio','Net Margin %','ROA %','ROE %'],
+    datasets:[
+      {label:'2024', data:[1.52,0.50,3.8,9.9,18.3], backgroundColor:'#10b981'},
+      {label:'2025', data:[1.23,0.40,3.0,6.4,11.7], backgroundColor:'#ef4444'},
+    ]},
+  options:{plugins:{title:{display:true,text:'Walgreen — Liquidity & Profitability decline 2024 → 2025'}}}
+});
+
+(() => {
+  const units=[], rev=[], tc=[], fc=[];
+  for(let u=0; u<=200000; u+=10000){
+    units.push(u); rev.push(u*5); tc.push(200000+u*3); fc.push(200000);
+  }
+  new Chart(document.getElementById('chartBEP'), {
+    type:'line',
+    data:{labels:units, datasets:[
+      {label:'Total Revenue', data:rev, borderColor:'#059669', tension:0, pointRadius:0, borderWidth:2},
+      {label:'Total Cost',    data:tc,  borderColor:'#dc2626', tension:0, pointRadius:0, borderWidth:2},
+      {label:'Fixed Cost',    data:fc,  borderColor:'#6b7280', borderDash:[5,5], pointRadius:0, borderWidth:2},
+      {label:'BEP (100k, $500k)', data:[{x:100000,y:500000}], type:'scatter',
+        backgroundColor:'#f59e0b', pointRadius:8, pointStyle:'rectRot'},
+    ]},
+    options:{plugins:{title:{display:true,text:'ABC Co. Break-Even Chart'}},
+      scales:{
+        x:{type:'linear',title:{display:true,text:'Units'},ticks:{callback:v=>(v/1000)+'k'}},
+        y:{title:{display:true,text:'$'},ticks:{callback:cFmt}}}}
+  });
+})();
+
+new Chart(document.getElementById('chartSens'), {
+  type:'bar',
+  data:{labels:['Base','Scenario A','Scenario B','Scenario C'],
+    datasets:[{label:'Operating Income',
+      data:[20000,18000,1750,51750],
+      backgroundColor:['#6b7280','#ef4444','#ef4444','#10b981']}]},
+  options:{indexAxis:'y',
+    plugins:{title:{display:true,text:'Speedo Sensitivity — Bundled Package (C) wins'},legend:{display:false}},
+    scales:{x:{ticks:{callback:cFmt}}}}
+});
+
+new Chart(document.getElementById('chartEV'), {
+  type:'bar',
+  data:{labels:['Boom (30%)','Normal (50%)','Bust (20%)'],
+    datasets:[
+      {label:'Outcome', data:[120000,80000,-10000], backgroundColor:['#10b981','#3b82f6','#ef4444']},
+      {label:'EV ($74,000)', data:[74000,74000,74000], type:'line', borderColor:'#f59e0b', borderDash:[5,5], pointRadius:0},
+    ]},
+  options:{plugins:{title:{display:true,text:'Probability Distribution — EV = $74,000'}},
+           scales:{y:{ticks:{callback:cFmt}}}}
+});
+
+new Chart(document.getElementById('chartCV'), {
+  type:'bar',
+  data:{labels:['Project A','Project B'],
+    datasets:[
+      {label:'EV ($)',  data:[74000,10000], backgroundColor:'#3b82f6', yAxisID:'y'},
+      {label:'σ ($)',   data:[45432,8000],  backgroundColor:'#ef4444', yAxisID:'y'},
+      {label:'CV',      data:[0.61,0.80],   backgroundColor:'#f59e0b', yAxisID:'y1'},
+    ]},
+  options:{plugins:{title:{display:true,text:'Risk-Adjusted Comparison — Lower CV wins (A)'}},
+    scales:{
+      y:{position:'left',ticks:{callback:cFmt}},
+      y1:{position:'right',min:0,max:1,grid:{drawOnChartArea:false},title:{display:true,text:'CV'}}}}
+});
+
+new Chart(document.getElementById('chartTree'), {
+  type:'bar',
+  data:{labels:['Product A','Product B'],
+    datasets:[{label:'Expected Value', data:[340000,310000], backgroundColor:['#10b981','#94a3b8']}]},
+  options:{plugins:{title:{display:true,text:'Decision Tree — Choose A (EV $340k)'},legend:{display:false}},
+           scales:{y:{ticks:{callback:cFmt}}}}
+});
+
+function makeFilter(inputId, tableId){
+  const inp=document.getElementById(inputId), tb=document.querySelector('#'+tableId+' tbody');
+  if(!inp||!tb)return;
+  inp.addEventListener('input',()=>{
+    const q=inp.value.toLowerCase();
+    [...tb.rows].forEach(r=>{
+      r.style.display = r.innerText.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+}
+makeFilter('ratioFilter','ratioTable');
+makeFilter('termFilter','termTable');
+</script>
+</body>
+</html>
