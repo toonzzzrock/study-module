@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BAS357 Final Exam — Teach-Me Version</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});"></script>
+<style>
+  :root { --c-fsa:#2563eb; --c-bep:#059669; --c-risk:#dc2626; --c-found:#7c3aed; }
+  html { scroll-behavior:smooth; }
+  body { font-family: 'Charter','Iowan Old Style','Georgia',serif; line-height:1.55; }
+  h1,h2,h3,h4,.font-sans { font-family: 'Inter',ui-sans-serif,system-ui,sans-serif; }
+  .sec-found { border-left:6px solid var(--c-found); }
+  .sec-fsa   { border-left:6px solid var(--c-fsa); }
+  .sec-bep   { border-left:6px solid var(--c-bep); }
+  .sec-risk  { border-left:6px solid var(--c-risk); }
+  table.tbl { width:100%; border-collapse:collapse; font-size:0.92rem; margin:6px 0; }
+  table.tbl th, table.tbl td { border:1px solid #d1d5db; padding:6px 10px; text-align:left; vertical-align:top; }
+  table.tbl thead th { background:#f3f4f6; font-weight:600; }
+  table.tbl tbody tr:nth-child(even){ background:#fafafa; }
+  .formula-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:10px 14px; margin:10px 0; }
+  .where-box { background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; padding:10px 14px; margin:10px 0; }
+  .where-box h4 { color:#1e40af; font-weight:700; margin-bottom:4px; font-family:Inter,sans-serif; font-size:0.92rem; text-transform:uppercase; letter-spacing:0.04em; }
+  .step { background:#f0fdf4; border-left:4px solid #10b981; padding:10px 14px; margin:8px 0; border-radius:0 6px 6px 0; }
+  .step-num { display:inline-block; background:#10b981; color:#fff; width:22px; height:22px; border-radius:50%; text-align:center; font-family:Inter,sans-serif; font-size:0.78rem; font-weight:700; line-height:22px; margin-right:8px; }
+  .step h4 { display:inline; font-family:Inter,sans-serif; font-weight:600; }
+  .callout { border-radius:8px; padding:12px 16px; margin:10px 0; }
+  .callout-warn { background:#fef3c7; border-left:4px solid #f59e0b; }
+  .callout-tip  { background:#dbeafe; border-left:4px solid #3b82f6; }
+  .callout-trap { background:#fee2e2; border-left:4px solid #ef4444; }
+  .why { background:#fdf4ff; border-left:4px solid #a855f7; padding:10px 14px; margin:10px 0; border-radius:0 6px 6px 0; }
+  .why .lbl { font-family:Inter,sans-serif; font-weight:700; font-size:0.78rem; color:#6b21a8; text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:4px; }
+  nav.toc a { display:block; padding:4px 8px; border-radius:4px; color:#374151; font-size:0.9rem; text-decoration:none; }
+  nav.toc a:hover { background:#e5e7eb; color:#111827; }
+  nav.toc a.sub { padding-left:22px; font-size:0.84rem; color:#6b7280; }
+  section.card { background:#fff; padding:22px 28px; border-radius:10px; box-shadow:0 1px 3px rgba(0,0,0,0.05); margin-bottom:24px; }
+  .pill { display:inline-block; font-size:0.7rem; padding:2px 8px; border-radius:99px; font-weight:600; letter-spacing:0.03em; text-transform:uppercase; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:3px; font-size:0.9em; font-family:ui-monospace,monospace; }
+  .stmt-line { display:grid; grid-template-columns:1fr auto; gap:10px; padding:3px 8px; font-family:ui-monospace,monospace; font-size:0.9rem; }
+  .stmt-line.subtotal { border-top:1px solid #94a3b8; font-weight:700; background:#f1f5f9; }
+  .stmt-line.indent { padding-left:24px; }
+  .stmt-line.indent2 { padding-left:40px; }
+  .stmt-box { background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:12px; margin:10px 0; }
+  .stmt-box h4 { font-family:Inter,sans-serif; font-weight:700; color:#0f172a; margin-bottom:6px; padding-bottom:4px; border-bottom:2px solid #0f172a; }
+  .anno { background:#fffbeb; border:1px dashed #f59e0b; padding:2px 6px; border-radius:4px; font-size:0.78rem; color:#92400e; font-family:Inter,sans-serif; margin-left:6px; }
+  .compute { font-family:ui-monospace,monospace; font-size:0.92rem; background:#0f172a; color:#a7f3d0; padding:10px 14px; border-radius:6px; margin:6px 0; line-height:1.7; overflow-x:auto; }
+  .compute .label { color:#fbbf24; }
+  .compute .result { color:#fff; font-weight:700; }
+  details.deep { border:1px solid #cbd5e1; border-radius:8px; padding:10px 14px; margin:10px 0; background:#fff; }
+  details.deep[open] { background:#fefce8; }
+  details.deep > summary { cursor:pointer; font-weight:600; color:#111827; list-style:none; user-select:none; }
+  details.deep > summary::after { content:" ▸ click to expand"; color:#6b7280; font-weight:500; font-size:0.85rem; }
+  details.deep[open] > summary::after { content:" ▾"; }
+</style>
+</head>
+<body class="bg-slate-100 text-slate-900">
+
+<header class="bg-slate-900 text-white py-6 px-8 shadow">
+  <h1 class="text-3xl font-bold">BAS357 Final Exam — Teach-Me Version</h1>
+  <p class="text-slate-300 mt-1">Every number explained from where it comes from. Built for the 35% final paper: P1 FSA · P2 BEP &amp; Sensitivity · P3 Risk Analysis.</p>
+</header>
+
+<div class="flex max-w-[1400px] mx-auto">
+
+<aside class="hidden lg:block w-72 sticky top-0 h-screen overflow-y-auto p-4 border-r border-slate-200 bg-white">
+  <p class="font-sans text-xs uppercase tracking-wider text-slate-500 mb-2">Contents</p>
+  <nav class="toc">
+    <a href="#s0" class="font-semibold text-violet-700">0. Reading the Statements</a>
+    <a class="sub" href="#s0-is">0.1 Income Statement</a>
+    <a class="sub" href="#s0-bs">0.2 Balance Sheet</a>
+    <a class="sub" href="#s0-link">0.3 How they connect</a>
+    <a href="#s1" class="font-semibold text-blue-700">P1. Financial Statement Analysis (15%)</a>
+    <a class="sub" href="#s1-1">1.1 Dollar &amp; % Change</a>
+    <a class="sub" href="#s1-2">1.2 Trend Analysis</a>
+    <a class="sub" href="#s1-3">1.3 Common-Size (Vertical)</a>
+    <a class="sub" href="#s1-4">1.4 Liquidity Ratios</a>
+    <a class="sub" href="#s1-5">1.5 Activity Ratios</a>
+    <a class="sub" href="#s1-6">1.6 Profitability Ratios</a>
+    <a class="sub" href="#s1-7">1.7 Leverage Ratios</a>
+    <a class="sub" href="#s1-8">1.8 Market Ratios</a>
+    <a href="#s2" class="font-semibold text-emerald-700">P2. BEP &amp; Sensitivity (10%)</a>
+    <a class="sub" href="#s2-1">2.1 Cost Behavior</a>
+    <a class="sub" href="#s2-2">2.2 UCM &amp; CMR</a>
+    <a class="sub" href="#s2-3">2.3 Operating Income</a>
+    <a class="sub" href="#s2-4">2.4 Break-Even Point</a>
+    <a class="sub" href="#s2-5">2.5 Target Profit</a>
+    <a class="sub" href="#s2-6">2.6 Margin of Safety</a>
+    <a class="sub" href="#s2-7">2.7 DOL</a>
+    <a class="sub" href="#s2-8">2.8 Sensitivity Analysis</a>
+    <a href="#s3" class="font-semibold text-rose-700">P3. Risk Analysis (10%)</a>
+    <a class="sub" href="#s3-1">3.1 Probability &amp; Outcomes</a>
+    <a class="sub" href="#s3-2">3.2 Expected Value</a>
+    <a class="sub" href="#s3-3">3.3 Variance &amp; σ</a>
+    <a class="sub" href="#s3-4">3.4 Coefficient of Variation</a>
+    <a class="sub" href="#s3-5">3.5 Recommendation</a>
+    <a href="#s4" class="font-semibold text-amber-700">4. Exam Strategy &amp; Traps</a>
+  </nav>
+</aside>
+
+<main class="flex-1 p-6 lg:p-10 max-w-5xl">
+
+<!-- ============================================================ -->
+<!--   SECTION 0 — Reading the Statements (Foundation)            -->
+<!-- ============================================================ -->
+<section id="s0" class="card sec-found">
+  <span class="pill" style="background:#ede9fe;color:#5b21b6">Foundation · Read Before P1</span>
+  <h2 class="text-2xl font-bold mt-2 mb-3">0. How to Read the Financial Statements</h2>
+  <p class="mb-2">Every formula in this exam pulls numbers from one of two reports: the <b>Income Statement (I/S)</b> and the <b>Balance Sheet (B/S)</b>. If you can read these two pages, you can find any input the exam asks for. Spend ten minutes here — it pays for itself ten times over.</p>
+
+  <h3 id="s0-is" class="font-sans font-semibold text-lg mt-4">0.1 The Income Statement (I/S) — a flow over time</h3>
+  <p class="text-sm">An I/S says: "Over <b>this period</b> (a year, a quarter), here is the money that came in, the costs we paid, and what was left." It's a <i>flow</i>, like a video. Every number is for the period — never a snapshot.</p>
+
+  <div class="stmt-box">
+    <h4>Income Statement — generic layout</h4>
+    <div class="stmt-line"><span><b>Net Sales (NS)</b> <span class="anno">money customers paid (after returns/discounts)</span></span><span>$XXX</span></div>
+    <div class="stmt-line"><span>− Cost of Goods Sold (COGS) <span class="anno">direct cost of products sold</span></span><span>(XXX)</span></div>
+    <div class="stmt-line subtotal"><span>= <b>Gross Profit (GP)</b> <span class="anno">money left after product cost</span></span><span>$XXX</span></div>
+    <div class="stmt-line"><span>− Operating Expenses (OpEx) <span class="anno">SG&amp;A, rent, salaries, depreciation</span></span><span>(XXX)</span></div>
+    <div class="stmt-line subtotal"><span>= <b>Operating Income (OI)</b> = EBIT <span class="anno">profit from core business</span></span><span>$XXX</span></div>
+    <div class="stmt-line"><span>− Interest Expense <span class="anno">cost of borrowed money</span></span><span>(XXX)</span></div>
+    <div class="stmt-line subtotal"><span>= Earnings Before Tax (EBT)</span><span>$XXX</span></div>
+    <div class="stmt-line"><span>− Income Tax <span class="anno">EBT × tax rate</span></span><span>(XXX)</span></div>
+    <div class="stmt-line subtotal"><span>= <b>Net Income (NI)</b> <span class="anno">bottom line — the final profit</span></span><span>$XXX</span></div>
+  </div>
+
+  <div class="why">
+    <span class="lbl">Why these subtotals matter on the exam</span>
+    Three of the five numbers in <b>bold</b> are tested directly in P1·D ratios:
+    <ul class="list-disc ml-6 mt-1">
+      <li><b>Net Sales (NS)</b> is the denominator of <i>Gross Profit Rate, Net Profit Margin, AR Turnover</i>.</li>
+      <li><b>COGS</b> is the numerator of <i>Inventory Turnover</i> (NOT sales — common trap).</li>
+      <li><b>Net Income (NI)</b> is the numerator of <i>NPM, ROA, ROE, EPS</i>.</li>
+      <li><b>EBIT (= OI)</b> is the numerator of <i>Times Interest Earned (TIE)</i>.</li>
+    </ul>
+  </div>
+
+  <h3 id="s0-bs" class="font-sans font-semibold text-lg mt-6">0.2 The Balance Sheet (B/S) — a snapshot at one moment</h3>
+  <p class="text-sm">A B/S says: "On <b>this exact date</b> (Dec 31), here is what we own, what we owe, and what's left for owners." It's a <i>stock</i>, like a photograph. The fundamental identity:</p>
+  <div class="formula-box text-center"><b>Total Assets (TA) = Total Liabilities (TL) + Total Stockholders' Equity (SE)</b></div>
+
+  <div class="stmt-box">
+    <h4>Balance Sheet — generic layout</h4>
+    <div class="stmt-line"><b>ASSETS</b><span></span></div>
+    <div class="stmt-line indent"><span>Cash &amp; Cash Equivalents</span><span>$XXX</span></div>
+    <div class="stmt-line indent"><span>Marketable Securities (MktSec)</span><span>$XXX</span></div>
+    <div class="stmt-line indent"><span>Accounts Receivable (AR) <span class="anno">money customers owe us</span></span><span>$XXX</span></div>
+    <div class="stmt-line indent"><span>Inventory (Inv)</span><span>$XXX</span></div>
+    <div class="stmt-line indent"><span>Prepaid Expenses</span><span>$XXX</span></div>
+    <div class="stmt-line subtotal"><span>= <b>Total Current Assets (CA)</b> <span class="anno">expected to convert to cash within 1 year</span></span><span>$XXX</span></div>
+    <div class="stmt-line indent"><span>Property, Plant &amp; Equipment (PP&amp;E), net</span><span>$XXX</span></div>
+    <div class="stmt-line indent"><span>Other Long-Term Assets</span><span>$XXX</span></div>
+    <div class="stmt-line subtotal"><span>= <b>Total Assets (TA)</b></span><span>$XXX</span></div>
+
+    <div class="stmt-line mt-2"><b>LIABILITIES</b><span></span></div>
+    <div class="stmt-line indent"><span>Accounts Payable (AP) <span class="anno">money we owe suppliers</span></span><span>$XXX</span></div>
+    <div class="stmt-line indent"><span>Notes Payable (current)</span><span>$XXX</span></div>
+    <div class="stmt-line indent"><span>Accrued Expenses</span><span>$XXX</span></div>
+    <div class="stmt-line subtotal"><span>= <b>Total Current Liabilities (CL)</b> <span class="anno">due within 1 year</span></span><span>$XXX</span></div>
+    <div class="stmt-line indent"><span>Long-Term Debt</span><span>$XXX</span></div>
+    <div class="stmt-line subtotal"><span>= <b>Total Liabilities (TL)</b></span><span>$XXX</span></div>
+
+    <div class="stmt-line mt-2"><b>STOCKHOLDERS' EQUITY (SE)</b><span></span></div>
+    <div class="stmt-line indent"><span>Common Stock</span><span>$XXX</span></div>
+    <div class="stmt-line indent"><span>Retained Earnings (RE)</span><span>$XXX</span></div>
+    <div class="stmt-line subtotal"><span>= <b>Total Equity (SE)</b></span><span>$XXX</span></div>
+    <div class="stmt-line subtotal"><span><b>Total Liabilities + Equity</b> = TA ✓</span><span>$XXX</span></div>
+  </div>
+
+  <div class="why">
+    <span class="lbl">Where each B/S input gets used in ratios</span>
+    <ul class="list-disc ml-6 mt-1">
+      <li><b>Cash + MktSec + AR</b> = "Quick Assets (QA)" — numerator of Quick Ratio.</li>
+      <li><b>CA, CL</b> — Current Ratio, Working Capital, Quick Ratio (CL only).</li>
+      <li><b>AR, Inventory</b> — Activity Ratios (use averages of beginning + ending).</li>
+      <li><b>TA, SE</b> — ROA, ROE (use averages); Debt Ratio (TL ÷ TA).</li>
+    </ul>
+  </div>
+
+  <h3 id="s0-link" class="font-sans font-semibold text-lg mt-6">0.3 How the two statements connect</h3>
+  <p class="text-sm">Net Income (NI) from the I/S flows into Retained Earnings (RE) on the B/S: <code>RE_end = RE_begin + NI − Dividends</code>. So a year of profit makes equity grow. This is why "average equity" averages last-year-end and this-year-end — equity literally changed during the year.</p>
+  <div class="callout callout-tip"><b>Average vs Year-End:</b> Whenever a ratio mixes a flow (NI, Sales, COGS — from the I/S) with a stock (AR, Inv, TA, SE — from the B/S), <b>average the stock</b>. Average = (Beginning + Ending) / 2. This is the most-tested "trap" in P1·D.</div>
+</section>
+
+<!-- ============================================================ -->
+<!--   SECTION 1 — P1 FSA                                          -->
+<!-- ============================================================ -->
+<section id="s1" class="card sec-fsa">
+  <span class="pill" style="background:#dbeafe;color:#1e40af">Problem 1 · 15%</span>
+  <h2 class="text-2xl font-bold mt-2 mb-3">P1. Financial Statement Analysis</h2>
+  <p>Four parts, with marks: <b>A) Dollar &amp; % Change (3%)</b> · <b>B) Trend (4%)</b> · <b>C) Common-Size (3%)</b> · <b>D) Ratios (5%)</b>. We'll teach each one with a fully narrated example.</p>
+
+  <!-- ====== 1.1 Horizontal ====== -->
+  <h3 id="s1-1" class="font-sans font-semibold text-xl mt-6 mb-2">1.1 Dollar &amp; Percentage Change (Horizontal Analysis) — 3%</h3>
+
+  <div class="why"><span class="lbl">What question is this answering?</span>
+    "How much did this line item grow or shrink from <i>last year to this year</i>?" The dollar change tells you the absolute amount; the percent change scales it so you can compare lines of different sizes (e.g., a $100K change is huge for a small line but tiny for Net Sales).
+  </div>
+
+  <div class="formula-box">
+    $$\text{Dollar Change } (\Delta\$) = \text{Analysis Period (AP)} - \text{Base Period (BP)}$$
+    $$\text{Percent Change } (\%\Delta) = \dfrac{\Delta\$}{\text{Base Period (BP)}} \times 100\%$$
+  </div>
+
+  <div class="where-box">
+    <h4>Where each input comes from</h4>
+    <ul class="list-disc ml-6 text-sm">
+      <li><b>Analysis Period (AP)</b> — the <i>newer</i> year you are studying. If the question says "2025 vs 2024," AP = 2025.</li>
+      <li><b>Base Period (BP)</b> — the <i>older</i> year you compare against. Here BP = 2024. Always BP goes in the denominator.</li>
+      <li>Both numbers come from the <b>same row</b> on either the I/S (Sales, COGS, NI…) or the B/S (Cash, AR, Total Assets…). Just two different years' columns.</li>
+    </ul>
+  </div>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — Net Sales grew from $1,150 to $1,260 (in $000)</h4>
+
+  <div class="step"><span class="step-num">1</span><h4>Identify the two numbers and label them.</h4>
+    <p class="text-sm mt-1">AP (2025) = $1,260$. BP (2024) = $1,150$. Both pulled from the I/S, "Net Sales" row.</p>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>Compute Dollar Change (Δ$).</h4>
+    <div class="compute"><span class="label">Δ$ = </span>AP − BP <span class="label">= </span>1,260 − 1,150 <span class="label">= </span><span class="result">+110</span>  <span class="label"># in $000, so +$110,000</span></div>
+    <p class="text-sm">The "+" means Sales <i>grew</i>. (A "−" would mean shrank.)</p>
+  </div>
+  <div class="step"><span class="step-num">3</span><h4>Compute Percent Change (%Δ).</h4>
+    <div class="compute"><span class="label">%Δ = </span>Δ$ ÷ BP × 100% <span class="label">= </span>110 ÷ 1,150 × 100% <span class="label">= </span><span class="result">+9.57%</span></div>
+    <p class="text-sm"><b>Why divide by BP, not AP?</b> Because we want growth <i>relative to where we started</i>. Going from $100 to $110 is +10% (110/100 ≠ 110/110).</p>
+  </div>
+  <div class="step"><span class="step-num">4</span><h4>Interpret the result.</h4>
+    <p class="text-sm">"Net Sales rose $110K, or 9.57%, year-over-year. <i>Favorable</i> — sales growing." Now you'd repeat for COGS, OI, NI, and compare which grew fastest. (If COGS grew faster than Sales, that's <i>unfavorable</i> margin compression.)</p>
+  </div>
+
+  <div class="callout callout-trap"><b>Trap — Base = 0:</b> If BP is zero, %Δ is mathematically undefined (division by zero). Write <b>N/A</b>. Never write 0% or "infinite."</div>
+  <div class="callout callout-trap"><b>Trap — Sign of liabilities/expenses:</b> A +20% change in Sales is good, but a +20% change in COGS, Liabilities, or Interest Expense is <i>bad</i>. The math is the same; the verdict depends on which line.</div>
+
+  <!-- ====== 1.2 Trend ====== -->
+  <h3 id="s1-2" class="font-sans font-semibold text-xl mt-6 mb-2">1.2 Trend Analysis — 4%</h3>
+  <div class="why"><span class="lbl">What question is this answering?</span>
+    "Across <i>several</i> years (3-5), is this line growing, flat, or shrinking — and how fast?" Horizontal compares two years; Trend compares many to a single fixed base year.
+  </div>
+  <div class="formula-box">
+    $$\text{Trend \%} = \dfrac{\text{Analysis Period (AP) value}}{\text{Base Period (BP) value}} \times 100\%$$
+  </div>
+  <div class="where-box"><h4>Where each input comes from</h4>
+    <ul class="list-disc ml-6 text-sm">
+      <li><b>BP value</b> — the <i>fixed</i> earliest year (e.g., 2022). It is always 100% by definition.</li>
+      <li><b>AP value</b> — the year you're indexing (2023, 2024, 2025…). Each year produces its own Trend %.</li>
+      <li>Both come from the same I/S row across multiple year columns.</li>
+    </ul>
+  </div>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — Net Sales over 4 years</h4>
+  <table class="tbl">
+    <thead><tr><th>Year</th><th>2022 (Base)</th><th>2023</th><th>2024</th><th>2025</th></tr></thead>
+    <tbody>
+      <tr><td>Net Sales ($000)</td><td>1,000</td><td>1,080</td><td>1,150</td><td>1,260</td></tr>
+    </tbody>
+  </table>
+
+  <div class="step"><span class="step-num">1</span><h4>Set the base = 100%.</h4>
+    <p class="text-sm">Trend %(2022) = 1,000 / 1,000 × 100% = <b>100%</b>. Always.</p>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>Index each later year against the base.</h4>
+    <div class="compute"><span class="label">2023:</span> 1,080 ÷ 1,000 × 100% = <span class="result">108.0%</span>
+<span class="label">2024:</span> 1,150 ÷ 1,000 × 100% = <span class="result">115.0%</span>
+<span class="label">2025:</span> 1,260 ÷ 1,000 × 100% = <span class="result">126.0%</span></div>
+  </div>
+  <div class="step"><span class="step-num">3</span><h4>Read the trajectory.</h4>
+    <p class="text-sm">By 2025, Sales is 126% of the 2022 base — <i>cumulative</i> growth of 26% over 3 years. Now do the same for COGS; if COGS reaches, say, 130% in 2025, costs are growing faster than revenue, signalling <b>margin pressure</b>. <b>That comparison is the whole point of trend analysis.</b></p>
+  </div>
+  <div class="callout callout-tip"><b>Reading rule:</b> Trend &gt; 100% means the line grew vs base. Trend = 100% means flat. Trend &lt; 100% means shrank. Subtract 100 to read cumulative growth percent (e.g., 126 − 100 = +26% growth from base).</div>
+
+  <!-- ====== 1.3 Vertical / Common-Size ====== -->
+  <h3 id="s1-3" class="font-sans font-semibold text-xl mt-6 mb-2">1.3 Common-Size (Vertical Analysis) — 3%</h3>
+  <div class="why"><span class="lbl">What question is this answering?</span>
+    "What share of the whole is each line?" A common-size statement turns every dollar amount into a percentage of one anchor — Net Sales for the I/S, Total Assets for the B/S — so you can compare a $100M company to a $10B company directly, or compare 2024 to 2025 even when overall size changed.
+  </div>
+  <div class="formula-box">
+    $$\text{Component \% (CS\%)} = \dfrac{\text{Item}}{\text{Base Amount (BA)}} \times 100\%$$
+  </div>
+  <div class="where-box"><h4>What "Base Amount" means depends on the statement</h4>
+    <ul class="list-disc ml-6 text-sm">
+      <li>For an <b>Income Statement</b> common-size: Base = <b>Net Sales (NS)</b>. Every line (COGS, GP, OpEx, OI, NI) is divided by Net Sales.</li>
+      <li>For a <b>Balance Sheet</b> common-size: Base = <b>Total Assets (TA)</b>. Every asset, liability, and equity line is divided by Total Assets.</li>
+      <li>Net Sales itself = 100%. Total Assets itself = 100%. The base divided by itself is always 1.</li>
+    </ul>
+  </div>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — Common-size 2025 I/S</h4>
+  <table class="tbl">
+    <thead><tr><th>Line</th><th>$ Amount</th><th>÷ Base = $1,260</th><th>CS %</th></tr></thead>
+    <tbody>
+      <tr><td>Net Sales</td><td>$1,260</td><td>1,260 / 1,260</td><td>100%</td></tr>
+      <tr><td>COGS</td><td>$756</td><td>756 / 1,260</td><td><b>60.0%</b></td></tr>
+      <tr><td>Gross Profit</td><td>$504</td><td>504 / 1,260</td><td><b>40.0%</b></td></tr>
+      <tr><td>Operating Expenses</td><td>$290</td><td>290 / 1,260</td><td><b>23.0%</b></td></tr>
+      <tr><td>Operating Income</td><td>$214</td><td>214 / 1,260</td><td><b>17.0%</b></td></tr>
+      <tr><td>Net Income</td><td>$142.5</td><td>142.5 / 1,260</td><td><b>11.31%</b></td></tr>
+    </tbody>
+  </table>
+
+  <div class="step"><span class="step-num">1</span><h4>How to read "COGS = 60%".</h4>
+    <p class="text-sm">"For every $1 of sales, 60¢ went to product cost." That's an <i>intuitive</i> view of the I/S — much easier to compare across companies than $756K vs $670K.</p>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>Identity check — these should add up.</h4>
+    <p class="text-sm">Sales (100%) − COGS (60%) = Gross Profit (40%) ✓ &nbsp;·&nbsp; GP (40%) − OpEx (23%) = OI (17%) ✓. If they don't add up, you mis-divided somewhere.</p>
+  </div>
+  <div class="step"><span class="step-num">3</span><h4>Compare year-over-year (favorable vs unfavorable).</h4>
+    <p class="text-sm">If 2024 had COGS = 67% and 2025 has COGS = 60%, that's a <b>7-percentage-point improvement</b> — the firm is keeping more of every sales dollar. Always compare common-size %, not raw $, to spot real efficiency changes.</p>
+  </div>
+
+  <!-- ====== 1.4 Liquidity ====== -->
+  <h3 id="s1-4" class="font-sans font-semibold text-xl mt-6 mb-2">1.4 Liquidity Ratios — part of P1·D (5%)</h3>
+  <div class="why"><span class="lbl">What question is this answering?</span>
+    "Can the firm pay its short-term bills as they come due?" All three liquidity ratios use Current Liabilities (CL — bills due within 1 year) as the obligation. They differ in <i>which assets</i> count as the resource to pay with.
+  </div>
+
+  <h4 class="font-sans font-semibold mt-3">Working Capital (WC)</h4>
+  <div class="formula-box">$$\text{Working Capital (WC)} = \text{Current Assets (CA)} - \text{Current Liabilities (CL)}$$</div>
+  <div class="where-box"><h4>Where the inputs come from (B/S only)</h4>
+    <ul class="list-disc ml-6 text-sm">
+      <li><b>CA</b> — sum on the B/S of: Cash + MktSec + AR + Inventory + Prepaid Expenses (all assets that turn to cash within 1 year).</li>
+      <li><b>CL</b> — sum on the B/S of: Accounts Payable + Notes Payable (current) + Accrued Expenses (all bills due within 1 year).</li>
+    </ul>
+  </div>
+  <p class="text-sm"><b>Reading:</b> WC is the <i>dollar cushion</i>. Positive WC = the firm has more short-term resources than short-term obligations. Negative WC = warning sign.</p>
+
+  <h4 class="font-sans font-semibold mt-3">Current Ratio (CR)</h4>
+  <div class="formula-box">$$\text{Current Ratio (CR)} = \dfrac{\text{Current Assets (CA)}}{\text{Current Liabilities (CL)}}$$</div>
+  <p class="text-sm"><b>Reading:</b> CR is the <i>ratio</i> view of the same idea. CR = 2.0 means $2 of CA per $1 of CL. Convention: CR ≥ 2.0 = comfortable, CR &lt; 1.0 = danger.</p>
+
+  <h4 class="font-sans font-semibold mt-3">Quick Ratio (QR) — also called Acid-Test</h4>
+  <div class="formula-box">
+    $$\text{Quick Ratio (QR)} = \dfrac{\text{Quick Assets (QA)}}{\text{Current Liabilities (CL)}}$$
+    where  $\text{QA} = \text{Cash} + \text{Marketable Securities (MktSec)} + \text{Accounts Receivable (AR)}$
+  </div>
+  <div class="callout callout-warn"><b>Quick Assets exclude Inventory and Prepaid Expenses</b> — neither can be reliably converted to cash in a hurry. Inventory must first be sold (often on credit, so collected later); prepaids cannot be converted at all.</div>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — Stellar Corp 2025</h4>
+  <p class="text-sm">From the 2025 B/S: Cash &amp; MktSec = $80; AR = $140; Inventory = $180; Prepaid = $20; Total CA = $420; CL = $200. (All $000.)</p>
+
+  <div class="step"><span class="step-num">1</span><h4>Working Capital (the dollar cushion).</h4>
+    <div class="compute"><span class="label">WC =</span> CA − CL <span class="label">=</span> 420 − 200 <span class="label">=</span> <span class="result">$220</span> ($000)</div>
+    <p class="text-sm">Reading: $220K of net short-term resources after paying every short-term bill.</p>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>Current Ratio (the broad coverage).</h4>
+    <div class="compute"><span class="label">CR =</span> CA ÷ CL <span class="label">=</span> 420 ÷ 200 <span class="label">=</span> <span class="result">2.10 : 1</span></div>
+    <p class="text-sm">Reading: $2.10 of all current assets per $1 of current liabilities. Healthy.</p>
+  </div>
+  <div class="step"><span class="step-num">3</span><h4>Quick Ratio (the conservative coverage).</h4>
+    <p class="text-sm">First identify Quick Assets — Cash &amp; MktSec ($80) + AR ($140) = $220. <i>Inventory ($180) and Prepaid ($20) are deliberately left out.</i></p>
+    <div class="compute"><span class="label">QR =</span> QA ÷ CL <span class="label">=</span> 220 ÷ 200 <span class="label">=</span> <span class="result">1.10 : 1</span></div>
+    <p class="text-sm">Reading: even ignoring slow-moving inventory, the firm still covers every $1 of CL with $1.10 of liquid assets. Comfortably above 1.0 = safe.</p>
+  </div>
+
+  <div class="callout callout-tip"><b>Connection between the three:</b> CR (2.10) is always ≥ QR (1.10) because CR includes Inv + Prepaid. The <i>gap</i> (2.10 − 1.10 = 1.00) is contributed by inventory and prepaids. A wide gap means liquidity depends heavily on selling inventory.</div>
+
+  <!-- ====== 1.5 Activity ====== -->
+  <h3 id="s1-5" class="font-sans font-semibold text-xl mt-6 mb-2">1.5 Activity Ratios — part of P1·D</h3>
+  <div class="why"><span class="lbl">What question is this answering?</span>
+    "How fast does the firm turn its assets back into cash?" Higher turnover = faster cycle = less working capital tied up = more efficient.
+  </div>
+
+  <h4 class="font-sans font-semibold mt-3">AR Turnover (ART) and Days Sales Outstanding (DSO)</h4>
+  <div class="formula-box">
+    $$\text{AR Turnover (ART)} = \dfrac{\text{Net Sales (NS)}}{\text{Average AR (Avg AR)}}$$
+    $$\text{Days Sales Outstanding (DSO)} = \dfrac{365}{\text{ART}}$$
+  </div>
+  <div class="where-box"><h4>Where each input comes from</h4>
+    <ul class="list-disc ml-6 text-sm">
+      <li><b>Net Sales (NS)</b> — top line of the I/S.</li>
+      <li><b>Avg AR</b> — (Beginning AR + Ending AR) / 2. Beginning AR = last year's ending AR on the B/S. Ending AR = this year's B/S.</li>
+      <li>Why average? NS is a year-long flow; AR is a single snapshot. Averaging smooths the snapshot to match the flow.</li>
+    </ul>
+  </div>
+
+  <h4 class="font-sans font-semibold mt-3">Inventory Turnover (IT) and Days Inventory Outstanding (DIO)</h4>
+  <div class="formula-box">
+    $$\text{Inventory Turnover (IT)} = \dfrac{\text{Cost of Goods Sold (COGS)}}{\text{Average Inventory (Avg Inv)}}$$
+    $$\text{Days Inventory Outstanding (DIO)} = \dfrac{365}{\text{IT}}$$
+  </div>
+  <div class="callout callout-trap"><b>Trap — COGS, not Sales:</b> Inventory is recorded at <i>cost</i> on the B/S, so the matching flow is COGS, not Net Sales. Using Sales would systematically overstate IT.</div>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — AR turnover with full sourcing</h4>
+  <p class="text-sm">Stellar Corp 2025: Net Sales = $1,260; Beginning AR = $120 (2024 ending B/S); Ending AR = $140 (2025 B/S).</p>
+
+  <div class="step"><span class="step-num">1</span><h4>Build the average denominator.</h4>
+    <div class="compute"><span class="label">Avg AR =</span> (Beginning + Ending) ÷ 2 <span class="label">=</span> (120 + 140) ÷ 2 <span class="label">=</span> <span class="result">130</span></div>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>Compute ART.</h4>
+    <div class="compute"><span class="label">ART =</span> NS ÷ Avg AR <span class="label">=</span> 1,260 ÷ 130 <span class="label">=</span> <span class="result">9.69×</span></div>
+    <p class="text-sm">Reading: the AR balance is "filled and emptied" 9.69 times per year — i.e., on average, customers pay and a new batch goes on credit ~10 times annually.</p>
+  </div>
+  <div class="step"><span class="step-num">3</span><h4>Convert turnover to days (DSO).</h4>
+    <div class="compute"><span class="label">DSO =</span> 365 ÷ ART <span class="label">=</span> 365 ÷ 9.69 <span class="label">=</span> <span class="result">37.7 days</span></div>
+    <p class="text-sm">Reading: customers pay, on average, ~38 days after the sale. If the firm offers "Net 30" terms, customers are paying ~8 days late — collection effort needed.</p>
+  </div>
+
+  <!-- ====== 1.6 Profitability — including detailed Net Income % ====== -->
+  <h3 id="s1-6" class="font-sans font-semibold text-xl mt-6 mb-2">1.6 Profitability Ratios — part of P1·D</h3>
+  <div class="why"><span class="lbl">What question is this answering?</span>
+    "How many cents of profit does the firm earn from each dollar of sales / each dollar of assets / each dollar that owners invested?" Each profitability ratio tracks profit, but uses a different base depending on what efficiency you want to measure.
+  </div>
+
+  <h4 class="font-sans font-semibold mt-3">Gross Profit Rate (GPR)</h4>
+  <div class="formula-box">$$\text{Gross Profit Rate (GPR)} = \dfrac{\text{Gross Profit (GP)}}{\text{Net Sales (NS)}}$$
+    where $\text{GP} = \text{NS} - \text{COGS}$
+  </div>
+  <div class="where-box"><h4>Where each input comes from (I/S only)</h4>
+    <ul class="list-disc ml-6 text-sm">
+      <li><b>NS</b> — top line of the I/S.</li>
+      <li><b>GP</b> — second subtotal of the I/S, after subtracting COGS.</li>
+    </ul>
+  </div>
+  <p class="text-sm"><b>Reading:</b> GPR is the % of each sales dollar left after paying for the product itself. It measures <i>pricing power and production efficiency</i>. A 40% GPR means 40¢ of every $1 of sales is gross profit. Watch for GPR <i>compression</i> over time → sign of competition or rising input costs.</p>
+
+  <h4 class="font-sans font-semibold mt-3">Net Profit Margin / Net Income % (NPM)</h4>
+  <div class="formula-box">$$\text{Net Profit Margin (NPM)} = \dfrac{\text{Net Income (NI)}}{\text{Net Sales (NS)}} \times 100\%$$</div>
+  <div class="where-box"><h4>Where each input comes from (I/S only)</h4>
+    <ul class="list-disc ml-6 text-sm">
+      <li><b>NI</b> — <i>bottom</i> line of the I/S, AFTER subtracting all costs: COGS, OpEx, Interest, and Tax.</li>
+      <li><b>NS</b> — <i>top</i> line of the I/S.</li>
+      <li>NPM is sometimes called "Net Income %" or "Net Margin." Same number, three names.</li>
+    </ul>
+  </div>
+
+  <div class="why"><span class="lbl">What is "Net Income %" really measuring?</span>
+    NPM compresses the <i>entire</i> Income Statement into one number: out of every $1 of sales, how many cents are left after paying suppliers (COGS), running the business (OpEx), servicing debt (Interest), and paying tax? That residual is the owner's profit per sales dollar. It's the most-cited "is this company profitable?" number.
+  </div>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — Net Income % (Net Profit Margin) walk-through</h4>
+  <p class="text-sm">Suppose the I/S shows: Net Sales $1,260; COGS $756; OpEx $290; Interest $24; Tax (25%) $47.5; Net Income $142.5. (All $000.)</p>
+
+  <div class="step"><span class="step-num">1</span><h4>Verify the I/S adds up first (always do this).</h4>
+    <div class="compute"><span class="label">GP =</span> NS − COGS <span class="label">=</span> 1,260 − 756 <span class="label">=</span> <span class="result">504</span>
+<span class="label">OI =</span> GP − OpEx <span class="label">=</span> 504 − 290 <span class="label">=</span> <span class="result">214</span>
+<span class="label">EBT =</span> OI − Interest <span class="label">=</span> 214 − 24 <span class="label">=</span> <span class="result">190</span>
+<span class="label">NI =</span> EBT − Tax <span class="label">=</span> 190 − 47.5 <span class="label">=</span> <span class="result">142.5</span> ✓</div>
+    <p class="text-sm">If the I/S didn't add up, the printed NI would be wrong. Always re-derive once.</p>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>Plug into the NPM formula.</h4>
+    <div class="compute"><span class="label">NPM =</span> NI ÷ NS × 100% <span class="label">=</span> 142.5 ÷ 1,260 × 100% <span class="label">=</span> <span class="result">11.31%</span></div>
+  </div>
+  <div class="step"><span class="step-num">3</span><h4>Translate to plain English.</h4>
+    <p class="text-sm">"Out of every $1 of sales, the firm keeps 11.31¢ as final profit for owners after every cost." That's a <i>healthy</i> margin — most retailers are 2-5%, manufacturers 5-15%, software 20%+.</p>
+  </div>
+  <div class="step"><span class="step-num">4</span><h4>Compare to GPR to find the cost story.</h4>
+    <p class="text-sm">GPR = 504/1,260 = 40%. NPM = 11.31%. The <i>gap</i> (40% − 11.31% = 28.69%) is everything between Gross Profit and Net Income — OpEx, Interest, Tax. So 28.69¢ of each sales dollar disappears in operating costs and financing/tax. That decomposition is exactly what common-size analysis (§1.3) makes visible.</p>
+  </div>
+
+  <h4 class="font-sans font-semibold mt-3">Return on Assets (ROA)</h4>
+  <div class="formula-box">$$\text{Return on Assets (ROA)} = \dfrac{\text{Net Income (NI)}}{\text{Average Total Assets (Avg TA)}} \times 100\%$$</div>
+  <div class="where-box"><h4>Where each input comes from</h4>
+    <ul class="list-disc ml-6 text-sm">
+      <li><b>NI</b> — bottom line of <i>this year's</i> I/S.</li>
+      <li><b>Avg TA</b> = (Beginning TA + Ending TA) / 2. Beginning TA is from the prior year's B/S; Ending TA is from this year's B/S.</li>
+    </ul>
+  </div>
+  <p class="text-sm"><b>Reading:</b> ROA is "profit per dollar of asset base." 13% ROA means each dollar of asset generated 13¢ of profit. It tells you how efficiently <i>the assets</i> are being used, regardless of how they were financed.</p>
+
+  <h4 class="font-sans font-semibold mt-3">Return on Equity (ROE)</h4>
+  <div class="formula-box">$$\text{Return on Equity (ROE)} = \dfrac{\text{Net Income (NI)}}{\text{Average Stockholders' Equity (Avg SE)}} \times 100\%$$</div>
+  <div class="where-box"><h4>Where each input comes from</h4>
+    <ul class="list-disc ml-6 text-sm">
+      <li><b>NI</b> — bottom line of this year's I/S.</li>
+      <li><b>Avg SE</b> = (Beginning SE + Ending SE) / 2 from the B/S equity section.</li>
+    </ul>
+  </div>
+  <p class="text-sm"><b>Reading:</b> ROE is the "owner's return" — profit per dollar of equity capital that owners put up. ROE &gt; ROA always, because debt amplifies the return on equity (this is leverage). The gap is the <i>leverage effect</i>.</p>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — ROA &amp; ROE side by side</h4>
+  <p class="text-sm">Stellar 2025: NI = $142.5K; B/S 2024 TA = $1,000, 2025 TA = $1,100; 2024 SE = $540, 2025 SE = $600.</p>
+  <div class="step"><span class="step-num">1</span><h4>Compute averages.</h4>
+    <div class="compute"><span class="label">Avg TA =</span> (1,000 + 1,100)/2 = <span class="result">1,050</span>
+<span class="label">Avg SE =</span> (540 + 600)/2 = <span class="result">570</span></div>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>Compute the two ratios.</h4>
+    <div class="compute"><span class="label">ROA =</span> 142.5 ÷ 1,050 = <span class="result">13.57%</span>
+<span class="label">ROE =</span> 142.5 ÷ 570 = <span class="result">25.00%</span></div>
+  </div>
+  <div class="step"><span class="step-num">3</span><h4>Read the leverage gap.</h4>
+    <p class="text-sm">ROE (25%) is much higher than ROA (13.57%). The amplifier is <b>Equity Multiplier (EM)</b> = Avg TA / Avg SE = 1,050/570 ≈ 1.84×. So leverage roughly doubles ROA into ROE. That's the firm financing 45% of assets with debt (Debt Ratio = 500/1,100 = 45.5%) — leveraged owners benefit when ROA exceeds the cost of debt.</p>
+  </div>
+
+  <h4 class="font-sans font-semibold mt-3">Earnings Per Share (EPS)</h4>
+  <div class="formula-box">$$\text{Earnings Per Share (EPS)} = \dfrac{\text{Net Income (NI)}}{\text{Average Shares Outstanding (Avg Shares)}}$$</div>
+  <div class="where-box"><h4>Where each input comes from</h4>
+    <ul class="list-disc ml-6 text-sm">
+      <li><b>NI</b> — I/S bottom line.</li>
+      <li><b>Avg Shares</b> — disclosed on the I/S or in the equity footnotes. If only year-end shares are given, use that.</li>
+    </ul>
+  </div>
+  <p class="text-sm"><b>Reading:</b> EPS = "profit attributable to one share." If you own 100 shares and EPS = $2.85, your share of total profit is $285 (some paid as dividend, the rest reinvested as Retained Earnings).</p>
+  <p class="text-sm"><b>Example:</b> NI $142.5K ÷ 50K shares = <b>$2.85 per share</b>.</p>
+
+  <!-- ====== 1.7 Leverage ====== -->
+  <h3 id="s1-7" class="font-sans font-semibold text-xl mt-6 mb-2">1.7 Leverage Ratios — part of P1·D</h3>
+  <div class="why"><span class="lbl">What question is this answering?</span>
+    "How much of the firm is funded by debt vs equity, and can the firm safely service that debt?"
+  </div>
+
+  <h4 class="font-sans font-semibold mt-3">Debt Ratio (DR)</h4>
+  <div class="formula-box">$$\text{Debt Ratio (DR)} = \dfrac{\text{Total Liabilities (TL)}}{\text{Total Assets (TA)}} \times 100\%$$</div>
+  <div class="where-box"><h4>Where each input comes from (B/S only)</h4>
+    <ul class="list-disc ml-6 text-sm">
+      <li><b>TL</b> — sum of Current Liabilities + Long-Term Debt + any other liabilities, from the B/S.</li>
+      <li><b>TA</b> — Total Assets, B/S.</li>
+    </ul>
+  </div>
+  <p class="text-sm"><b>Reading:</b> "What % of every dollar of asset is financed by creditors?" 45% means creditors fund $0.45 and owners fund $0.55 of each $1 of asset. Higher DR = more financial risk (more interest to pay, less cushion in a downturn).</p>
+
+  <h4 class="font-sans font-semibold mt-3">Times Interest Earned (TIE)</h4>
+  <div class="formula-box">$$\text{Times Interest Earned (TIE)} = \dfrac{\text{Earnings Before Interest \& Tax (EBIT)}}{\text{Interest Expense (IntExp)}}$$</div>
+  <div class="where-box"><h4>Where each input comes from (I/S only)</h4>
+    <ul class="list-disc ml-6 text-sm">
+      <li><b>EBIT</b> — same line as Operating Income (OI) on the I/S, BEFORE Interest is subtracted.</li>
+      <li><b>Interest Expense</b> — separate line on the I/S, between OI and EBT.</li>
+    </ul>
+  </div>
+  <p class="text-sm"><b>Reading:</b> "How many times can operating profit cover the year's interest bill?" TIE = 8.92 means EBIT could cover interest almost 9× over — very safe. TIE &lt; 1.5× = danger zone.</p>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — Stellar leverage</h4>
+  <p class="text-sm">Stellar 2025: EBIT $214; Interest $24; TL $500; TA $1,100.</p>
+  <div class="step"><span class="step-num">1</span><h4>Debt Ratio.</h4>
+    <div class="compute"><span class="label">DR =</span> 500 ÷ 1,100 × 100% = <span class="result">45.45%</span></div>
+    <p class="text-sm">~46¢ of every $1 of assets is creditor-funded.</p>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>Times Interest Earned.</h4>
+    <div class="compute"><span class="label">TIE =</span> 214 ÷ 24 = <span class="result">8.92×</span></div>
+    <p class="text-sm">Operating profit covers the interest bill nearly 9 times. Very comfortable cushion.</p>
+  </div>
+
+  <!-- ====== 1.8 Market ====== -->
+  <h3 id="s1-8" class="font-sans font-semibold text-xl mt-6 mb-2">1.8 Market Ratios — part of P1·D</h3>
+  <div class="why"><span class="lbl">What question is this answering?</span>
+    "What is the stock market saying about the firm?" These ratios mix accounting numbers (NI, dividends) with the <i>market price</i> — a number that isn't on either statement.
+  </div>
+
+  <h4 class="font-sans font-semibold mt-3">Price-to-Earnings (P/E) Ratio</h4>
+  <div class="formula-box">$$\text{P/E Ratio} = \dfrac{\text{Market Price per Share (MPS)}}{\text{Earnings Per Share (EPS)}}$$</div>
+  <div class="where-box"><h4>Where each input comes from</h4>
+    <ul class="list-disc ml-6 text-sm">
+      <li><b>MPS</b> — given in the question (or current stock-quote). NOT on the I/S or B/S — it's a market price.</li>
+      <li><b>EPS</b> — already computed in §1.6 (NI ÷ Avg Shares).</li>
+    </ul>
+  </div>
+  <p class="text-sm"><b>Reading:</b> "How many years of current EPS does an investor pay for one share?" P/E = 8.42× means investors pay $8.42 today for $1 of current annual earnings. Higher P/E = the market expects faster future growth. Industry-typical P/Es range 8-25×.</p>
+  <p class="text-sm"><b>Example:</b> MPS $24.00 ÷ EPS $2.85 = <b>8.42×</b>.</p>
+
+  <h4 class="font-sans font-semibold mt-3">Dividend Yield (DY)</h4>
+  <div class="formula-box">$$\text{Dividend Yield (DY)} = \dfrac{\text{Dividend per Share (DPS)}}{\text{Market Price per Share (MPS)}} \times 100\%$$</div>
+  <p class="text-sm"><b>Reading:</b> "Cash income an investor earns per $1 of share price, per year." DY = 5% means investing $100 in the stock yields $5 of cash dividends annually (before any price gain).</p>
+  <p class="text-sm"><b>Example:</b> DPS $1.20 ÷ MPS $24.00 = <b>5.00%</b>.</p>
+</section>
+
+<!-- ============================================================ -->
+<!--   SECTION 2 — P2 BEP & Sensitivity                            -->
+<!-- ============================================================ -->
+<section id="s2" class="card sec-bep">
+  <span class="pill" style="background:#d1fae5;color:#065f46">Problem 2 · 10%</span>
+  <h2 class="text-2xl font-bold mt-2 mb-3">P2. Break-Even Point &amp; Sensitivity Analysis</h2>
+  <p>Ten short questions worth 10%. Almost always one product, one set of given data (price, variable cost per unit, fixed cost, current volume), and you reuse those numbers for the whole problem. Master 8 building blocks and you can answer any of the 10 questions.</p>
+
+  <!-- 2.1 Cost behavior -->
+  <h3 id="s2-1" class="font-sans font-semibold text-xl mt-6 mb-2">2.1 Cost Behavior — the foundation</h3>
+  <div class="why"><span class="lbl">Why this matters</span>
+    Every CVP / BEP / Sensitivity formula assumes you can split each cost into <b>Fixed (FC)</b> or <b>Variable (VC)</b>. Misclassify, and every downstream answer will be wrong.
+  </div>
+  <table class="tbl">
+    <thead><tr><th>Cost type</th><th>Per unit behaves</th><th>In total behaves</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><td><b>Fixed (FC)</b></td><td>Decreases as volume rises (spread thinner)</td><td><b>Constant</b> regardless of volume</td><td>Rent, salary, insurance, depreciation</td></tr>
+      <tr><td><b>Variable (VC)</b></td><td><b>Constant</b> per unit</td><td>Rises proportionally with volume</td><td>Materials, direct labor, sales commissions</td></tr>
+      <tr><td>Mixed</td><td colspan="2">Has both a fixed base and a variable add-on</td><td>Electricity (base + usage), salesperson (salary + commission)</td></tr>
+    </tbody>
+  </table>
+  <p class="text-sm"><b>How to tell on the exam:</b> if the cost has "$X per unit" wording → variable. If "$X per month/year" or a lump sum → fixed. If both ("$X salary plus $Y per unit") → mixed; split into the two pieces.</p>
+
+  <!-- 2.2 UCM CMR -->
+  <h3 id="s2-2" class="font-sans font-semibold text-xl mt-6 mb-2">2.2 Unit Contribution Margin (UCM) and Contribution Margin Ratio (CMR)</h3>
+  <div class="why"><span class="lbl">What question is this answering?</span>
+    "How much money does each unit (or each sales dollar) contribute toward covering fixed costs and earning profit?" Once UCM and CMR are computed, every other CVP formula is a one-line plug-in.
+  </div>
+  <div class="formula-box">
+    $$\text{Unit Contribution Margin (UCM)} = \text{Selling Price (SP)} - \text{Variable Cost per Unit (VC/u)}$$
+    $$\text{Contribution Margin Ratio (CMR)} = \dfrac{\text{UCM}}{\text{SP}} = \dfrac{\text{Total CM}}{\text{Total Sales}}$$
+  </div>
+  <div class="where-box"><h4>Where each input comes from</h4>
+    <ul class="list-disc ml-6 text-sm">
+      <li><b>SP</b> — given in the question, e.g., "selling price $400/bike."</li>
+      <li><b>VC/u</b> — given. If multiple variable components are listed (materials + labor + commission), <i>add them together</i>.</li>
+      <li>Total CM = Total Sales − Total VC, computed at any volume.</li>
+    </ul>
+  </div>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — Aurora Bicycles</h4>
+  <p class="text-sm">Given: SP = $400; VC/u = $240; FC = $320,000; current volume = 3,000 units.</p>
+  <div class="step"><span class="step-num">1</span><h4>UCM — what each bike contributes.</h4>
+    <div class="compute"><span class="label">UCM =</span> SP − VC/u <span class="label">=</span> 400 − 240 <span class="label">=</span> <span class="result">$160 / bike</span></div>
+    <p class="text-sm">Reading: every bike sold puts $160 into a "pot." That pot first pays Fixed Costs; once FC is fully paid, the remainder is Operating Income.</p>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>CMR — what each sales dollar contributes.</h4>
+    <div class="compute"><span class="label">CMR =</span> UCM ÷ SP <span class="label">=</span> 160 ÷ 400 <span class="label">=</span> <span class="result">40%</span></div>
+    <p class="text-sm">Reading: 40¢ of every $1 of sales is contribution. The other 60¢ (the "Variable Cost Ratio") goes straight to variable costs.</p>
+  </div>
+
+  <!-- 2.3 Operating Income -->
+  <h3 id="s2-3" class="font-sans font-semibold text-xl mt-6 mb-2">2.3 Operating Income (OI) — the goal</h3>
+  <div class="why"><span class="lbl">What it is</span>
+    OI is profit from core operations <i>before</i> interest and tax. It's the number CVP is built around — every BEP, target-profit, MoS, and DOL formula is just a rearrangement of the OI equation.
+  </div>
+  <div class="formula-box">
+    <p class="text-sm font-semibold mb-1">Four equivalent ways to write OI:</p>
+    $$\textbf{(I/S form)} \quad \text{OI} = \text{Gross Profit (GP)} - \text{Operating Expenses (OpEx)}$$
+    $$\textbf{(CVP form)} \quad \text{OI} = \text{Total Contribution Margin (CM)} - \text{Fixed Costs (FC)}$$
+    $$\textbf{(per-unit form)} \quad \text{OI} = \big[\text{UCM} \times \text{Volume (Q)}\big] - \text{FC}$$
+    $$\textbf{(MoS form)} \quad \text{OI} = \text{Margin of Safety \$ (MoS\$)} \times \text{CMR}$$
+  </div>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — Aurora OI four different ways</h4>
+  <div class="step"><span class="step-num">1</span><h4>Per-unit form.</h4>
+    <div class="compute"><span class="label">OI =</span> (UCM × Q) − FC = (160 × 3,000) − 320,000 = 480,000 − 320,000 = <span class="result">$160,000</span></div>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>CVP form (using totals).</h4>
+    <div class="compute"><span class="label">Total Sales =</span> 400 × 3,000 = 1,200,000
+<span class="label">Total VC =</span> 240 × 3,000 = 720,000
+<span class="label">Total CM =</span> 1,200,000 − 720,000 = 480,000
+<span class="label">OI =</span> 480,000 − 320,000 = <span class="result">$160,000 ✓</span></div>
+  </div>
+  <p class="text-sm">All forms produce the same answer. If they don't, a number is wrong somewhere — use the cross-check.</p>
+
+  <!-- 2.4 BEP -->
+  <h3 id="s2-4" class="font-sans font-semibold text-xl mt-6 mb-2">2.4 Break-Even Point (BEP)</h3>
+  <div class="why"><span class="lbl">What question is this answering?</span>
+    "How much do we need to sell to <i>not lose money</i>?" At BEP, OI = 0 — every fixed cost is covered, and any sale beyond is pure profit.
+  </div>
+  <div class="formula-box">
+    $$\text{BEP (units)} = \dfrac{\text{Fixed Costs (FC)}}{\text{Unit Contribution Margin (UCM)}}$$
+    $$\text{BEP (\$)} = \dfrac{\text{Fixed Costs (FC)}}{\text{Contribution Margin Ratio (CMR)}}$$
+  </div>
+  <div class="why"><span class="lbl">Why these formulas work</span>
+    Set OI = 0 in OI = (UCM × Q) − FC. Solving for Q gives Q = FC ÷ UCM. The dollar version multiplies both sides by SP, which converts UCM into CMR.
+  </div>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — Aurora BEP</h4>
+  <div class="step"><span class="step-num">1</span><h4>BEP in units.</h4>
+    <div class="compute"><span class="label">BEP units =</span> 320,000 ÷ 160 = <span class="result">2,000 bikes</span></div>
+    <p class="text-sm">Reading: at exactly 2,000 bikes, the firm breaks even. Sell 2,001 → first dollar of profit. Sell 1,999 → small loss.</p>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>BEP in dollars.</h4>
+    <div class="compute"><span class="label">BEP $ =</span> 320,000 ÷ 0.40 = <span class="result">$800,000</span></div>
+    <p class="text-sm">Cross-check: 2,000 × $400 = $800,000 ✓.</p>
+  </div>
+
+  <!-- 2.5 Target Profit -->
+  <h3 id="s2-5" class="font-sans font-semibold text-xl mt-6 mb-2">2.5 Target Profit</h3>
+  <div class="why"><span class="lbl">Big idea</span>
+    Treat target Operating Income as <i>extra fixed cost</i> the firm must cover. So just <b>add</b> Target OI on top of FC and reuse the BEP formulas.
+  </div>
+  <div class="formula-box">
+    $$\text{Target Units} = \dfrac{\text{FC} + \text{Target OI}}{\text{UCM}}$$
+    $$\text{Target Sales \$} = \dfrac{\text{FC} + \text{Target OI}}{\text{CMR}}$$
+  </div>
+
+  <div class="callout callout-tip"><b>After-tax targets:</b> If the question asks for a target Net Income (NI) <i>after tax</i>, gross it up first:
+    $$\text{Required pre-tax OI} = \dfrac{\text{Target NI}}{1 - \text{Tax Rate}}$$
+    Then plug that pre-tax OI into the formulas above. Never plug an after-tax NI directly into a CVP formula.
+  </div>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — Aurora target after-tax NI of $180K (tax 25%)</h4>
+  <div class="step"><span class="step-num">1</span><h4>Gross up after-tax NI to pre-tax OI.</h4>
+    <div class="compute"><span class="label">Pre-tax OI =</span> 180,000 ÷ (1 − 0.25) = 180,000 ÷ 0.75 = <span class="result">$240,000</span></div>
+    <p class="text-sm">Why: tax shrinks pre-tax OI by 25%, so we need 1/0.75 = 1.333× the after-tax target.</p>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>Plug into the units formula.</h4>
+    <div class="compute"><span class="label">Units =</span> (FC + Pre-tax OI) ÷ UCM = (320,000 + 240,000) ÷ 160 = 560,000 ÷ 160 = <span class="result">3,500 bikes</span></div>
+  </div>
+  <div class="step"><span class="step-num">3</span><h4>Verify with the I/S.</h4>
+    <div class="compute">Revenue = 3,500 × 400 = 1,400,000
+VC = 3,500 × 240 = 840,000
+CM = 560,000
+OI = CM − FC = 560,000 − 320,000 = <span class="result">240,000</span> ✓
+NI = OI × 0.75 = <span class="result">180,000</span> ✓</div>
+  </div>
+
+  <!-- 2.6 MoS -->
+  <h3 id="s2-6" class="font-sans font-semibold text-xl mt-6 mb-2">2.6 Margin of Safety (MoS)</h3>
+  <div class="why"><span class="lbl">What question is this answering?</span>
+    "How much can sales fall before the firm starts losing money?" MoS is the cushion between actual sales and the break-even point.
+  </div>
+  <div class="formula-box">
+    $$\text{Margin of Safety \$ (MoS\$)} = \text{Actual Sales (AS)} - \text{Break-Even Sales (BEP\$)}$$
+    $$\text{Margin of Safety \% (MoS\%)} = \dfrac{\text{MoS\$}}{\text{Actual Sales}}$$
+    $$\text{Operating Income (OI)} = \text{MoS\$} \times \text{CMR}$$
+  </div>
+  <div class="why"><span class="lbl">Why OI = MoS$ × CMR</span>
+    Every sales dollar <i>above</i> BEP is pure contribution (FC is already fully covered), so all of it flows into OI at the firm's CMR rate.
+  </div>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — Aurora MoS</h4>
+  <div class="step"><span class="step-num">1</span><h4>MoS in dollars.</h4>
+    <div class="compute"><span class="label">MoS$ =</span> AS − BEP$ = 1,200,000 − 800,000 = <span class="result">$400,000</span></div>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>MoS in %.</h4>
+    <div class="compute"><span class="label">MoS% =</span> 400,000 ÷ 1,200,000 = <span class="result">33.33%</span></div>
+    <p class="text-sm">Reading: sales could drop a third before the firm hits break-even. Substantial cushion.</p>
+  </div>
+  <div class="step"><span class="step-num">3</span><h4>Reconstruct OI from MoS.</h4>
+    <div class="compute"><span class="label">OI =</span> MoS$ × CMR = 400,000 × 0.40 = <span class="result">$160,000</span> ✓</div>
+    <p class="text-sm">Matches the OI we computed earlier (§2.3) — yet another cross-check route.</p>
+  </div>
+
+  <!-- 2.7 DOL -->
+  <h3 id="s2-7" class="font-sans font-semibold text-xl mt-6 mb-2">2.7 Degree of Operating Leverage (DOL)</h3>
+  <div class="why"><span class="lbl">What question is this answering?</span>
+    "How sensitive is Operating Income to a change in sales volume?" High DOL = high fixed-cost structure = profits swing hard with volume.
+  </div>
+  <div class="formula-box">
+    $$\text{DOL} = \dfrac{\text{Total Contribution Margin (CM)}}{\text{Operating Income (OI)}}$$
+    $$\%\Delta \text{OI} = \%\Delta \text{Sales} \times \text{DOL}$$
+  </div>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — Aurora DOL</h4>
+  <div class="step"><span class="step-num">1</span><h4>Compute DOL at the current volume.</h4>
+    <div class="compute"><span class="label">DOL =</span> 480,000 ÷ 160,000 = <span class="result">3.0</span></div>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>Predict OI swing for a 15% sales rise.</h4>
+    <div class="compute"><span class="label">%ΔOI =</span> 15% × 3.0 = <span class="result">+45%</span>
+<span class="label">New OI ≈</span> 160,000 × 1.45 = <span class="result">$232,000</span></div>
+    <p class="text-sm"><b>The leverage cuts both ways:</b> a 15% sales <i>drop</i> would crush OI by 45%, leaving only $88,000.</p>
+  </div>
+
+  <!-- 2.8 Sensitivity -->
+  <h3 id="s2-8" class="font-sans font-semibold text-xl mt-6 mb-2">2.8 Sensitivity Analysis</h3>
+  <div class="why"><span class="lbl">What question is this answering?</span>
+    "If we change SP / VC / FC / Volume, does the firm earn more or less? Should we approve the proposal?" The exam will give a base case and a proposed change; you rebuild the I/S under the change and compare new OI to base OI.
+  </div>
+  <div class="formula-box">
+    <p class="text-sm font-semibold mb-1">Procedure (always follow these 5 steps):</p>
+    <ol class="list-decimal ml-6 text-sm">
+      <li>Compute base OI = (UCM × Q) − FC.</li>
+      <li>Identify what changes (Volume? Price? VC/u? FC?). Update those numbers.</li>
+      <li>Recompute new UCM (if SP or VC/u changed) and new Total CM = new UCM × new Q.</li>
+      <li>Recompute new FC if any fixed cost changed.</li>
+      <li>New OI = new CM − new FC. Compare to base OI. <b>Accept</b> if new &gt; base; <b>reject</b> otherwise.</li>
+    </ol>
+  </div>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — Aurora considers a $40K ad campaign</h4>
+  <p class="text-sm">Base: 3,000 units, SP $400, VC $240, FC $320K, OI $160K. Proposal: spend $40K on ads, expect volume to rise to 3,400 units (price &amp; per-unit cost unchanged).</p>
+
+  <div class="step"><span class="step-num">1</span><h4>Identify what changed.</h4>
+    <p class="text-sm">FC ↑ by $40,000 (new FC = $360,000). Volume ↑ to 3,400. SP and VC/u unchanged → UCM still $160 and CMR still 40%.</p>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>Rebuild the I/S under the new scenario.</h4>
+    <div class="compute"><span class="label">New Revenue =</span> 3,400 × 400 = 1,360,000
+<span class="label">New Total VC =</span> 3,400 × 240 = 816,000
+<span class="label">New Total CM =</span> 1,360,000 − 816,000 = 544,000
+<span class="label">New FC =</span> 320,000 + 40,000 = 360,000
+<span class="label">New OI =</span> 544,000 − 360,000 = <span class="result">$184,000</span></div>
+  </div>
+  <div class="step"><span class="step-num">3</span><h4>Compare and decide.</h4>
+    <div class="compute"><span class="label">ΔOI =</span> 184,000 − 160,000 = <span class="result">+$24,000</span></div>
+    <p class="text-sm">Decision: <b>APPROVE</b> — OI rises by $24K. The 400-unit volume gain (×$160 UCM = $64K extra CM) more than covers the $40K extra fixed cost.</p>
+  </div>
+
+  <div class="callout callout-trap"><b>Trap — don't shortcut.</b> Always rebuild the I/S from the four ingredients (Revenue, VC, FC, then OI). When two or three things change at once (a "bundled package"), shortcut tricks fail. The methodical rebuild never does.</div>
+</section>
+
+<!-- ============================================================ -->
+<!--   SECTION 3 — P3 Risk                                         -->
+<!-- ============================================================ -->
+<section id="s3" class="card sec-risk">
+  <span class="pill" style="background:#fecaca;color:#7f1d1d">Problem 3 · 10%</span>
+  <h2 class="text-2xl font-bold mt-2 mb-3">P3. Risk Analysis</h2>
+  <p>Four short questions worth 10%, almost always in this exact order: <b>Q1 Expected Value (EV)</b> · <b>Q2 Variance &amp; σ</b> · <b>Q3 Coefficient of Variation (CV)</b> · <b>Q4 Recommendation</b>. Master the four formulas below and you can solve the problem in under 15 minutes.</p>
+
+  <!-- 3.1 Probability -->
+  <h3 id="s3-1" class="font-sans font-semibold text-xl mt-6 mb-2">3.1 Probability and Outcomes — the data</h3>
+  <div class="why"><span class="lbl">What's "given"</span>
+    The question always provides a table: a list of <b>scenarios</b> (Recession / Normal / Boom, or High / Low demand), each with a <b>probability</b> $P_i$ and an <b>outcome</b> $X_i$ (a return, profit, or loss). Probabilities must sum to 1.
+  </div>
+
+  <div class="callout callout-warn"><b>Always do this first:</b> verify ΣP = 1.00. If the question says P(Recession) = 0.20, P(Normal) = 0.50, P(Boom) = 0.30, check 0.20 + 0.50 + 0.30 = 1.00 ✓ before computing anything. If they don't sum to 1, the data is incomplete.</div>
+
+  <p class="text-sm">We'll use the Mock-Exam Project A throughout this section as one continuous worked example:</p>
+  <table class="tbl">
+    <thead><tr><th>State of Economy</th><th>Probability ($P_i$)</th><th>Project A Return ($X_i$)</th></tr></thead>
+    <tbody>
+      <tr><td>Recession</td><td>0.20</td><td>4%</td></tr>
+      <tr><td>Normal</td><td>0.50</td><td>10%</td></tr>
+      <tr><td>Boom</td><td>0.30</td><td>14%</td></tr>
+      <tr><td><b>Sum</b></td><td><b>1.00 ✓</b></td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 3.2 EV -->
+  <h3 id="s3-2" class="font-sans font-semibold text-xl mt-6 mb-2">3.2 Expected Value (EV) — the long-run mean</h3>
+  <div class="why"><span class="lbl">What it is</span>
+    EV is the probability-weighted average of every possible outcome. If the situation could be repeated many times, EV is the long-run average return per trial. <b>It is NOT a guaranteed outcome</b> — any single trial can land anywhere among the listed outcomes.
+  </div>
+  <div class="formula-box">$$\text{Expected Value (EV)} = \sum_i P_i \cdot X_i = P_1 X_1 + P_2 X_2 + \ldots + P_n X_n$$</div>
+  <div class="where-box"><h4>Where each input comes from</h4>
+    <ul class="list-disc ml-6 text-sm">
+      <li><b>$P_i$</b> — probability column of the given table.</li>
+      <li><b>$X_i$</b> — outcome column (returns in %, or profits in $).</li>
+      <li>Multiply pair-by-pair, then sum. Units of EV match the units of $X$.</li>
+    </ul>
+  </div>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — Project A EV</h4>
+  <div class="step"><span class="step-num">1</span><h4>Build a working column $P_i \times X_i$.</h4>
+    <table class="tbl">
+      <thead><tr><th>State</th><th>$P_i$</th><th>$X_i$ (%)</th><th>$P_i \times X_i$</th></tr></thead>
+      <tbody>
+        <tr><td>Recession</td><td>0.20</td><td>4</td><td>0.20 × 4 = 0.8</td></tr>
+        <tr><td>Normal</td><td>0.50</td><td>10</td><td>0.50 × 10 = 5.0</td></tr>
+        <tr><td>Boom</td><td>0.30</td><td>14</td><td>0.30 × 14 = 4.2</td></tr>
+        <tr><td colspan="3"><b>Σ = E(R) = EV</b></td><td><b>10.0%</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>State the answer in plain English.</h4>
+    <p class="text-sm">"The expected return on Project A is <b>10.0%</b>." The actual realised return will be 4%, 10%, or 14%, depending on the economy — never literally 10% unless Normal happens. EV is the long-run average.</p>
+  </div>
+
+  <!-- 3.3 Variance & SD -->
+  <h3 id="s3-3" class="font-sans font-semibold text-xl mt-6 mb-2">3.3 Variance (σ²) and Standard Deviation (σ)</h3>
+  <div class="why"><span class="lbl">What it is</span>
+    Variance measures how far outcomes typically <i>deviate</i> from the EV — i.e., the spread of possible outcomes. Bigger variance ⇒ wider spread ⇒ more risk. The Standard Deviation σ is the square root of variance, expressed in the same units as the outcome (so easier to interpret).
+  </div>
+  <div class="formula-box">
+    $$\text{Variance } (\sigma^2) = \sum_i P_i \cdot (X_i - \text{EV})^2$$
+    $$\text{Standard Deviation } (\sigma) = \sqrt{\sigma^2}$$
+  </div>
+  <div class="why"><span class="lbl">Why "squared"?</span>
+    Without squaring, positive and negative deviations from EV would cancel out (the average deviation around EV is always zero by definition). Squaring makes every deviation positive. The square root at the end re-scales σ back into the original units.
+  </div>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — Project A Variance &amp; σ</h4>
+  <div class="step"><span class="step-num">1</span><h4>Build the variance worksheet.</h4>
+    <table class="tbl">
+      <thead><tr><th>State</th><th>$P_i$</th><th>$X_i$</th><th>$X_i - $EV</th><th>$(X_i - $EV$)^2$</th><th>$P_i \cdot (X_i - $EV$)^2$</th></tr></thead>
+      <tbody>
+        <tr><td>Recession</td><td>0.20</td><td>4</td><td>4 − 10 = −6</td><td>36</td><td>0.20 × 36 = 7.2</td></tr>
+        <tr><td>Normal</td><td>0.50</td><td>10</td><td>10 − 10 = 0</td><td>0</td><td>0.50 × 0 = 0</td></tr>
+        <tr><td>Boom</td><td>0.30</td><td>14</td><td>14 − 10 = +4</td><td>16</td><td>0.30 × 16 = 4.8</td></tr>
+        <tr><td colspan="5"><b>Σ = Variance (σ²)</b></td><td><b>12.0</b></td></tr>
+      </tbody>
+    </table>
+    <p class="text-sm">Each row is mechanical: subtract EV, square, multiply by P, then sum.</p>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>Take the square root.</h4>
+    <div class="compute"><span class="label">σ =</span> √12 = <span class="result">3.46%</span></div>
+    <p class="text-sm">Reading: outcomes typically deviate ~3.46 percentage points from the 10% mean — i.e., most realised returns will fall roughly in the range 7% to 13%.</p>
+  </div>
+
+  <!-- 3.4 CV -->
+  <h3 id="s3-4" class="font-sans font-semibold text-xl mt-6 mb-2">3.4 Coefficient of Variation (CV) — the risk-adjusted comparison</h3>
+  <div class="why"><span class="lbl">Why we need CV</span>
+    Two projects with the same σ aren't equally risky if one expects to earn $100K and the other expects $1M. CV normalises σ by EV — it's <b>risk per unit of expected return</b>, so projects of different sizes can be compared fairly.
+  </div>
+  <div class="formula-box">$$\text{Coefficient of Variation (CV)} = \dfrac{\sigma}{\text{EV}}$$</div>
+  <p class="text-sm"><b>Decision rule:</b> Lower CV = better risk-adjusted return.</p>
+
+  <h4 class="font-sans font-semibold mt-4">Worked example — Project A vs Project B</h4>
+  <p class="text-sm">Project A: EV = 10.0%, σ = 3.46%. <br>Project B: EV = 12.2%, σ = 8.32% (computed the same way from a different return distribution).</p>
+  <div class="step"><span class="step-num">1</span><h4>Compute CV for each.</h4>
+    <div class="compute"><span class="label">CV(A) =</span> 3.46 ÷ 10.0 = <span class="result">0.346</span>
+<span class="label">CV(B) =</span> 8.32 ÷ 12.2 = <span class="result">0.682</span></div>
+  </div>
+  <div class="step"><span class="step-num">2</span><h4>Interpret.</h4>
+    <p class="text-sm">"Per 1 percentage point of expected return, Project A carries 0.35 of risk; Project B carries 0.68." Project B's risk-per-return is roughly <b>2× higher</b> — much riskier on a normalised basis.</p>
+  </div>
+
+  <!-- 3.5 Recommendation -->
+  <h3 id="s3-5" class="font-sans font-semibold text-xl mt-6 mb-2">3.5 Recommendation — how to write Q4</h3>
+  <div class="why"><span class="lbl">What the examiner wants</span>
+    A short paragraph that (i) cites the numbers, (ii) names the investor's risk preference, and (iii) makes a clear recommendation. The structure is the same every time.
+  </div>
+  <div class="formula-box">
+    <p class="text-sm font-semibold mb-1">Three-sentence template:</p>
+    <ol class="list-decimal ml-6 text-sm">
+      <li><b>Cite the numbers:</b> "Project B has a higher EV (12.2% vs 10.0%), but its σ (8.32% vs 3.46%) and CV (0.68 vs 0.35) are roughly double Project A's."</li>
+      <li><b>State the trade-off in the investor's frame:</b> "For a risk-averse investor, the extra 2.2 pp of expected return is not enough compensation for 2× the risk per unit of return."</li>
+      <li><b>Make the call:</b> "Therefore choose Project A. (A risk-tolerant investor seeking maximum E(R) would prefer B.)"</li>
+    </ol>
+  </div>
+  <p class="text-sm"><b>Marking tip:</b> the examiner is testing whether you can connect EV, σ, and CV to a coherent decision. Don't just pick a project — justify <i>why</i> using the numbers you computed in Q1-Q3.</p>
+</section>
+
+<!-- ============================================================ -->
+<!--   SECTION 4 — Exam Strategy                                   -->
+<!-- ============================================================ -->
+<section id="s4" class="card" style="border-left:6px solid #f59e0b;">
+  <span class="pill" style="background:#fef3c7;color:#92400e">Section 4 · Strategy</span>
+  <h2 class="text-2xl font-bold mt-2 mb-3">4. Exam Strategy &amp; Common Traps</h2>
+
+  <h3 class="font-sans font-semibold text-lg mt-4">Time budget for a 3-hour paper (35%)</h3>
+  <table class="tbl">
+    <thead><tr><th>Section</th><th>Marks</th><th>Time (proportional)</th><th>Time (cushion)</th></tr></thead>
+    <tbody>
+      <tr><td>P1 FSA</td><td>15%</td><td>~77 min</td><td>~70 min</td></tr>
+      <tr><td>P2 BEP &amp; Sensitivity</td><td>10%</td><td>~51 min</td><td>~50 min</td></tr>
+      <tr><td>P3 Risk</td><td>10%</td><td>~51 min</td><td>~45 min</td></tr>
+      <tr><td>Reading + checking</td><td>—</td><td>0</td><td>~15 min</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="font-sans font-semibold text-lg mt-4">Top 10 traps to avoid</h3>
+  <div class="callout callout-trap"><b>1. Wrong "average" denominator.</b> ROA, ROE, AR Turnover, Inventory Turnover all use averages of beginning + ending. Year-end alone is wrong.</div>
+  <div class="callout callout-trap"><b>2. COGS vs Sales mix-up.</b> Inventory Turnover uses COGS (inventory is at cost). AR Turnover uses Net Sales. Don't swap.</div>
+  <div class="callout callout-trap"><b>3. Inventory in Quick Ratio.</b> Quick Assets = Cash + MktSec + AR <i>only</i>. Inventory and Prepaid are excluded.</div>
+  <div class="callout callout-trap"><b>4. Base = 0 in % change.</b> Write N/A. Never 0% or ∞.</div>
+  <div class="callout callout-trap"><b>5. After-tax target plugged directly into BEP formulas.</b> Always gross up first: pre-tax OI = NI ÷ (1 − Tax Rate).</div>
+  <div class="callout callout-trap"><b>6. Negative UCM.</b> If SP &lt; VC/u, no BEP exists — every sale loses money. Recommend a price increase or VC reduction.</div>
+  <div class="callout callout-trap"><b>7. Sensitivity shortcuts.</b> Always rebuild the I/S in full. Shortcut formulas fail when 2+ drivers change.</div>
+  <div class="callout callout-trap"><b>8. Multi-product BEP in units.</b> Different products have different prices — use BEP$ with weighted CMR.</div>
+  <div class="callout callout-trap"><b>9. EV treated as guaranteed.</b> EV is a long-run average; any single trial can land at the worst case. Mention this in P3 Q4.</div>
+  <div class="callout callout-trap"><b>10. Forgetting unit-check.</b> Ratios are unitless or "× times"; dollar amounts have $; percentages have %; don't write $11.31 when you meant 11.31%.</div>
+
+  <h3 class="font-sans font-semibold text-lg mt-4">Pre-submission checklist (run once for every answer)</h3>
+  <ol class="list-decimal ml-6 text-sm mt-1">
+    <li>Right unit? ($, %, ×, ratio, days)</li>
+    <li>Right sign? (loss = negative)</li>
+    <li>Right base? (averaged where required)</li>
+    <li>Plausible? (a $500M-revenue firm cannot have 1000× inventory turnover)</li>
+    <li>Cross-check via a second formula form when possible (especially OI: 4 forms must agree)</li>
+  </ol>
+</section>
+
+<footer class="text-center text-xs text-slate-500 py-6">
+  BAS357 Final · Teach-Me Edition · Companion to <code>study_module.html</code> · Use Ctrl+F to search.
+</footer>
+
+</main>
+</div>
+
+</body>
+</html>

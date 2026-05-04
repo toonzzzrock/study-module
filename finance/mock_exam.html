@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAS357 Mock Final Exam</title>
+<style>
+  :root {
+    --primary: #1a3a5c;
+    --accent: #c8a000;
+    --light-bg: #f4f6f9;
+    --answer-bg: #fff9e6;
+    --correct: #e8f5e9;
+    --border: #ccd6e0;
+    --text: #1c2b3a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--light-bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ---- HEADER ---- */
+  .exam-header {
+    background: var(--primary);
+    color: white;
+    padding: 28px 40px 20px;
+    border-bottom: 5px solid var(--accent);
+  }
+  .exam-header h1 { font-size: 1.5rem; letter-spacing: 0.5px; }
+  .exam-header h2 { font-size: 1.1rem; font-weight: normal; margin-top: 4px; opacity: 0.85; }
+  .exam-meta {
+    display: flex; gap: 30px; margin-top: 16px; flex-wrap: wrap;
+    font-size: 0.88rem; opacity: 0.9;
+  }
+  .exam-meta span { background: rgba(255,255,255,0.12); padding: 4px 12px; border-radius: 4px; }
+
+  /* ---- STUDENT INFO ---- */
+  .student-info {
+    background: white; padding: 18px 40px; border-bottom: 1px solid var(--border);
+    display: flex; gap: 30px; flex-wrap: wrap; align-items: center;
+  }
+  .student-info label { font-weight: bold; font-size: 0.9rem; }
+  .student-info input {
+    border: none; border-bottom: 2px solid var(--primary);
+    padding: 2px 8px; min-width: 180px; font-family: inherit; font-size: 0.9rem;
+    background: transparent; outline: none;
+  }
+
+  /* ---- INSTRUCTIONS ---- */
+  .instructions {
+    background: #fff8e1; border-left: 5px solid var(--accent);
+    margin: 20px 40px; padding: 14px 18px; border-radius: 4px; font-size: 0.92rem;
+  }
+  .instructions h3 { color: var(--primary); margin-bottom: 6px; }
+  .instructions ol { padding-left: 18px; }
+  .instructions li { margin: 3px 0; }
+
+  /* ---- SCORE TABLE ---- */
+  .score-summary {
+    margin: 0 40px 20px; background: white; border: 1px solid var(--border);
+    border-radius: 6px; overflow: hidden;
+  }
+  .score-summary table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .score-summary th {
+    background: var(--primary); color: white; padding: 8px 12px; text-align: left;
+  }
+  .score-summary td { padding: 7px 12px; border-bottom: 1px solid var(--border); }
+  .score-summary tr:last-child td { border-bottom: none; font-weight: bold; background: #f0f4f8; }
+
+  /* ---- PROBLEM SECTIONS ---- */
+  .problem {
+    background: white; margin: 0 40px 28px; border-radius: 8px;
+    border: 1px solid var(--border); overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .problem-header {
+    background: var(--primary); color: white;
+    padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .problem-header h2 { font-size: 1.05rem; }
+  .problem-header .pts { background: var(--accent); color: #1a1a00; padding: 3px 10px; border-radius: 12px; font-size: 0.82rem; font-weight: bold; }
+  .problem-body { padding: 20px 24px; }
+
+  /* ---- PARTS ---- */
+  .part { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px dashed var(--border); }
+  .part:last-child { border-bottom: none; margin-bottom: 0; }
+  .part-label {
+    display: inline-block; background: var(--accent); color: #1a1a00;
+    font-weight: bold; padding: 2px 10px; border-radius: 4px; margin-bottom: 10px; font-size: 0.88rem;
+  }
+  .part-title { font-weight: bold; margin-bottom: 8px; color: var(--primary); }
+
+  /* ---- SCENARIO BOX ---- */
+  .scenario {
+    background: #f0f7ff; border: 1px solid #b0ccdf; border-radius: 6px;
+    padding: 14px 18px; margin-bottom: 14px; font-size: 0.93rem;
+  }
+  .scenario strong { color: var(--primary); }
+
+  /* ---- DATA TABLES ---- */
+  .data-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.91rem; }
+  .data-table th {
+    background: #e8eef5; color: var(--primary); padding: 7px 12px;
+    text-align: right; border: 1px solid var(--border);
+  }
+  .data-table th:first-child { text-align: left; }
+  .data-table td { padding: 6px 12px; border: 1px solid var(--border); text-align: right; }
+  .data-table td:first-child { text-align: left; font-style: italic; }
+  .data-table .section-header td {
+    background: #d4e3f0; font-weight: bold; font-style: normal;
+    text-align: left; color: var(--primary);
+  }
+  .data-table .total-row td { font-weight: bold; border-top: 2px solid var(--primary); }
+  .data-table .subtotal td { border-top: 1px solid var(--primary); }
+
+  /* ---- QUESTIONS ---- */
+  .question { margin: 10px 0; padding: 8px 0; }
+  .question p { margin-bottom: 6px; }
+  .q-label { font-weight: bold; color: var(--primary); }
+
+  .answer-line {
+    display: flex; align-items: center; gap: 8px; margin: 6px 0 4px 20px; flex-wrap: wrap;
+  }
+  .answer-line span { font-size: 0.88rem; color: #555; min-width: 220px; }
+  .answer-line input {
+    border: none; border-bottom: 1.5px solid #999;
+    padding: 2px 8px; width: 160px; font-family: inherit; font-size: 0.9rem;
+    background: transparent; outline: none;
+  }
+  .answer-line input:focus { border-bottom-color: var(--primary); }
+
+  textarea.open-answer {
+    width: 100%; min-height: 90px; margin-top: 8px;
+    border: 1px solid var(--border); border-radius: 4px; padding: 8px;
+    font-family: inherit; font-size: 0.9rem; resize: vertical;
+    background: #fafbfc;
+  }
+
+  /* ---- MCQ ---- */
+  .mcq { margin: 6px 0 4px 0; }
+  .mcq-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; margin: 6px 0 6px 16px; }
+  .mcq-options label { display: flex; align-items: flex-start; gap: 6px; cursor: pointer; font-size: 0.91rem; }
+  .mcq-options input[type=radio] { margin-top: 3px; accent-color: var(--primary); }
+
+  /* ---- BEP QUESTIONS ---- */
+  .bep-q {
+    background: #f9fafb; border-left: 3px solid var(--primary);
+    padding: 10px 14px; margin: 8px 0; border-radius: 0 6px 6px 0;
+  }
+  .bep-q .q-num { font-weight: bold; color: var(--primary); margin-bottom: 4px; }
+  .bep-q .work-area {
+    border: 1px dashed #ccc; min-height: 50px; margin-top: 8px;
+    padding: 6px; border-radius: 4px; background: white; font-size: 0.85rem; color: #888;
+  }
+
+  /* ---- ANSWER KEY ---- */
+  #answerKeyBtn {
+    display: block; margin: 20px 40px;
+    background: var(--primary); color: white;
+    border: none; padding: 11px 28px; border-radius: 6px;
+    font-size: 0.95rem; cursor: pointer; font-family: inherit;
+    transition: background 0.2s;
+  }
+  #answerKeyBtn:hover { background: #2a5a8c; }
+
+  #answerKey {
+    display: none; margin: 0 40px 30px;
+    background: white; border: 2px solid var(--accent);
+    border-radius: 8px; overflow: hidden;
+  }
+  #answerKey.visible { display: block; }
+  .key-header {
+    background: var(--accent); color: #1a1a00;
+    padding: 12px 20px; font-weight: bold; font-size: 1rem;
+  }
+  .key-body { padding: 20px 24px; }
+  .key-section { margin-bottom: 20px; }
+  .key-section h3 { color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: 4px; margin-bottom: 10px; }
+  .key-item { margin: 6px 0; padding: 4px 0; display: flex; gap: 10px; font-size: 0.91rem; }
+  .key-item .ki-label { font-weight: bold; min-width: 120px; color: #555; }
+  .key-item .ki-val { color: #1a4a1a; font-weight: bold; }
+  .key-note { font-style: italic; color: #555; margin-top: 4px; font-size: 0.87rem; }
+  .key-table { width: 100%; border-collapse: collapse; font-size: 0.89rem; margin: 8px 0; }
+  .key-table th { background: #e8f5e9; padding: 6px 10px; text-align: right; border: 1px solid #b2dfdb; }
+  .key-table th:first-child { text-align: left; }
+  .key-table td { padding: 5px 10px; border: 1px solid #b2dfdb; text-align: right; }
+  .key-table td:first-child { text-align: left; }
+  .key-favorable { color: #2e7d32; font-weight: bold; }
+  .key-unfavorable { color: #c62828; font-weight: bold; }
+
+  /* ---- FOOTER ---- */
+  .exam-footer {
+    text-align: center; padding: 18px 40px;
+    font-size: 0.82rem; color: #888; border-top: 1px solid var(--border);
+    margin-top: 10px;
+  }
+
+  @media print {
+    body { background: white; font-size: 12pt; }
+    .problem, .instructions, .score-summary { margin: 0 0 16px; box-shadow: none; }
+    #answerKeyBtn, #answerKey { display: none !important; }
+    .student-info { page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="exam-header">
+  <h1>BAS357 Economic Decision Analysis &nbsp;|&nbsp; MOCK FINAL EXAMINATION</h1>
+  <h2>Sirindhorn International Institute of Technology (SIIT) &nbsp;&bull;&nbsp; Academic Year 2025–2026</h2>
+  <div class="exam-meta">
+    <span>Date: ___________________</span>
+    <span>Time Allowed: 3 Hours</span>
+    <span>Total Points: 35%</span>
+    <span>No. of Pages: 5</span>
+    <span>Open-book: NO</span>
+  </div>
+</div>
+
+<!-- STUDENT INFO -->
+<div class="student-info">
+  <div><label>Student Name: </label><input type="text" placeholder="Your full name"></div>
+  <div><label>Student ID: </label><input type="text" placeholder="e.g. 6322XXXXX"></div>
+  <div><label>Section: </label><input type="text" placeholder="e.g. A"></div>
+  <div><label>Seat No.: </label><input type="text" placeholder=""></div>
+</div>
+
+<!-- INSTRUCTIONS -->
+<div class="instructions">
+  <h3>General Instructions</h3>
+  <ol>
+    <li>This exam covers <strong>Problem 1</strong> (Financial Statement Analysis), <strong>Problem 2</strong> (Break-Even &amp; Sensitivity Analysis), and <strong>Problem 3</strong> (Risk Analysis).</li>
+    <li>Show <strong>all working / calculations</strong> in the space provided. Answers without supporting work will receive no credit.</li>
+    <li>Round percentage changes to the <strong>nearest whole percent</strong> unless otherwise stated. Round ratios to <strong>one decimal place</strong> unless stated otherwise.</li>
+    <li>Write neatly. Illegible answers will not be marked.</li>
+    <li>Use of unauthorized materials or electronic devices is strictly prohibited.</li>
+  </ol>
+</div>
+
+<!-- SCORE SUMMARY -->
+<div class="score-summary">
+  <table>
+    <thead><tr>
+      <th>Problem</th><th>Topic</th><th>Sub-Parts</th><th>Marks</th><th>Score (Examiner)</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>1A</td><td>Dollar &amp; Percentage Changes</td><td>7 items</td><td>3%</td><td></td></tr>
+      <tr><td>1B</td><td>Trend Analysis</td><td>Table + Comment</td><td>4%</td><td></td></tr>
+      <tr><td>1C</td><td>Common Size Income Statement</td><td>Table + Comment</td><td>3%</td><td></td></tr>
+      <tr><td>1D</td><td>Financial Ratio Analysis</td><td>Multiple ratios + Discussion</td><td>5%</td><td></td></tr>
+      <tr><td>2</td><td>Break-Even &amp; Sensitivity Analysis</td><td>10 questions</td><td>10%</td><td></td></tr>
+      <tr><td>3</td><td>Risk Analysis</td><td>4 questions</td><td>10%</td><td></td></tr>
+      <tr><td colspan="3"><strong>TOTAL</strong></td><td><strong>35%</strong></td><td></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ================================================================ -->
+<!--  PROBLEM 1                                                        -->
+<!-- ================================================================ -->
+<div class="problem">
+  <div class="problem-header">
+    <h2>Problem 1 &nbsp;–&nbsp; Financial Statement Analysis</h2>
+    <span class="pts">15 Marks</span>
+  </div>
+  <div class="problem-body">
+
+    <!-- PART A -->
+    <div class="part">
+      <span class="part-label">Part A &nbsp;|&nbsp; 3 Marks</span>
+      <div class="part-title">Dollar and Percentage Changes</div>
+
+      <div class="scenario">
+        Selected financial statement information for <strong>Lakewood Corporation</strong> for two successive years is given below.
+        Compute (i) the <strong>dollar change</strong> and (ii) the <strong>percentage change</strong> from 2024 to 2025 for each item.
+        Where a percentage change cannot be calculated, write <em>"N/A"</em> and briefly explain.
+        Round percentages to the nearest whole percent.
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">Item</th>
+            <th>2025</th>
+            <th>2024</th>
+            <th>Dollar Change</th>
+            <th>% Change</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>a. Accounts Receivable</td><td>$95,000</td><td>$125,000</td><td><input class="data-table" style="width:100px;border:none;border-bottom:1px solid #999" type="text"></td><td><input style="width:80px;border:none;border-bottom:1px solid #999" type="text"></td></tr>
+          <tr><td>b. Inventory</td><td>$180,000</td><td>$150,000</td><td><input style="width:100px;border:none;border-bottom:1px solid #999" type="text"></td><td><input style="width:80px;border:none;border-bottom:1px solid #999" type="text"></td></tr>
+          <tr><td>c. Cash</td><td>$0</td><td>$45,000</td><td><input style="width:100px;border:none;border-bottom:1px solid #999" type="text"></td><td><input style="width:80px;border:none;border-bottom:1px solid #999" type="text"></td></tr>
+          <tr><td>d. Retained Earnings</td><td>$210,000</td><td>$140,000</td><td><input style="width:100px;border:none;border-bottom:1px solid #999" type="text"></td><td><input style="width:80px;border:none;border-bottom:1px solid #999" type="text"></td></tr>
+          <tr><td>e. Notes Payable</td><td>$520,000</td><td>$400,000</td><td><input style="width:100px;border:none;border-bottom:1px solid #999" type="text"></td><td><input style="width:80px;border:none;border-bottom:1px solid #999" type="text"></td></tr>
+          <tr><td>f. Total Assets</td><td>$750,000</td><td>$700,000</td><td><input style="width:100px;border:none;border-bottom:1px solid #999" type="text"></td><td><input style="width:80px;border:none;border-bottom:1px solid #999" type="text"></td></tr>
+          <tr><td>g. Net Sales</td><td>$860,000</td><td>$820,000</td><td><input style="width:100px;border:none;border-bottom:1px solid #999" type="text"></td><td><input style="width:80px;border:none;border-bottom:1px solid #999" type="text"></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.85rem;color:#666;margin-top:6px;">* For item (c), explain why a percentage cannot be computed if applicable.</p>
+      <textarea class="open-answer" style="min-height:40px" placeholder="Explanation for item (c) if N/A..."></textarea>
+    </div><!-- /part A -->
+
+    <!-- PART B -->
+    <div class="part">
+      <span class="part-label">Part B &nbsp;|&nbsp; 4 Marks</span>
+      <div class="part-title">Trend Analysis</div>
+
+      <div class="scenario">
+        The table below shows five-year financial data for <strong>Nova Manufacturing Co.</strong> (dollar amounts in thousands).
+        Using <strong>2021 as the base year (100%)</strong>, compute the trend percentages for each item and each year.
+        Then comment on whether the trends are <strong>favorable or unfavorable</strong> and explain your reasoning.
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">Item</th>
+            <th>2025</th><th>2024</th><th>2023</th><th>2022</th><th>2021 (Base)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="section-header"><td colspan="6">Original Dollar Amounts</td></tr>
+          <tr><td>Net Sales</td><td>$64,000</td><td>$56,000</td><td>$50,000</td><td>$44,000</td><td>$40,000</td></tr>
+          <tr><td>Operating Expenses</td><td>$54,000</td><td>$44,000</td><td>$38,000</td><td>$30,000</td><td>$25,000</td></tr>
+          <tr class="section-header"><td colspan="6">Trend Percentages (compute below)</td></tr>
+          <tr><td>Net Sales</td>
+            <td><input style="width:60px;border:none;border-bottom:1px solid #999" type="text"></td>
+            <td><input style="width:60px;border:none;border-bottom:1px solid #999" type="text"></td>
+            <td><input style="width:60px;border:none;border-bottom:1px solid #999" type="text"></td>
+            <td><input style="width:60px;border:none;border-bottom:1px solid #999" type="text"></td>
+            <td>100%</td>
+          </tr>
+          <tr><td>Operating Expenses</td>
+            <td><input style="width:60px;border:none;border-bottom:1px solid #999" type="text"></td>
+            <td><input style="width:60px;border:none;border-bottom:1px solid #999" type="text"></td>
+            <td><input style="width:60px;border:none;border-bottom:1px solid #999" type="text"></td>
+            <td><input style="width:60px;border:none;border-bottom:1px solid #999" type="text"></td>
+            <td>100%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:10px;font-weight:bold;font-size:0.92rem;">Comment on the trends and state whether each is favorable or unfavorable:</p>
+      <textarea class="open-answer" placeholder="Net Sales trend: ...&#10;Operating Expenses trend: ...&#10;Overall assessment: ..."></textarea>
+    </div><!-- /part B -->
+
+    <!-- PART C -->
+    <div class="part">
+      <span class="part-label">Part C &nbsp;|&nbsp; 3 Marks</span>
+      <div class="part-title">Common Size Income Statements</div>
+
+      <div class="scenario">
+        Prepare <strong>common size income statements</strong> for <strong>Greenfield Company</strong> for 2024 and 2025.
+        Express each item as a percentage of sales (Sales = 100%).
+        Comment on whether changes from 2024 to 2025 are favorable or unfavorable.
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">Item</th>
+            <th>2025 ($)</th><th>2024 ($)</th><th>2025 (%)</th><th>2024 (%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Sales</td><td>$600,000</td><td>$500,000</td><td>100%</td><td>100%</td></tr>
+          <tr><td>Less: Cost of Goods Sold</td><td>$408,000</td><td>$350,000</td>
+            <td><input style="width:60px;border:none;border-bottom:1px solid #999" type="text"></td>
+            <td><input style="width:60px;border:none;border-bottom:1px solid #999" type="text"></td>
+          </tr>
+          <tr class="subtotal"><td>Gross Profit</td><td>$192,000</td><td>$150,000</td>
+            <td><input style="width:60px;border:none;border-bottom:1px solid #999" type="text"></td>
+            <td><input style="width:60px;border:none;border-bottom:1px solid #999" type="text"></td>
+          </tr>
+          <tr><td>Less: Operating Expenses</td><td>$138,000</td><td>$125,000</td>
+            <td><input style="width:60px;border:none;border-bottom:1px solid #999" type="text"></td>
+            <td><input style="width:60px;border:none;border-bottom:1px solid #999" type="text"></td>
+          </tr>
+          <tr class="total-row"><td>Net Income</td><td>$54,000</td><td>$25,000</td>
+            <td><input style="width:60px;border:none;border-bottom:1px solid #999" type="text"></td>
+            <td><input style="width:60px;border:none;border-bottom:1px solid #999" type="text"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:10px;font-weight:bold;font-size:0.92rem;">Comment on the changes from 2024 to 2025:</p>
+      <textarea class="open-answer" placeholder="Discuss COGS trend, Gross Profit trend, Operating Expenses trend, and Net Income trend. State whether each is favorable or unfavorable and why."></textarea>
+    </div><!-- /part C -->
+
+    <!-- PART D -->
+    <div class="part">
+      <span class="part-label">Part D &nbsp;|&nbsp; 5 Marks</span>
+      <div class="part-title">Financial Ratio Analysis</div>
+
+      <div class="scenario">
+        <strong>Atlas Electronics</strong> is a consumer electronics manufacturer. The following selected items appear in its most recent balance sheet (dollar amounts in millions):
+        <br><br>
+        <table class="data-table" style="max-width:420px">
+          <tr><td>Cash and Short-Term Investments</td><td>$ 32.5</td></tr>
+          <tr><td>Receivables</td><td>87.3</td></tr>
+          <tr><td>Inventories</td><td>45.6</td></tr>
+          <tr><td>Prepaid Expenses and Other Current Assets</td><td>18.9</td></tr>
+          <tr><td>Total Current Liabilities</td><td>95.4</td></tr>
+          <tr><td>Total Liabilities</td><td>210.8</td></tr>
+          <tr><td>Total Stockholders' Equity</td><td>285.0</td></tr>
+        </table>
+        <br>
+        Additional income statement data for the current year:
+        <table class="data-table" style="max-width:420px">
+          <tr><td>Net Sales</td><td>$ 680.0</td></tr>
+          <tr><td>Net Income</td><td>42.0</td></tr>
+          <tr><td>Total Assets (year-end)</td><td>495.8</td></tr>
+        </table>
+      </div>
+
+      <div class="question">
+        <p><span class="q-label">(a)</span> Using the information above, compute the following for Atlas Electronics:</p>
+        <div class="answer-line"><span>(1) Quick Assets:</span><input type="text"></div>
+        <div class="answer-line"><span>(2) Total Current Assets:</span><input type="text"></div>
+      </div>
+
+      <div class="question">
+        <p><span class="q-label">(b)</span> Compute the following ratios. (Round to <strong>one decimal place</strong>.)</p>
+        <div class="answer-line"><span>(1) Quick Ratio:</span><input type="text"></div>
+        <div class="answer-line"><span>(2) Current Ratio:</span><input type="text"></div>
+        <div class="answer-line"><span>(3) Working Capital ($):</span><input type="text"></div>
+        <div class="answer-line"><span>(4) Net Income as % of Sales:</span><input type="text"></div>
+        <div class="answer-line"><span>(5) Return on Assets:</span><input type="text"></div>
+        <div class="answer-line"><span>(6) Return on Stockholders' Equity:</span><input type="text"></div>
+      </div>
+
+      <div class="question" style="margin-top:10px">
+        <p><span class="q-label">(c)</span> Based on the ratios computed in (b), discuss whether Atlas Electronics appears <strong>liquid</strong> from the viewpoint of a short-term creditor. Support your answer with specific ratio values.</p>
+        <textarea class="open-answer"></textarea>
+      </div>
+    </div><!-- /part D -->
+
+  </div><!-- /problem-body -->
+</div><!-- /problem 1 -->
+
+
+<!-- ================================================================ -->
+<!--  PROBLEM 2                                                        -->
+<!-- ================================================================ -->
+<div class="problem">
+  <div class="problem-header">
+    <h2>Problem 2 &nbsp;–&nbsp; Break-Even Point &amp; Sensitivity Analysis</h2>
+    <span class="pts">10 Marks &nbsp;(1 Mark each)</span>
+  </div>
+  <div class="problem-body">
+
+    <!-- SCENARIO A -->
+    <div class="scenario" style="margin-bottom:18px">
+      <strong>Questions 1–6: Riverside Textile Company</strong><br><br>
+      Management has asked you to assist with cost-volume-profit analysis. The company processes raw cotton with a capacity of <strong>15,000 tons per year</strong>. It can sell output at <strong>$250 per ton</strong>. Cost structure:
+      <table class="data-table" style="max-width:480px;margin-top:10px">
+        <tr><td>Cost of raw cotton</td><td>$100 per ton</td></tr>
+        <tr><td>Processing costs — variable</td><td>$25 per ton</td></tr>
+        <tr><td>Processing costs — fixed</td><td>$500,000 per year</td></tr>
+        <tr><td>Marketing costs (all variable)</td><td>$50 per ton</td></tr>
+        <tr><td>Administrative costs (all fixed)</td><td>$250,000 per year</td></tr>
+      </table>
+    </div>
+
+    <div class="bep-q">
+      <div class="q-num">Question 1 &nbsp;(1 Mark)</div>
+      <p>Compute the <strong>contribution margin per ton</strong> and the <strong>contribution margin ratio</strong>.</p>
+      <div class="answer-line"><span>(a) Unit Contribution Margin:</span><input type="text" placeholder="$ per ton"></div>
+      <div class="answer-line"><span>(b) Contribution Margin Ratio:</span><input type="text" placeholder="%"></div>
+      <div class="work-area">Working space:</div>
+    </div>
+
+    <div class="bep-q">
+      <div class="q-num">Question 2 &nbsp;(1 Mark)</div>
+      <p>Compute the <strong>total fixed costs</strong> per year.</p>
+      <div class="answer-line"><span>Total Fixed Costs:</span><input type="text" placeholder="$"></div>
+      <div class="work-area">Working space:</div>
+    </div>
+
+    <div class="bep-q">
+      <div class="q-num">Question 3 &nbsp;(1 Mark)</div>
+      <p>Compute the <strong>break-even sales volume</strong> in (a) dollars and (b) tons of cotton.</p>
+      <div class="answer-line"><span>(a) Break-Even in Dollars:</span><input type="text" placeholder="$"></div>
+      <div class="answer-line"><span>(b) Break-Even in Tons:</span><input type="text" placeholder="tons"></div>
+      <div class="work-area">Working space:</div>
+    </div>
+
+    <div class="bep-q">
+      <div class="q-num">Question 4 &nbsp;(1 Mark)</div>
+      <p>The company's budget calls for a <strong>target operating income of $300,000</strong>. Compute the required sales volume in (a) dollars and (b) tons.</p>
+      <div class="answer-line"><span>(a) Required Sales in Dollars:</span><input type="text" placeholder="$"></div>
+      <div class="answer-line"><span>(b) Required Sales in Tons:</span><input type="text" placeholder="tons"></div>
+      <div class="work-area">Working space:</div>
+    </div>
+
+    <div class="bep-q">
+      <div class="q-num">Question 5 &nbsp;(1 Mark)</div>
+      <p>If variable processing costs increase from $25 to <strong>$40 per ton</strong> (all other costs unchanged), what is the new break-even point in <strong>tons</strong>? Comment briefly on the effect.</p>
+      <div class="answer-line"><span>New Break-Even (tons):</span><input type="text" placeholder="tons"></div>
+      <div class="work-area">Working space &amp; brief comment:</div>
+    </div>
+
+    <div class="bep-q">
+      <div class="q-num">Question 6 &nbsp;(1 Mark)</div>
+      <p>If the selling price is reduced from $250 to <strong>$220 per ton</strong> (original costs), what is the new break-even point in <strong>dollars</strong>? Is the company still able to break even within its capacity limit?</p>
+      <div class="answer-line"><span>New Break-Even in Dollars:</span><input type="text" placeholder="$"></div>
+      <div class="answer-line"><span>Can break even within capacity?</span><input type="text" placeholder="Yes / No"></div>
+      <div class="work-area">Working space:</div>
+    </div>
+
+    <!-- SCENARIO B -->
+    <div class="scenario" style="margin-top:22px;margin-bottom:18px">
+      <strong>Questions 7–10: Meridian Products Corp.</strong><br><br>
+      Meridian Products Corp. has the following cost data:
+      <table class="data-table" style="max-width:420px;margin-top:10px">
+        <tr><td>Total Fixed Costs</td><td>$600,000</td></tr>
+        <tr><td>Variable Costs</td><td>$36 per unit</td></tr>
+        <tr><td>Contribution Margin Ratio</td><td>25%</td></tr>
+      </table>
+    </div>
+
+    <div class="bep-q">
+      <div class="q-num">Question 7 &nbsp;(1 Mark)</div>
+      <p>Compute the <strong>unit sales price</strong> and the <strong>unit contribution margin</strong>.</p>
+      <div class="answer-line"><span>(a) Unit Sales Price:</span><input type="text" placeholder="$ per unit"></div>
+      <div class="answer-line"><span>(b) Unit Contribution Margin:</span><input type="text" placeholder="$ per unit"></div>
+      <div class="work-area">Working space:</div>
+    </div>
+
+    <div class="bep-q">
+      <div class="q-num">Question 8 &nbsp;(1 Mark)</div>
+      <p>Compute the <strong>break-even point in units</strong> for Meridian Products Corp.</p>
+      <div class="answer-line"><span>Break-Even Units:</span><input type="text" placeholder="units"></div>
+      <div class="work-area">Working space:</div>
+    </div>
+
+    <div class="bep-q">
+      <div class="q-num">Question 9 &nbsp;(1 Mark)</div>
+      <p>Compute the <strong>unit sales volume</strong> required to earn an operating income of <strong>$300,000</strong>.</p>
+      <div class="answer-line"><span>Required Units:</span><input type="text" placeholder="units"></div>
+      <div class="work-area">Working space:</div>
+    </div>
+
+    <div class="bep-q">
+      <div class="q-num">Question 10 &nbsp;(1 Mark)</div>
+      <p>Compute the <strong>dollar sales volume</strong> required to earn an operating income of <strong>$300,000</strong>.</p>
+      <div class="answer-line"><span>Required Dollar Sales:</span><input type="text" placeholder="$"></div>
+      <div class="work-area">Working space:</div>
+    </div>
+
+  </div>
+</div><!-- /problem 2 -->
+
+
+<!-- ================================================================ -->
+<!--  PROBLEM 3                                                        -->
+<!-- ================================================================ -->
+<div class="problem">
+  <div class="problem-header">
+    <h2>Problem 3 &nbsp;–&nbsp; Risk Analysis</h2>
+    <span class="pts">10 Marks &nbsp;(2.5 Marks each)</span>
+  </div>
+  <div class="problem-body">
+
+    <div class="bep-q" style="border-left-color:#c8a000">
+      <div class="q-num" style="color:#8a6a00">Question 1 &nbsp;(2.5 Marks)</div>
+      <p><strong>Define risk analysis.</strong> Explain <em>who</em> typically performs it, <em>why</em> it is important for business decision-making, and what general steps are involved in performing a risk analysis. Your answer should reference at least <strong>three steps</strong> covered in class.</p>
+      <textarea class="open-answer" style="min-height:130px" placeholder="Definition: ...&#10;&#10;Who performs it: ...&#10;&#10;Why it's important: ...&#10;&#10;Steps (at least 3): ..."></textarea>
+    </div>
+
+    <div class="bep-q" style="border-left-color:#c8a000;margin-top:14px">
+      <div class="q-num" style="color:#8a6a00">Question 2 &nbsp;(2.5 Marks)</div>
+      <p>The class covered <strong>five primary types of risk analysis</strong>. Identify each type and provide one sentence describing its purpose or distinguishing characteristic.</p>
+      <table class="data-table" style="margin-top:10px">
+        <thead><tr><th style="text-align:left;width:30%">Type of Risk Analysis</th><th style="text-align:left">Description / Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><input style="width:95%;border:none;border-bottom:1px solid #999" type="text" placeholder="1."></td><td><input style="width:95%;border:none;border-bottom:1px solid #999" type="text"></td></tr>
+          <tr><td><input style="width:95%;border:none;border-bottom:1px solid #999" type="text" placeholder="2."></td><td><input style="width:95%;border:none;border-bottom:1px solid #999" type="text"></td></tr>
+          <tr><td><input style="width:95%;border:none;border-bottom:1px solid #999" type="text" placeholder="3."></td><td><input style="width:95%;border:none;border-bottom:1px solid #999" type="text"></td></tr>
+          <tr><td><input style="width:95%;border:none;border-bottom:1px solid #999" type="text" placeholder="4."></td><td><input style="width:95%;border:none;border-bottom:1px solid #999" type="text"></td></tr>
+          <tr><td><input style="width:95%;border:none;border-bottom:1px solid #999" type="text" placeholder="5."></td><td><input style="width:95%;border:none;border-bottom:1px solid #999" type="text"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bep-q" style="border-left-color:#c8a000;margin-top:14px">
+      <div class="q-num" style="color:#8a6a00">Question 3 &nbsp;(2.5 Marks)</div>
+      <p><strong>Compare and contrast Quantitative and Qualitative risk analysis.</strong> In your answer:</p>
+      <ul style="margin:8px 0 8px 18px;font-size:0.91rem;">
+        <li>Explain how each approach identifies and evaluates risk.</li>
+        <li>Give <strong>one specific example of a tool or technique</strong> used in each approach as discussed in class.</li>
+        <li>Explain in which situation a company might prefer one approach over the other.</li>
+      </ul>
+      <textarea class="open-answer" style="min-height:130px" placeholder="Quantitative Risk Analysis: ...&#10;&#10;Qualitative Risk Analysis: ...&#10;&#10;When to prefer quantitative: ...&#10;&#10;When to prefer qualitative: ..."></textarea>
+    </div>
+
+    <div class="bep-q" style="border-left-color:#c8a000;margin-top:14px">
+      <div class="q-num" style="color:#8a6a00">Question 4 &nbsp;(2.5 Marks)</div>
+      <p>A pharmaceutical company estimates there is a <strong>2% chance</strong> that a batch of medicine will be defective. If defective products reach the market, the company estimates the total cost (recalls, legal, reputation damage) would be <strong>$500,000</strong>.</p>
+      <br>
+      <p><strong>(a)</strong> Calculate the <strong>risk value</strong> of this defective batch event. Show your formula and working.</p>
+      <div class="answer-line"><span>Risk Value:</span><input type="text" placeholder="$"></div>
+      <div class="work-area" style="min-height:40px">Working:</div>
+      <br>
+      <p><strong>(b)</strong> Based on this risk value, should management invest in a quality control upgrade costing <strong>$15,000</strong> that would completely eliminate this defect risk? Justify your answer.</p>
+      <textarea class="open-answer" style="min-height:60px" placeholder="Decision: ...&#10;Justification: ..."></textarea>
+      <br>
+      <p><strong>(c)</strong> List <strong>two advantages</strong> and <strong>two disadvantages</strong> of conducting risk analysis, as discussed in class.</p>
+      <table class="data-table" style="max-width:700px;margin-top:8px">
+        <thead><tr><th style="text-align:left">Advantages</th><th style="text-align:left">Disadvantages</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><input style="width:95%;border:none;border-bottom:1px solid #999" type="text" placeholder="1."></td>
+            <td><input style="width:95%;border:none;border-bottom:1px solid #999" type="text" placeholder="1."></td>
+          </tr>
+          <tr>
+            <td><input style="width:95%;border:none;border-bottom:1px solid #999" type="text" placeholder="2."></td>
+            <td><input style="width:95%;border:none;border-bottom:1px solid #999" type="text" placeholder="2."></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div><!-- /problem 3 -->
+
+
+<!-- ================================================================ -->
+<!--  ANSWER KEY BUTTON                                                -->
+<!-- ================================================================ -->
+<button id="answerKeyBtn" onclick="toggleKey()">Show Answer Key</button>
+
+<!-- ================================================================ -->
+<!--  ANSWER KEY                                                       -->
+<!-- ================================================================ -->
+<div id="answerKey">
+  <div class="key-header">ANSWER KEY &amp; SOLUTIONS — BAS357 Mock Final Exam</div>
+  <div class="key-body">
+
+    <!-- P1A -->
+    <div class="key-section">
+      <h3>Problem 1A — Dollar &amp; Percentage Changes (Lakewood Corporation)</h3>
+      <p style="font-size:0.88rem;color:#555;margin-bottom:8px">Formula: % Change = (2025 – 2024) / 2024 × 100. If base year = 0, % cannot be computed.</p>
+      <table class="key-table">
+        <thead><tr><th style="text-align:left">Item</th><th>Dollar Change</th><th>% Change</th><th>Direction</th></tr></thead>
+        <tbody>
+          <tr><td>a. Accounts Receivable</td><td>−$30,000</td><td class="key-unfavorable">−24%</td><td>↓ Decrease</td></tr>
+          <tr><td>b. Inventory</td><td>+$30,000</td><td>+20%</td><td>↑ Increase</td></tr>
+          <tr><td>c. Cash</td><td>−$45,000</td><td><em>N/A (÷ 0)</em></td><td>↓ Decrease 100%</td></tr>
+          <tr><td>d. Retained Earnings</td><td>+$70,000</td><td class="key-favorable">+50%</td><td>↑ Increase</td></tr>
+          <tr><td>e. Notes Payable</td><td>+$120,000</td><td>+30%</td><td>↑ Increase (liability)</td></tr>
+          <tr><td>f. Total Assets</td><td>+$50,000</td><td>+7%</td><td>↑ Increase</td></tr>
+          <tr><td>g. Net Sales</td><td>+$40,000</td><td class="key-favorable">+5%</td><td>↑ Increase</td></tr>
+        </tbody>
+      </table>
+      <p class="key-note">Note for (c): Cash went from $45,000 to $0. A percentage decrease cannot be computed using this formula because the base is $45,000 → not zero. Actually it CAN be computed: (0−45,000)/45,000 = −100%. Write −100% decrease. N/A only applies when the base year value is zero.</p>
+      <p class="key-note" style="color:#2e7d32;font-weight:bold">Correction: c. Cash = −$45,000 decrease = −100% (not N/A). The base 2024 = $45,000 ≠ 0.</p>
+    </div>
+
+    <!-- P1B -->
+    <div class="key-section">
+      <h3>Problem 1B — Trend Analysis (Nova Manufacturing Co.)</h3>
+      <p style="font-size:0.88rem;color:#555;margin-bottom:8px">Formula: Trend % = (Year Amount / Base Year Amount) × 100</p>
+      <table class="key-table">
+        <thead><tr><th style="text-align:left">Item</th><th>2025</th><th>2024</th><th>2023</th><th>2022</th><th>2021</th></tr></thead>
+        <tbody>
+          <tr><td>Net Sales</td><td>160%</td><td>140%</td><td>125%</td><td>110%</td><td>100%</td></tr>
+          <tr><td>Operating Expenses</td><td>216%</td><td>176%</td><td>152%</td><td>120%</td><td>100%</td></tr>
+        </tbody>
+      </table>
+      <p class="key-note"><span class="key-favorable">Net Sales trend: FAVORABLE</span> — Sales have grown steadily from the base year, indicating increasing revenue.</p>
+      <p class="key-note"><span class="key-unfavorable">Operating Expenses trend: UNFAVORABLE</span> — Operating expenses are rising much faster than sales (216% vs. 160%). This means the company's cost efficiency is deteriorating. Each dollar of sales requires more in operating costs, which will compress profitability over time. Management should investigate the root cause of the expense growth.</p>
+    </div>
+
+    <!-- P1C -->
+    <div class="key-section">
+      <h3>Problem 1C — Common Size Income Statement (Greenfield Company)</h3>
+      <table class="key-table">
+        <thead><tr><th style="text-align:left">Item</th><th>2025 ($)</th><th>2024 ($)</th><th>2025 (%)</th><th>2024 (%)</th></tr></thead>
+        <tbody>
+          <tr><td>Sales</td><td>$600,000</td><td>$500,000</td><td>100%</td><td>100%</td></tr>
+          <tr><td>Cost of Goods Sold</td><td>$408,000</td><td>$350,000</td><td>68%</td><td>70%</td></tr>
+          <tr><td>Gross Profit</td><td>$192,000</td><td>$150,000</td><td>32%</td><td>30%</td></tr>
+          <tr><td>Operating Expenses</td><td>$138,000</td><td>$125,000</td><td>23%</td><td>25%</td></tr>
+          <tr><td>Net Income</td><td>$54,000</td><td>$25,000</td><td>9%</td><td>5%</td></tr>
+        </tbody>
+      </table>
+      <p class="key-note"><span class="key-favorable">All changes from 2024 → 2025 are FAVORABLE.</span> COGS as a % of sales decreased from 70% to 68%, meaning the company is producing more efficiently. Gross profit margin improved from 30% to 32%. Operating expenses per dollar of sales fell from 25¢ to 23¢. The combined effect drove net income margin from 5% to 9% — more than doubling profit efficiency.</p>
+    </div>
+
+    <!-- P1D -->
+    <div class="key-section">
+      <h3>Problem 1D — Financial Ratio Analysis (Atlas Electronics)</h3>
+      <div class="key-item"><span class="ki-label">(a1) Quick Assets:</span><span class="ki-val">$32.5M + $87.3M = $119.8M</span></div>
+      <div class="key-item"><span class="ki-label">(a2) Current Assets:</span><span class="ki-val">$119.8M + $45.6M + $18.9M = $184.3M</span></div>
+      <div class="key-item"><span class="ki-label">(b1) Quick Ratio:</span><span class="ki-val">$119.8 ÷ $95.4 = 1.3 to 1</span></div>
+      <div class="key-item"><span class="ki-label">(b2) Current Ratio:</span><span class="ki-val">$184.3 ÷ $95.4 = 1.9 to 1</span></div>
+      <div class="key-item"><span class="ki-label">(b3) Working Capital:</span><span class="ki-val">$184.3M − $95.4M = $88.9M</span></div>
+      <div class="key-item"><span class="ki-label">(b4) Net Income % of Sales:</span><span class="ki-val">$42.0 ÷ $680.0 = 6.2%</span></div>
+      <div class="key-item"><span class="ki-label">(b5) Return on Assets:</span><span class="ki-val">$42.0 ÷ $495.8 = 8.5%</span></div>
+      <div class="key-item"><span class="ki-label">(b6) Return on Equity:</span><span class="ki-val">$42.0 ÷ $285.0 = 14.7%</span></div>
+      <p class="key-note">(c) Atlas Electronics appears reasonably liquid. Its current ratio of 1.9:1 indicates that for every $1 of current liabilities, the company holds $1.90 in current assets — above the general benchmark of 2:1. The quick ratio of 1.3:1 means the company can cover all current liabilities even excluding inventories and prepaid expenses. Working capital of $88.9M provides a substantial cushion. From a short-term creditor's perspective, Atlas appears capable of meeting its near-term obligations.</p>
+    </div>
+
+    <!-- P2 -->
+    <div class="key-section">
+      <h3>Problem 2 — Break-Even &amp; Sensitivity Analysis</h3>
+
+      <p style="font-weight:bold;margin-bottom:6px">Riverside Textile Company (Q1–Q6)</p>
+      <div class="key-item"><span class="ki-label">Q1a — Unit CM:</span><span class="ki-val">$250 − ($100 + $25 + $50) = $250 − $175 = <strong>$75 per ton</strong></span></div>
+      <div class="key-item"><span class="ki-label">Q1b — CM Ratio:</span><span class="ki-val">$75 ÷ $250 = <strong>30%</strong></span></div>
+      <div class="key-item"><span class="ki-label">Q2 — Fixed Costs:</span><span class="ki-val">$500,000 + $250,000 = <strong>$750,000</strong></span></div>
+      <div class="key-item"><span class="ki-label">Q3a — BEP ($):</span><span class="ki-val">$750,000 ÷ 0.30 = <strong>$2,500,000</strong></span></div>
+      <div class="key-item"><span class="ki-label">Q3b — BEP (tons):</span><span class="ki-val">$750,000 ÷ $75 = <strong>10,000 tons</strong></span></div>
+      <div class="key-item"><span class="ki-label">Q4a — Target $ (OI=$300K):</span><span class="ki-val">($750,000 + $300,000) ÷ 0.30 = $1,050,000 ÷ 0.30 = <strong>$3,500,000</strong></span></div>
+      <div class="key-item"><span class="ki-label">Q4b — Target tons:</span><span class="ki-val">$3,500,000 ÷ $250 = <strong>14,000 tons</strong></span></div>
+      <div class="key-item"><span class="ki-label">Q5 — New var cost:</span><span class="ki-val">$100 + $40 + $50 = $190. New CM = $60. BEP = $750,000 ÷ $60 = <strong>12,500 tons</strong> (BEP rises; higher variable cost erodes CM).</span></div>
+      <div class="key-item"><span class="ki-label">Q6 — New price $220:</span><span class="ki-val">New CM = $220 − $175 = $45. CM ratio = $45/$220 = 20.45%. BEP ($) = $750,000 ÷ 0.2045 ≈ <strong>$3,667,000</strong>. BEP (tons) = $750,000/$45 ≈ 16,667 tons. Exceeds capacity of 15,000 tons → <strong>Cannot break even within capacity.</strong></span></div>
+
+      <p style="font-weight:bold;margin:12px 0 6px">Meridian Products Corp. (Q7–Q10)</p>
+      <div class="key-item"><span class="ki-label">Q7a — Unit Price:</span><span class="ki-val">Variable cost ratio = 100% − 25% = 75%. Price = $36 ÷ 0.75 = <strong>$48 per unit</strong></span></div>
+      <div class="key-item"><span class="ki-label">Q7b — Unit CM:</span><span class="ki-val">$48 × 25% = <strong>$12 per unit</strong></span></div>
+      <div class="key-item"><span class="ki-label">Q8 — BEP (units):</span><span class="ki-val">$600,000 ÷ $12 = <strong>50,000 units</strong></span></div>
+      <div class="key-item"><span class="ki-label">Q9 — Units for OI=$300K:</span><span class="ki-val">($600,000 + $300,000) ÷ $12 = $900,000 ÷ $12 = <strong>75,000 units</strong></span></div>
+      <div class="key-item"><span class="ki-label">Q10 — $ Sales for OI=$300K:</span><span class="ki-val">($600,000 + $300,000) ÷ 0.25 = $900,000 ÷ 0.25 = <strong>$3,600,000</strong></span></div>
+    </div>
+
+    <!-- P3 -->
+    <div class="key-section">
+      <h3>Problem 3 — Risk Analysis (Model Answers)</h3>
+
+      <p style="font-weight:bold;margin-bottom:6px">Q1 — Definition &amp; Steps</p>
+      <p class="key-note"><strong>Definition:</strong> Risk analysis is the process of assessing the likelihood of an adverse event occurring that may negatively affect a business, investment, or project. It identifies potential risks and estimates the extent of their impact.</p>
+      <p class="key-note"><strong>Who performs it:</strong> Corporations, governments, nonprofits, and investors.</p>
+      <p class="key-note"><strong>Why important:</strong> It helps determine whether to undertake a project, approve a financial application, and what actions to take to protect interests. Almost all large businesses require a minimum level of risk analysis.</p>
+      <p class="key-note"><strong>Steps (6 total from class):</strong> (1) Identify Risks — list internal and external potential risks; (2) Identify Uncertainty — quantify the range of risk each potential event may hold; (3) Estimate Impact — calculate risk value = probability × cost; (4) Build Analysis Models — use scenario analysis or simulation; (5) Analyze Results — compare likelihood, projected financial impact, model simulations; (6) Implement Solutions — put plans into action (insurance, divestment, risk sharing, or acceptance).</p>
+
+      <p style="font-weight:bold;margin:12px 0 6px">Q2 — Five Types</p>
+      <div class="key-item"><span class="ki-label">1. Cost-Benefit:</span><span>Compares financial and non-financial benefits to expenses related to a decision.</span></div>
+      <div class="key-item"><span class="ki-label">2. Risk-Benefit:</span><span>Compares potential benefits with associated risks; ranks benefits by likelihood of success or projected impact.</span></div>
+      <div class="key-item"><span class="ki-label">3. Needs Risk:</span><span>Examines the current state of a company to identify gaps or deficiencies, guiding where to allocate resources.</span></div>
+      <div class="key-item"><span class="ki-label">4. Business Impact:</span><span>Determines how a specific risk event (e.g., a strike, supply disruption) would impact business operations day-by-day.</span></div>
+      <div class="key-item"><span class="ki-label">5. Root Cause:</span><span>Identifies and eliminates processes causing problems that should not be occurring; the opposite of a needs analysis.</span></div>
+
+      <p style="font-weight:bold;margin:12px 0 6px">Q3 — Quantitative vs. Qualitative</p>
+      <p class="key-note"><strong>Quantitative:</strong> Uses numerical values, simulation, or deterministic statistics to model risk. Inputs are assumptions and random variables. Output is a range of probabilities/outcomes analyzed via graphs, scenario analysis, and sensitivity analysis. Tool example: <em>Sensitivity analysis table</em> (e.g., how exchange rate changes affect the bottom line).</p>
+      <p class="key-note"><strong>Qualitative:</strong> Does not assign numerical ratings. Instead uses written definitions of uncertainties, evaluates the extent of impact, and outlines countermeasure plans. Tool examples: <em>SWOT analysis, cause-and-effect diagrams, decision matrices.</em></p>
+      <p class="key-note"><strong>Prefer quantitative</strong> when precise financial data is available and management needs to quantify risk in dollar terms (e.g., investment decisions). <strong>Prefer qualitative</strong> when risks are hard to quantify (e.g., reputational risk, employee morale) or when speed of analysis is required.</p>
+
+      <p style="font-weight:bold;margin:12px 0 6px">Q4 — Risk Value Calculation &amp; Discussion</p>
+      <div class="key-item"><span class="ki-label">Risk Value:</span><span class="ki-val">2% × $500,000 = <strong>$10,000</strong></span></div>
+      <p class="key-note"><strong>Decision:</strong> YES, invest in the upgrade. The risk value of the defect event is $10,000, but the upgrade costs only $15,000 — however, the $10,000 is a <em>probabilistic expected cost</em>. If the defect occurs even once, it costs $500,000, far exceeding the $15,000 upgrade. The upgrade eliminates the risk entirely for $15,000. The expected value of perfect safety (eliminating the $10,000/year expected loss) means the upgrade pays back in roughly 1.5 years. Most would argue the upgrade is justified.</p>
+      <p class="key-note"><strong>Advantages:</strong> (1) Allows companies to make informed decisions and plan for contingencies before bad things occur. (2) Helps quantify risk so management can avoid unprofitable projects and reduce the likelihood of financial stress. (3) Can detect early warning signs and lead to stronger internal controls and risk mitigation.</p>
+      <p class="key-note"><strong>Disadvantages:</strong> (1) Relies heavily on estimates, so it may be difficult to perform accurately for certain risks. (2) Cannot predict truly unpredictable events (black swans). (3) May underestimate risk magnitude or occurrence, leading to overconfident operations.</p>
+    </div>
+
+  </div>
+</div><!-- /answerKey -->
+
+
+<div class="exam-footer">
+  BAS357 Economic Decision Analysis &nbsp;|&nbsp; Mock Exam — Prepared from Class 9–14 Material &nbsp;|&nbsp; Academic Year 2025–2026<br>
+  <em>Adapted from: Financial &amp; Managerial Accounting (Williams, Haka, Bettner &amp; Carcello, 17th Ed.) and Investopedia (Adam Hayes, 2025)</em>
+</div>
+
+<script>
+function toggleKey() {
+  const key = document.getElementById('answerKey');
+  const btn = document.getElementById('answerKeyBtn');
+  if (key.classList.contains('visible')) {
+    key.classList.remove('visible');
+    btn.textContent = 'Show Answer Key';
+  } else {
+    key.classList.add('visible');
+    btn.textContent = 'Hide Answer Key';
+    key.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+</script>
+
+</body>
+</html>
