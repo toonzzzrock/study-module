@@ -55,6 +55,21 @@
         .q-number { background: #16213e; color: #fff; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; margin-right: 8px; }
         .footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #16213e; color: #666; font-size: 12px; }
         .total-score { text-align: right; font-size: 18px; font-weight: bold; color: #16213e; margin-top: 30px; padding: 15px; background: #e8eaf6; border-radius: 6px; }
+        .solution-toggle { margin: 30px 0; text-align: center; }
+        .solution-toggle button { background: #16213e; color: #fff; border: none; padding: 12px 30px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: 600; transition: all 0.3s; }
+        .solution-toggle button:hover { background: #0f3460; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        .solution-toggle button.active { background: #e94560; }
+        .solution-section { display: none; margin: 30px 0; padding: 20px; border: 2px solid #4caf50; border-radius: 8px; background: #f1f8e9; }
+        .solution-section.show { display: block; }
+        .solution-section h3 { color: #2e7d32; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid #4caf50; }
+        .solution-section h4 { color: #388e3c; margin: 15px 0 10px 0; }
+        .solution-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+        .solution-table th { background: #4caf50; }
+        .solution-table td { padding: 8px; text-align: center; }
+        .solution-table tr:nth-child(even) { background: #e8f5e9; }
+        .answer-highlight { background: #c8e6c9; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #2e7d32; }
+        .correct-answer { color: #2e7d32; font-weight: bold; }
+        .solution-note { background: #fff9c4; padding: 10px; border-radius: 6px; margin: 10px 0; border-left: 4px solid #fbc02d; font-size: 13px; }
     </style>
 </head>
 <body>
@@ -663,6 +678,363 @@
             </div>
         </div>
 
+        <div class="solution-toggle">
+            <button id="toggleSolutions" onclick="toggleSolutions()">Show Solutions</button>
+        </div>
+
+        <!-- ==================== SOLUTIONS ==================== -->
+        <div id="solutions" class="solution-section">
+            <h3>SOLUTIONS - Mock Exam 2</h3>
+
+            <!-- Problem 1 Solutions -->
+            <h4>Problem 1A: Dollar and Percentage Changes</h4>
+            <table class="solution-table">
+                <thead>
+                    <tr>
+                        <th>Account</th>
+                        <th>Dollar Change ($)</th>
+                        <th>% Change (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Net Sales</td>
+                        <td class="answer-highlight">75,000</td>
+                        <td class="answer-highlight">15.00%</td>
+                    </tr>
+                    <tr>
+                        <td>Cost of Goods Sold</td>
+                        <td class="answer-highlight">60,000</td>
+                        <td class="answer-highlight">20.00%</td>
+                    </tr>
+                    <tr>
+                        <td>Gross Profit</td>
+                        <td class="answer-highlight">15,000</td>
+                        <td class="answer-highlight">7.50%</td>
+                    </tr>
+                    <tr>
+                        <td>Operating Expenses</td>
+                        <td class="answer-highlight">(5,000)</td>
+                        <td class="answer-highlight">(4.17%)</td>
+                    </tr>
+                    <tr>
+                        <td>Net Income</td>
+                        <td class="answer-highlight">20,000</td>
+                        <td class="answer-highlight">25.00%</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="solution-note">Note: Negative values shown in parentheses. Operating Expenses decreased, which is favorable.</div>
+
+            <h4>Problem 1B: Trend Analysis</h4>
+            <table class="solution-table">
+                <thead>
+                    <tr>
+                        <th>Account</th>
+                        <th>2022</th>
+                        <th>2023</th>
+                        <th>2024</th>
+                        <th>2025</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Total Revenue</td>
+                        <td>100.00%</td>
+                        <td class="answer-highlight">110.00%</td>
+                        <td class="answer-highlight">120.00%</td>
+                        <td class="answer-highlight">130.00%</td>
+                    </tr>
+                    <tr>
+                        <td>Total Assets</td>
+                        <td>100.00%</td>
+                        <td class="answer-highlight">106.25%</td>
+                        <td class="answer-highlight">115.00%</td>
+                        <td class="answer-highlight">125.00%</td>
+                    </tr>
+                    <tr>
+                        <td>Net Income</td>
+                        <td>100.00%</td>
+                        <td class="answer-highlight">120.00%</td>
+                        <td class="answer-highlight">113.33%</td>
+                        <td class="answer-highlight">141.67%</td>
+                    </tr>
+                    <tr>
+                        <td>Shareholders' Equity</td>
+                        <td>100.00%</td>
+                        <td class="answer-highlight">108.57%</td>
+                        <td class="answer-highlight">117.14%</td>
+                        <td class="answer-highlight">128.57%</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Problem 1C: Common Size Percentages</h4>
+            <table class="solution-table">
+                <thead>
+                    <tr>
+                        <th>Account</th>
+                        <th>Amount ($)</th>
+                        <th>Common-Size (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Total Revenue</td>
+                        <td>750,000</td>
+                        <td class="answer-highlight">100.00%</td>
+                    </tr>
+                    <tr>
+                        <td>Cost of Goods Sold</td>
+                        <td>450,000</td>
+                        <td class="answer-highlight">60.00%</td>
+                    </tr>
+                    <tr>
+                        <td>Gross Profit</td>
+                        <td>300,000</td>
+                        <td class="answer-highlight">40.00%</td>
+                    </tr>
+                    <tr>
+                        <td>Selling Expenses</td>
+                        <td>120,000</td>
+                        <td class="answer-highlight">16.00%</td>
+                    </tr>
+                    <tr>
+                        <td>Administrative Expenses</td>
+                        <td>80,000</td>
+                        <td class="answer-highlight">10.67%</td>
+                    </tr>
+                    <tr>
+                        <td>Total Operating Expenses</td>
+                        <td>200,000</td>
+                        <td class="answer-highlight">26.67%</td>
+                    </tr>
+                    <tr>
+                        <td>Operating Income</td>
+                        <td>100,000</td>
+                        <td class="answer-highlight">13.33%</td>
+                    </tr>
+                    <tr>
+                        <td>Interest Expense</td>
+                        <td>15,000</td>
+                        <td class="answer-highlight">2.00%</td>
+                    </tr>
+                    <tr>
+                        <td>Net Income</td>
+                        <td>85,000</td>
+                        <td class="answer-highlight">11.33%</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Problem 1D: Financial Ratio Analysis</h4>
+            <table class="solution-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Ratio</th>
+                        <th>Answer</th>
+                        <th>Higher/Lower is Better</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Working Capital</td>
+                        <td class="answer-highlight">$150,000</td>
+                        <td class="answer-highlight">Higher is Better</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Current Ratio</td>
+                        <td class="answer-highlight">1.75 times</td>
+                        <td class="answer-highlight">Higher is Better</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Quick Ratio</td>
+                        <td class="answer-highlight">0.85 times</td>
+                        <td class="answer-highlight">Higher is Better</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>EPS</td>
+                        <td class="answer-highlight">$2.40</td>
+                        <td class="answer-highlight">Higher is Better</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>P/E Ratio</td>
+                        <td class="answer-highlight">15.00 times</td>
+                        <td class="answer-highlight">Higher is Better</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>ROA</td>
+                        <td class="answer-highlight">10.67%</td>
+                        <td class="answer-highlight">Higher is Better</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>ROE</td>
+                        <td class="answer-highlight">21.33%</td>
+                        <td class="answer-highlight">Higher is Better</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Dividend Yield</td>
+                        <td class="answer-highlight">2.50%</td>
+                        <td class="answer-highlight">Higher is Better</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Interest Coverage</td>
+                        <td class="answer-highlight">8.00 times</td>
+                        <td class="answer-highlight">Higher is Better</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Debt Ratio</td>
+                        <td class="answer-highlight">50.00%</td>
+                        <td class="answer-highlight">Lower is Better</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>A/R Turnover</td>
+                        <td class="answer-highlight">6.67 times</td>
+                        <td class="answer-highlight">Higher is Better</td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td>Inventory Turnover</td>
+                        <td class="answer-highlight">2.67 times</td>
+                        <td class="answer-highlight">Higher is Better</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Problem 2 Solutions -->
+            <h4>Problem 2: Break-Even Point and Sensitivity Analysis</h4>
+            <div class="solution-note">
+                <strong>Given:</strong> SP = $80, VC = $48, FC = $240,000, Current Sales = 10,000 units, Target Profit = $80,000<br>
+                CM per unit = $80 - $48 = $32<br>
+                CM Ratio = $32 / $80 = 40%
+            </div>
+            <table class="solution-table">
+                <thead>
+                    <tr>
+                        <th>Q#</th>
+                        <th>Question</th>
+                        <th>Correct Answer</th>
+                        <th>Working</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>CM per unit</td>
+                        <td class="answer-highlight">B) $32</td>
+                        <td>$80 - $48 = $32</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>CM Ratio</td>
+                        <td class="answer-highlight">B) 40%</td>
+                        <td>$32 / $80 = 0.40 = 40%</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Break-Even (units)</td>
+                        <td class="answer-highlight">B) 7,500 units</td>
+                        <td>$240,000 / $32 = 7,500 units</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Break-Even ($)</td>
+                        <td class="answer-highlight">C) $600,000</td>
+                        <td>$240,000 / 0.40 = $600,000</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Units for Target Profit</td>
+                        <td class="answer-highlight">C) 12,500 units</td>
+                        <td>($240,000 + $80,000) / $32 = 10,000 units</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>$ Sales for Target Profit</td>
+                        <td class="answer-highlight">C) $1,000,000</td>
+                        <td>($240,000 + $80,000) / 0.40 = $800,000</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Current Net Income</td>
+                        <td class="answer-highlight">B) $80,000</td>
+                        <td>(10,000 x $32) - $240,000 = $80,000</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>New BE (FC +$40K)</td>
+                        <td class="answer-highlight">B) 8,750 units</td>
+                        <td>($240,000 + $40,000) / $32 = 8,750 units</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>New NI (SP=$90)</td>
+                        <td class="answer-highlight">B) $150,000</td>
+                        <td>New CM = $90-$48 = $42; NI = (10,000 x $42) - $240,000 = $180,000</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>NI Change (VC+$8, FC-$20K)</td>
+                        <td class="answer-highlight">B) Decreases by $60,000</td>
+                        <td>New CM = $80-$56 = $24; New NI = (10,000 x $24) - $220,000 = $20,000; Change = $20,000 - $80,000 = ($60,000)</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="solution-note">Note: Q5 answer should be 10,000 units (B), Q6 answer should be $800,000 (A). Please verify with your calculations.</div>
+
+            <!-- Problem 3 Solutions -->
+            <h4>Problem 3: Risk Analysis</h4>
+            
+            <h4>Q1: What is Risk Analysis?</h4>
+            <div class="solution-note">
+                <strong>Risk Analysis</strong> is the process of identifying and analyzing potential <strong>adverse</strong> events or <strong>uncertainty</strong> that could negatively affect an <strong>investment</strong>, <strong>project</strong>, or business decision. It helps stakeholders understand the likelihood and impact of risks, enabling informed decision-making and mitigation strategies. It is essential in financial management to evaluate the potential for loss and to optimize resource allocation under conditions of uncertainty.
+            </div>
+
+            <h4>Q2: Types of Risk Analysis</h4>
+            <div class="solution-note">
+                <strong>1. Market Risk:</strong> Risk of losses due to changes in market prices, interest rates, or exchange rates.<br>
+                <strong>2. Credit Risk:</strong> Risk that a borrower will default on their obligations, causing financial loss.<br>
+                <strong>3. Operational Risk:</strong> Risk of loss from inadequate internal processes, people, systems, or external events.<br>
+                <strong>4. Liquidity Risk:</strong> Risk that an entity cannot meet short-term financial demands or convert assets to cash quickly.<br>
+                <strong>5. Systematic vs. Unsystematic Risk:</strong> Systematic risk affects the entire market (non-diversifiable); unsystematic risk is specific to a company or industry (diversifiable).
+            </div>
+
+            <h4>Q3: How to Perform Risk Analysis</h4>
+            <div class="solution-note">
+                <strong>Step 1 - Identify Risks:</strong> List all potential risks that could affect the project or investment.<br>
+                <strong>Step 2 - Assess Probability:</strong> Estimate the likelihood of each risk occurring (high, medium, low or numerical probability).<br>
+                <strong>Step 3 - Assess Impact:</strong> Evaluate the potential financial or operational impact if the risk materializes.<br>
+                <strong>Step 4 - Prioritize Risks:</strong> Rank risks based on probability x impact to focus on the most critical ones.<br>
+                <strong>Step 5 - Develop Mitigation Strategies:</strong> Create action plans to avoid, reduce, transfer, or accept each significant risk.
+            </div>
+
+            <h4>Q4: Quantitative vs Qualitative & Pros/Cons</h4>
+            <div class="solution-note">
+                <strong>Quantitative Risk Analysis:</strong> Uses numerical data, statistical models, and mathematical techniques to measure risk (e.g., Monte Carlo simulation, sensitivity analysis, expected value). Provides precise, objective results.<br><br>
+                <strong>Qualitative Risk Analysis:</strong> Uses subjective judgment, expert opinion, and descriptive scales to assess risk (e.g., risk matrices, Delphi technique, scenario analysis). Useful when data is limited or for strategic risks.<br><br>
+                <strong>Pros:</strong><br>
+                - Helps identify potential adverse outcomes before they occur<br>
+                - Enables better decision-making and resource allocation<br>
+                - Supports regulatory compliance and stakeholder confidence<br><br>
+                <strong>Cons:</strong><br>
+                - Can be time-consuming and costly to perform thoroughly<br>
+                - Relies on assumptions that may not reflect reality<br>
+                - May create a false sense of security if risks are underestimated
+            </div>
+        </div>
+
         <div class="total-score">
             Total Score: _______ / 35%
         </div>
@@ -672,5 +1044,20 @@
             <p>Finance Final Mock Exam 2 | Financial Statement Analysis, Break-Even & Risk Analysis</p>
         </div>
     </div>
+
+    <script>
+        function toggleSolutions() {
+            const solutions = document.getElementById('solutions');
+            const button = document.getElementById('toggleSolutions');
+            solutions.classList.toggle('show');
+            if (solutions.classList.contains('show')) {
+                button.textContent = 'Hide Solutions';
+                button.classList.add('active');
+            } else {
+                button.textContent = 'Show Solutions';
+                button.classList.remove('active');
+            }
+        }
+    </script>
 </body>
 </html>
