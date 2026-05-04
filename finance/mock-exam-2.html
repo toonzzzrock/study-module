@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Final Mock Exam 2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; color: #1a1a2e; line-height: 1.6; padding: 20px; }
+        .exam-container { max-width: 900px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+        .exam-header { text-align: center; border-bottom: 3px solid #16213e; padding-bottom: 20px; margin-bottom: 30px; }
+        .exam-header h1 { font-size: 28px; color: #16213e; margin-bottom: 5px; }
+        .exam-header h2 { font-size: 20px; color: #0f3460; font-weight: normal; }
+        .exam-info { display: flex; justify-content: space-between; margin: 20px 0; padding: 15px; background: #e8eaf6; border-radius: 6px; }
+        .exam-info div { font-size: 14px; }
+        .exam-info span { font-weight: bold; }
+        .student-info { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; padding: 15px; border: 1px dashed #999; border-radius: 6px; }
+        .student-info label { font-weight: 600; }
+        .student-info .blank { border-bottom: 1px solid #333; display: inline-block; min-width: 200px; }
+        .problem { margin: 30px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; }
+        .problem-header { background: #16213e; color: #fff; padding: 12px 20px; border-radius: 6px 6px 0 0; margin: -20px -20px 20px -20px; display: flex; justify-content: space-between; align-items: center; }
+        .problem-header h3 { font-size: 18px; }
+        .problem-header .points { background: #e94560; padding: 4px 12px; border-radius: 20px; font-size: 14px; font-weight: bold; }
+        .sub-problem { margin: 20px 0; padding: 15px; background: #fff; border-left: 4px solid #0f3460; border-radius: 0 6px 6px 0; }
+        .sub-problem h4 { color: #0f3460; margin-bottom: 10px; font-size: 16px; }
+        .sub-problem .points-badge { background: #533483; color: #fff; padding: 2px 10px; border-radius: 12px; font-size: 12px; margin-left: 10px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 14px; }
+        th, td { border: 1px solid #ccc; padding: 10px 12px; text-align: center; }
+        th { background: #0f3460; color: #fff; font-weight: 600; }
+        tr:nth-child(even) { background: #f8f9fa; }
+        tr:hover { background: #e8eaf6; }
+        .input-cell { background: #fffde7 !important; }
+        .input-cell input { width: 100%; border: none; background: transparent; text-align: center; font-size: 14px; padding: 5px; }
+        .input-cell input:focus { outline: 2px solid #e94560; background: #fff; }
+        .formula-box { background: #e3f2fd; padding: 12px 15px; border-radius: 6px; margin: 10px 0; border-left: 4px solid #2196f3; font-family: 'Courier New', monospace; font-size: 14px; }
+        .note { background: #fff3e0; padding: 10px 15px; border-radius: 6px; margin: 10px 0; border-left: 4px solid #ff9800; font-size: 13px; font-style: italic; }
+        .answer-blank { border-bottom: 2px solid #333; display: inline-block; min-width: 150px; margin: 0 5px; text-align: center; }
+        .answer-line { border-bottom: 1px solid #999; display: block; min-height: 30px; margin: 10px 0; }
+        .mcq { margin: 15px 0; padding: 10px; background: #fff; border-radius: 6px; }
+        .mcq-question { font-weight: 600; margin-bottom: 8px; }
+        .mcq-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .mcq-option { padding: 8px 12px; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; }
+        .mcq-option:hover { background: #e8eaf6; }
+        .mcq-option input { margin-right: 8px; }
+        .ratio-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 15px 0; }
+        .ratio-item { padding: 10px; background: #fff; border: 1px solid #ddd; border-radius: 6px; }
+        .ratio-item label { font-weight: 600; display: block; margin-bottom: 5px; }
+        .ratio-item input[type="text"] { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        .ratio-item .answer-area { min-height: 60px; border: 1px dashed #ccc; border-radius: 4px; margin-top: 5px; }
+        .highlight { color: #e94560; font-weight: bold; }
+        .instructions { background: #fce4ec; padding: 15px; border-radius: 6px; margin: 15px 0; border-left: 4px solid #e94560; }
+        .instructions h5 { color: #c2185b; margin-bottom: 8px; }
+        .instructions ul { margin-left: 20px; font-size: 13px; }
+        .instructions li { margin: 5px 0; }
+        .q-number { background: #16213e; color: #fff; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; margin-right: 8px; }
+        .footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #16213e; color: #666; font-size: 12px; }
+        .total-score { text-align: right; font-size: 18px; font-weight: bold; color: #16213e; margin-top: 30px; padding: 15px; background: #e8eaf6; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <div class="exam-container">
+        <div class="exam-header">
+            <h1>Finance Final Mock Examination 2</h1>
+            <h2>Financial Statement Analysis, Break-Even & Risk Analysis</h2>
+        </div>
+
+        <div class="exam-info">
+            <div>Duration: <span>2 Hours</span></div>
+            <div>Total Marks: <span>35%</span></div>
+            <div>Date: <span>__/__/2026</span></div>
+        </div>
+
+        <div class="student-info">
+            <div><label>Name:</label> <span class="blank"></span></div>
+            <div><label>Student ID:</label> <span class="blank"></span></div>
+            <div><label>Section:</label> <span class="blank"></span></div>
+            <div><label>Score:</label> <span class="blank"></span></div>
+        </div>
+
+        <div class="instructions">
+            <h5>General Instructions:</h5>
+            <ul>
+                <li>Answer ALL questions in the spaces provided.</li>
+                <li>For calculations, show your working clearly.</li>
+                <li>Round all percentage answers to <strong>2 decimal places</strong> unless stated otherwise.</li>
+                <li>Negative values should be enclosed in parentheses, e.g., (1,234.56).</li>
+                <li>Non-programmable calculators are permitted.</li>
+            </ul>
+        </div>
+
+        <!-- ==================== PROBLEM 1 ==================== -->
+        <div class="problem">
+            <div class="problem-header">
+                <h3>Problem 1: Financial Statement Analysis</h3>
+                <span class="points">15%</span>
+            </div>
+
+            <!-- Part A -->
+            <div class="sub-problem">
+                <h4>A) Dollar and Percentage Changes <span class="points-badge">3%</span></h4>
+                <p><strong>ABC Corporation - Comparative Income Statement</strong></p>
+                <p class="note">Calculate the dollar change and percentage change for each line item. Use Year 2024 as the base period.</p>
+                
+                <div class="formula-box">
+                    Dollar Change = Analysis Period Amount - Base Period Amount<br>
+                    Percentage Change = (Dollar Change / Base Period Amount) x 100%
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th rowspan="2">Account</th>
+                            <th colspan="2">Amount ($)</th>
+                            <th colspan="2">Changes</th>
+                        </tr>
+                        <tr>
+                            <th>2024 (Base)</th>
+                            <th>2025 (Analysis)</th>
+                            <th>Dollar Change ($)</th>
+                            <th>% Change (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Net Sales</td>
+                            <td>500,000</td>
+                            <td>575,000</td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                        </tr>
+                        <tr>
+                            <td>Cost of Goods Sold</td>
+                            <td>300,000</td>
+                            <td>360,000</td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                        </tr>
+                        <tr>
+                            <td>Gross Profit</td>
+                            <td>200,000</td>
+                            <td>215,000</td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                        </tr>
+                        <tr>
+                            <td>Operating Expenses</td>
+                            <td>120,000</td>
+                            <td>115,000</td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                        </tr>
+                        <tr>
+                            <td>Net Income</td>
+                            <td>80,000</td>
+                            <td>100,000</td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Part B -->
+            <div class="sub-problem">
+                <h4>B) Trend Analysis <span class="points-badge">4%</span></h4>
+                <p><strong>XYZ Corporation - Trend Percentages</strong></p>
+                <p class="note">Calculate trend percentages using 2022 as the base year (oldest year). The base year = 100.00%</p>
+                
+                <div class="formula-box">
+                    Trend Percentage = (Analysis Period Amount / Base Period Amount) x 100%
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th rowspan="2">Account</th>
+                            <th colspan="4">Amount ($)</th>
+                            <th colspan="4">Trend Percentages (%)</th>
+                        </tr>
+                        <tr>
+                            <th>2022</th>
+                            <th>2023</th>
+                            <th>2024</th>
+                            <th>2025</th>
+                            <th>2022</th>
+                            <th>2023</th>
+                            <th>2024</th>
+                            <th>2025</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Total Revenue</td>
+                            <td>400,000</td>
+                            <td>440,000</td>
+                            <td>480,000</td>
+                            <td>520,000</td>
+                            <td class="input-cell"><input type="text" placeholder="100.00"></td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                        </tr>
+                        <tr>
+                            <td>Total Assets</td>
+                            <td>800,000</td>
+                            <td>850,000</td>
+                            <td>920,000</td>
+                            <td>1,000,000</td>
+                            <td class="input-cell"><input type="text" placeholder="100.00"></td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                        </tr>
+                        <tr>
+                            <td>Net Income</td>
+                            <td>60,000</td>
+                            <td>72,000</td>
+                            <td>68,000</td>
+                            <td>85,000</td>
+                            <td class="input-cell"><input type="text" placeholder="100.00"></td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                        </tr>
+                        <tr>
+                            <td>Shareholders' Equity</td>
+                            <td>350,000</td>
+                            <td>380,000</td>
+                            <td>410,000</td>
+                            <td>450,000</td>
+                            <td class="input-cell"><input type="text" placeholder="100.00"></td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Part C -->
+            <div class="sub-problem">
+                <h4>C) Common Size Percentages <span class="points-badge">3%</span></h4>
+                <p><strong>DEF Corporation - Common-Size Income Statement</strong></p>
+                <p class="note">Calculate common-size percentages. For income statement, base amount = Total Revenue (first line = 100%).</p>
+                
+                <div class="formula-box">
+                    Common-Size % = (Analysis Amount / Base Amount) x 100%<br>
+                    Income Statement Base = Total Revenue | Balance Sheet Base = Total Assets
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Account</th>
+                            <th>Amount ($)</th>
+                            <th>Common-Size (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Total Revenue</td>
+                            <td>750,000</td>
+                            <td class="input-cell"><input type="text" placeholder="100.00"></td>
+                        </tr>
+                        <tr>
+                            <td>Cost of Goods Sold</td>
+                            <td>450,000</td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                        </tr>
+                        <tr>
+                            <td>Gross Profit</td>
+                            <td>300,000</td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                        </tr>
+                        <tr>
+                            <td>Selling Expenses</td>
+                            <td>120,000</td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                        </tr>
+                        <tr>
+                            <td>Administrative Expenses</td>
+                            <td>80,000</td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                        </tr>
+                        <tr>
+                            <td>Total Operating Expenses</td>
+                            <td>200,000</td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                        </tr>
+                        <tr>
+                            <td>Operating Income</td>
+                            <td>100,000</td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                        </tr>
+                        <tr>
+                            <td>Interest Expense</td>
+                            <td>15,000</td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                        </tr>
+                        <tr>
+                            <td>Net Income</td>
+                            <td>85,000</td>
+                            <td class="input-cell"><input type="text" placeholder="_______"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Part D -->
+            <div class="sub-problem">
+                <h4>D) Financial Ratio Analysis <span class="points-badge">5%</span></h4>
+                <p><strong>GHI Corporation - Financial Data for Year 2025</strong></p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="2">Balance Sheet Items</th>
+                            <th colspan="2">Income Statement Items</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Cash</td>
+                            <td>$50,000</td>
+                            <td>Net Sales</td>
+                            <td>$800,000</td>
+                        </tr>
+                        <tr>
+                            <td>Accounts Receivable</td>
+                            <td>$120,000</td>
+                            <td>Cost of Goods Sold</td>
+                            <td>$480,000</td>
+                        </tr>
+                        <tr>
+                            <td>Inventory</td>
+                            <td>$180,000</td>
+                            <td>Operating Income</td>
+                            <td>$160,000</td>
+                        </tr>
+                        <tr>
+                            <td>Total Current Assets</td>
+                            <td>$350,000</td>
+                            <td>Interest Expense</td>
+                            <td>$20,000</td>
+                        </tr>
+                        <tr>
+                            <td>Total Assets</td>
+                            <td>$900,000</td>
+                            <td>Net Income</td>
+                            <td>$96,000</td>
+                        </tr>
+                        <tr>
+                            <td>Total Current Liabilities</td>
+                            <td>$200,000</td>
+                            <td>Dividends Paid</td>
+                            <td>$36,000</td>
+                        </tr>
+                        <tr>
+                            <td>Total Liabilities</td>
+                            <td>$450,000</td>
+                            <td>Shares Outstanding</td>
+                            <td>40,000 shares</td>
+                        </tr>
+                        <tr>
+                            <td>Shareholders' Equity</td>
+                            <td>$450,000</td>
+                            <td>Market Price per Share</td>
+                            <td>$36.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p class="note"><strong>Important:</strong> For each ratio calculated, indicate whether "Higher is Better" or "Lower is Better".</p>
+
+                <div class="ratio-list">
+                    <div class="ratio-item">
+                        <label>1. Working Capital</label>
+                        <div class="formula-box" style="font-size: 12px; padding: 8px;">Working Capital = Current Assets - Current Liabilities</div>
+                        <p>Answer: $<span class="answer-blank"></span></p>
+                        <p>Higher/Lower is better: <span class="answer-blank"></span></p>
+                    </div>
+                    <div class="ratio-item">
+                        <label>2. Current Ratio</label>
+                        <div class="formula-box" style="font-size: 12px; padding: 8px;">Current Ratio = Current Assets / Current Liabilities</div>
+                        <p>Answer: <span class="answer-blank"></span> times</p>
+                        <p>Higher/Lower is better: <span class="answer-blank"></span></p>
+                    </div>
+                    <div class="ratio-item">
+                        <label>3. Quick Ratio</label>
+                        <div class="formula-box" style="font-size: 12px; padding: 8px;">Quick Ratio = (Cash + A/R) / Current Liabilities</div>
+                        <p>Answer: <span class="answer-blank"></span> times</p>
+                        <p>Higher/Lower is better: <span class="answer-blank"></span></p>
+                    </div>
+                    <div class="ratio-item">
+                        <label>4. Earnings Per Share (EPS)</label>
+                        <div class="formula-box" style="font-size: 12px; padding: 8px;">EPS = Net Income / Shares Outstanding</div>
+                        <p>Answer: $<span class="answer-blank"></span></p>
+                        <p>Higher/Lower is better: <span class="answer-blank"></span></p>
+                    </div>
+                    <div class="ratio-item">
+                        <label>5. Price-Earnings (P/E) Ratio</label>
+                        <div class="formula-box" style="font-size: 12px; padding: 8px;">P/E Ratio = Market Price per Share / EPS</div>
+                        <p>Answer: <span class="answer-blank"></span> times</p>
+                        <p>Higher/Lower is better: <span class="answer-blank"></span></p>
+                    </div>
+                    <div class="ratio-item">
+                        <label>6. Return on Assets (ROA)</label>
+                        <div class="formula-box" style="font-size: 12px; padding: 8px;">ROA = Net Income / Total Assets x 100%</div>
+                        <p>Answer: <span class="answer-blank"></span>%</p>
+                        <p>Higher/Lower is better: <span class="answer-blank"></span></p>
+                    </div>
+                    <div class="ratio-item">
+                        <label>7. Return on Equity (ROE)</label>
+                        <div class="formula-box" style="font-size: 12px; padding: 8px;">ROE = Net Income / Shareholders' Equity x 100%</div>
+                        <p>Answer: <span class="answer-blank"></span>%</p>
+                        <p>Higher/Lower is better: <span class="answer-blank"></span></p>
+                    </div>
+                    <div class="ratio-item">
+                        <label>8. Dividend Yield</label>
+                        <div class="formula-box" style="font-size: 12px; padding: 8px;">Dividend Yield = (Dividends per Share / Market Price per Share) x 100%</div>
+                        <p>Answer: <span class="answer-blank"></span>%</p>
+                        <p>Higher/Lower is better: <span class="answer-blank"></span></p>
+                    </div>
+                    <div class="ratio-item">
+                        <label>9. Interest Coverage Ratio</label>
+                        <div class="formula-box" style="font-size: 12px; padding: 8px;">Interest Coverage = Operating Income / Interest Expense</div>
+                        <p>Answer: <span class="answer-blank"></span> times</p>
+                        <p>Higher/Lower is better: <span class="answer-blank"></span></p>
+                    </div>
+                    <div class="ratio-item">
+                        <label>10. Debt Ratio</label>
+                        <div class="formula-box" style="font-size: 12px; padding: 8px;">Debt Ratio = Total Liabilities / Total Assets x 100%</div>
+                        <p>Answer: <span class="answer-blank"></span>%</p>
+                        <p>Higher/Lower is better: <span class="answer-blank"></span></p>
+                    </div>
+                    <div class="ratio-item">
+                        <label>11. Accounts Receivable Turnover</label>
+                        <div class="formula-box" style="font-size: 12px; padding: 8px;">A/R Turnover = Net Sales / Accounts Receivable</div>
+                        <p>Answer: <span class="answer-blank"></span> times</p>
+                        <p>Higher/Lower is better: <span class="answer-blank"></span></p>
+                    </div>
+                    <div class="ratio-item">
+                        <label>12. Inventory Turnover Rate</label>
+                        <div class="formula-box" style="font-size: 12px; padding: 8px;">Inventory Turnover = COGS / Inventory</div>
+                        <p>Answer: <span class="answer-blank"></span> times</p>
+                        <p>Higher/Lower is better: <span class="answer-blank"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PROBLEM 2 ==================== -->
+        <div class="problem">
+            <div class="problem-header">
+                <h3>Problem 2: Break-Even Point and Sensitivity Analysis</h3>
+                <span class="points">10%</span>
+            </div>
+
+            <p class="note"><strong>Scenario:</strong> LMN Company produces and sells a single product. The following information is available for the current year:</p>
+
+            <table>
+                <tbody>
+                    <tr>
+                        <td>Selling Price per Unit</td>
+                        <td>$80</td>
+                    </tr>
+                    <tr>
+                        <td>Variable Cost per Unit</td>
+                        <td>$48</td>
+                    </tr>
+                    <tr>
+                        <td>Total Fixed Costs</td>
+                        <td>$240,000</td>
+                    </tr>
+                    <tr>
+                        <td>Current Sales Volume</td>
+                        <td>10,000 units</td>
+                    </tr>
+                    <tr>
+                        <td>Target Profit</td>
+                        <td>$80,000</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="formula-box">
+                Contribution Margin (CM) per unit = Selling Price - Variable Cost<br>
+                CM Ratio = CM per unit / Selling Price x 100%<br>
+                Break-Even (units) = Fixed Costs / CM per unit<br>
+                Break-Even ($) = Fixed Costs / CM Ratio
+            </div>
+
+            <!-- Q1 -->
+            <div class="mcq">
+                <p class="mcq-question"><span class="q-number">1</span>What is the Contribution Margin per unit?</p>
+                <div class="mcq-options">
+                    <label class="mcq-option"><input type="radio" name="q2_1"> A) $28</label>
+                    <label class="mcq-option"><input type="radio" name="q2_1"> B) $32</label>
+                    <label class="mcq-option"><input type="radio" name="q2_1"> C) $48</label>
+                    <label class="mcq-option"><input type="radio" name="q2_1"> D) $80</label>
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="mcq">
+                <p class="mcq-question"><span class="q-number">2</span>What is the Contribution Margin Ratio?</p>
+                <div class="mcq-options">
+                    <label class="mcq-option"><input type="radio" name="q2_2"> A) 32%</label>
+                    <label class="mcq-option"><input type="radio" name="q2_2"> B) 40%</label>
+                    <label class="mcq-option"><input type="radio" name="q2_2"> C) 60%</label>
+                    <label class="mcq-option"><input type="radio" name="q2_2"> D) 68%</label>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="mcq">
+                <p class="mcq-question"><span class="q-number">3</span>What is the Break-Even Point in units?</p>
+                <div class="mcq-options">
+                    <label class="mcq-option"><input type="radio" name="q2_3"> A) 5,000 units</label>
+                    <label class="mcq-option"><input type="radio" name="q2_3"> B) 7,500 units</label>
+                    <label class="mcq-option"><input type="radio" name="q2_3"> C) 8,000 units</label>
+                    <label class="mcq-option"><input type="radio" name="q2_3"> D) 10,000 units</label>
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="mcq">
+                <p class="mcq-question"><span class="q-number">4</span>What is the Break-Even Point in dollar sales?</p>
+                <div class="mcq-options">
+                    <label class="mcq-option"><input type="radio" name="q2_4"> A) $400,000</label>
+                    <label class="mcq-option"><input type="radio" name="q2_4"> B) $500,000</label>
+                    <label class="mcq-option"><input type="radio" name="q2_4"> C) $600,000</label>
+                    <label class="mcq-option"><input type="radio" name="q2_4"> D) $800,000</label>
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="mcq">
+                <p class="mcq-question"><span class="q-number">5</span>How many units must be sold to achieve the target profit of $80,000?</p>
+                <div class="mcq-options">
+                    <label class="mcq-option"><input type="radio" name="q2_5"> A) 8,000 units</label>
+                    <label class="mcq-option"><input type="radio" name="q2_5"> B) 10,000 units</label>
+                    <label class="mcq-option"><input type="radio" name="q2_5"> C) 12,500 units</label>
+                    <label class="mcq-option"><input type="radio" name="q2_5"> D) 15,000 units</label>
+                </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="mcq">
+                <p class="mcq-question"><span class="q-number">6</span>What is the dollar sales required to achieve the target profit of $80,000?</p>
+                <div class="mcq-options">
+                    <label class="mcq-option"><input type="radio" name="q2_6"> A) $800,000</label>
+                    <label class="mcq-option"><input type="radio" name="q2_6"> B) $900,000</label>
+                    <label class="mcq-option"><input type="radio" name="q2_6"> C) $1,000,000</label>
+                    <label class="mcq-option"><input type="radio" name="q2_6"> D) $1,200,000</label>
+                </div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="mcq">
+                <p class="mcq-question"><span class="q-number">7</span>What is the current Net Income at 10,000 units sold?</p>
+                <div class="mcq-options">
+                    <label class="mcq-option"><input type="radio" name="q2_7"> A) $60,000</label>
+                    <label class="mcq-option"><input type="radio" name="q2_7"> B) $80,000</label>
+                    <label class="mcq-option"><input type="radio" name="q2_7"> C) $100,000</label>
+                    <label class="mcq-option"><input type="radio" name="q2_7"> D) $320,000</label>
+                </div>
+            </div>
+
+            <!-- Q8 - Sensitivity -->
+            <div class="sub-problem">
+                <h4>Sensitivity Analysis <span class="points-badge">Q8-Q10</span></h4>
+                
+                <div class="mcq">
+                    <p class="mcq-question"><span class="q-number">8</span>If fixed costs increase by $40,000, what is the new Break-Even Point in units?</p>
+                    <div class="mcq-options">
+                        <label class="mcq-option"><input type="radio" name="q2_8"> A) 7,500 units</label>
+                        <label class="mcq-option"><input type="radio" name="q2_8"> B) 8,750 units</label>
+                        <label class="mcq-option"><input type="radio" name="q2_8"> C) 9,250 units</label>
+                        <label class="mcq-option"><input type="radio" name="q2_8"> D) 10,000 units</label>
+                    </div>
+                </div>
+
+                <div class="mcq">
+                    <p class="mcq-question"><span class="q-number">9</span>If the selling price increases to $90 (all else equal), what is the new Net Income at 10,000 units?</p>
+                    <div class="mcq-options">
+                        <label class="mcq-option"><input type="radio" name="q2_9"> A) $120,000</label>
+                        <label class="mcq-option"><input type="radio" name="q2_9"> B) $150,000</label>
+                        <label class="mcq-option"><input type="radio" name="q2_9"> C) $180,000</label>
+                        <label class="mcq-option"><input type="radio" name="q2_9"> D) $210,000</label>
+                    </div>
+                </div>
+
+                <div class="mcq">
+                    <p class="mcq-question"><span class="q-number">10</span>If variable cost per unit increases by $8 and fixed costs decrease by $20,000, compare the new Net Income to the original Net Income at 10,000 units:</p>
+                    <div class="mcq-options">
+                        <label class="mcq-option"><input type="radio" name="q2_10"> A) Increases by $60,000</label>
+                        <label class="mcq-option"><input type="radio" name="q2_10"> B) Decreases by $60,000</label>
+                        <label class="mcq-option"><input type="radio" name="q2_10"> C) Increases by $80,000</label>
+                        <label class="mcq-option"><input type="radio" name="q2_10"> D) Decreases by $80,000</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PROBLEM 3 ==================== -->
+        <div class="problem">
+            <div class="problem-header">
+                <h3>Problem 3: Risk Analysis</h3>
+                <span class="points">10%</span>
+            </div>
+
+            <p class="note"><strong>Instructions:</strong> Answer all questions in short answer format. No computation required. Use key terms such as <span class="highlight">adverse</span>, <span class="highlight">investment</span>, <span class="highlight">project</span>, <span class="highlight">uncertainty</span>, etc.</p>
+
+            <!-- Q1 -->
+            <div class="sub-problem">
+                <h4><span class="q-number">1</span>What is Risk Analysis? <span class="points-badge">2.5%</span></h4>
+                <p>Define Risk Analysis and explain its importance in financial decision-making. Include key terms related to adverse outcomes, investment decisions, and project evaluation.</p>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="sub-problem">
+                <h4><span class="q-number">2</span>Types of Risk Analysis <span class="points-badge">2.5%</span></h4>
+                <p>List and briefly explain the types of Risk Analysis (at least 5 types). Provide a 2-3 line explanation for each type.</p>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="sub-problem">
+                <h4><span class="q-number">3</span>How to Perform Risk Analysis <span class="points-badge">2.5%</span></h4>
+                <p>Describe the steps or process of how to perform a Risk Analysis. Explain briefly in 2-3 lines for each step.</p>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="sub-problem">
+                <h4><span class="q-number">4</span>Quantitative vs Qualitative Risk Analysis & Pros/Cons <span class="points-badge">2.5%</span></h4>
+                <p><strong>a)</strong> Explain the difference between Quantitative and Qualitative Risk Analysis.</p>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+                
+                <p><strong>b)</strong> List at least 2 pros and 2 cons of Risk Analysis.</p>
+                <p><strong>Pros:</strong></p>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+                <p><strong>Cons:</strong></p>
+                <div class="answer-line"></div>
+                <div class="answer-line"></div>
+            </div>
+        </div>
+
+        <div class="total-score">
+            Total Score: _______ / 35%
+        </div>
+
+        <div class="footer">
+            <p>--- END OF EXAMINATION ---</p>
+            <p>Finance Final Mock Exam 2 | Financial Statement Analysis, Break-Even & Risk Analysis</p>
+        </div>
+    </div>
+</body>
+</html>
